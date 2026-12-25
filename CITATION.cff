@@ -1,0 +1,9 @@
+cff-version: 1.2.1
+title: "How Much Can You Trust Your Estimator? An Audit of Concrete Lattice Security Estimates"
+authors:
+  - family-names: Sapalidis
+    given-names: Nikolas
+type: article
+repository-code: "https://github.com/nikolas-sapa/lattice-estimator-audit"
+date-released: "2026-12-25"
+abstract: "A full-knob sensitivity audit of the lattice-estimator over 12 PQC parameter sets, experimental validation of corrected dual-attack score-prediction models in a within-db design, and a quantified Kyber-512 Category-1 verdict."
