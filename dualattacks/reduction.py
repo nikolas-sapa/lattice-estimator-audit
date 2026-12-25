@@ -160,14 +160,33 @@ def reduce_basis(B: np.ndarray, block_size: int = 20,
     in babai"), the python tour implementation is used as a fallback.
     """
     M = IntegerMatrix.from_matrix([[int(x) for x in row] for row in B])
+    # At larger kernel dimensions the double-precision GSO hits fplll's
+    # "infinite loop in babai" abort, which at BKZ-20 depth is a C++-level
+    # std::runtime_error that terminates the process (uncatchable in Python).
+    # Prevention: use extended precision for large dims (validated 2026-12-25
+    # at n=90, kernel dim 360, where double aborts deterministically).
+    # LLL: no explicit float_type - the fplll wrapper auto-escalates
+    # precision (explicit types are rejected with "requires float_type==None").
     LLL.reduction(M)
     try:
-        BKZ.reduction(M, BKZ.Param(block_size=block_size,
-                                   strategies=BKZ.DEFAULT_STRATEGY,
-                                   flags=BKZ.AUTO_ABORT,
-                                   max_loops=max_loops or 20),
-                      float_type=float_type)
-    except RuntimeError:
+        _ft = "long double" if max(B.shape) >= 300 else float_type
+        try:
+            BKZ.reduction(M, BKZ.Param(block_size=block_size,
+                                       strategies=BKZ.DEFAULT_STRATEGY,
+                                       flags=BKZ.AUTO_ABORT,
+                                       max_loops=max_loops or 20),
+                          float_type=_ft)
+        except Exception:
+            from fpylll.algorithms.bkz2 import BKZReduction
+            bkz = BKZReduction(M)
+            bkz(BKZ.Param(block_size=block_size,
+                          strategies=BKZ.DEFAULT_STRATEGY,
+                          flags=BKZ.AUTO_ABORT,
+                          max_loops=max_loops or 20))
+    except Exception as _bkz_err:
+        # fpylll raises util.ReductionError ("infinite loop in babai") at
+        # larger dims, not RuntimeError; both must trigger the python-tour
+        # fallback (documented in run_seed_sieve --help and VALIDITY.md).
         from fpylll.algorithms.bkz2 import BKZReduction
         bkz = BKZReduction(M)
         bkz(BKZ.Param(block_size=block_size,

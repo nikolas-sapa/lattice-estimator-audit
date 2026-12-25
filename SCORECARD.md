@@ -24,3 +24,15 @@ Scored 1–10 per category, evidence-anchored. Updated 2026-12-25 (post-adversar
 - Phase B: DONE — non-sieve grid (20 pts × 20 seeds), sieve grid (22 points, 350 runs, 0 failures), within-db (2 points × 5 dbs × 200 fresh + H0), repetition regime (2 points × 5 dbs × 1000 reps × 4 block sizes × 3 candidate counts), anomaly follow-up (2 points), robust statistics + power analysis final.
 - Phase C: DONE — trust-regime synthesis updated (dated amendment), Kyber-512 verdict final, defensible-set sensitivity + interaction analysis complete.
 - Paper: DONE (2026-12-25) — `paper/main.tex` (IACR single-column; every number carries a source-file comment; untraceable bibliographic details marked TODO-CHECK; no trace of the retracted 33x claim outside the documented methodology lesson), `paper/README.md` (compile + traceability). Final honest scores as tabled above: significance 7, novelty 7, depth 5, rigor 9, reproducibility 9, publication relevance 7, timeliness 8, risk profile 7, artifact 8 — overall 7/10. Two prose-vs-artifact discrepancies found while writing and documented in paper/README.md (VALIDITY.md §6 "2 vs 4" repetitions vs JSON medians 3 vs 5; PHASE-C-SYNTHESIS "15–45 bits" vs defensible_spread 6.74–35.43).
+
+## Post-publication note (2026-12-25, 21:20)
+Mid-scale validation attempt (n=90, kernel dim 360) is NOT reachable with this
+fplll build (5.5.0): the LLL warm start hits an uncatchable C++ "infinite loop
+in babai" abort (process-level std::runtime_error) at all BKZ block sizes
+tried (20, 10). The paper's extrapolation caveat (§ Limitations) therefore
+remains, now with a precise reason: mid-scale validation requires an fplll
+build without this numerical abort (e.g., mpfr GSO throughout, or a
+different LLL), or non-local compute. reduction.py was hardened in the
+attempt (correct exception class for the python-tour fallback; long-double
+GSO for dims >= 300) — kept, as it makes dims 300+ Python-safe even though
+this build still aborts at C++ level for dim-360 BKZ.
