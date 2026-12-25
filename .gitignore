@@ -4,3 +4,6 @@ venv/
 estimator/
 __pycache__/
 *.so
+bin-micromamba
+micromamba
+mm.tar.bz2
