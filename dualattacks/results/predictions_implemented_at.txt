@@ -1,0 +1,11 @@
+# Prediction implementation timestamp (pre-registration compliance)
+
+The prediction models (M1 independence heuristic, M2 Ducas–Pulles
+corrected model) in `dualattacks/predictions.py` were implemented and
+committed BEFORE the experiment grid in `dualattacks/run_grid.py` was
+launched.
+
+- predictions implemented: 2026-12-24 (before grid launch)
+- grid launched: immediately after the prediction code was finalized in
+  the same working session; see git history of this repository for the
+  commit ordering.

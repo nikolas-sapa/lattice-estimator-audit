@@ -1,0 +1,6 @@
+g6k-src/
+sage-env/
+venv/
+estimator/
+__pycache__/
+*.so

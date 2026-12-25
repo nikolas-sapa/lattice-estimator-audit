@@ -1,0 +1,1 @@
+{"n": 40, "alpha": 0.005, "q": 3329, "dist": "binary", "seed": 2000, "sigma": 16.645, "sieve_dim": 56, "db_size": 10080, "score": 430.66739717162716, "pred_M1": {"mean": 298.36218959914703, "std": 70.9929573971954}, "pred_M2": {"mean": 298.36218959914703, "std": 70.92856068459434}, "db_path": "dualattacks/results/dbs/db_n40_a0.005_binary_s2000.npz"}

@@ -1,0 +1,1853 @@
+% =====================================================================
+% paper/main.tex — "How Much Can You Trust Your Estimator?"
+%
+% FORMAT NOTE (preamble): this file targets the IACR Communications in
+% Cryptography single-column style.  If the `iacrcc' class is installed,
+% replace the \documentclass line below by:
+%     \documentclass[iacrcc]{iacrcc}
+% and delete the \usepackage{geometry} line and the \pagestyle/
+% \fancyhdr block, which emulate the single-column layout for a plain
+% `article' build.  The body is class-agnostic (no iacrcc-specific
+% commands are used).
+%
+% TRACEABILITY: every number in this paper carries a LaTeX comment
+% naming the repository file it comes from.  Repository root:
+% ~/crypto-deep-research (estimator @ 6876cd014402e136663b93143283fae37c455ff7,
+% vendored unmodified).  Anything not traceable to a repo file is marked
+% \todocheck{...}.  The retracted "33x unexplained excess" claim appears
+% ONLY as a methodological lesson (Sec. 6.5), never as a result.
+% =====================================================================
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=3.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small How Much Can You Trust Your Estimator?}
+\fancyhead[R]{\small\thepage}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{claim}{Claim}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\newcommand{\todocheck}[1]{\footnote{\textbf{TODO-CHECK:} #1}}
+\newcommand{\todoauthor}{\textbf{TODO-AUTHOR}}
+\newcommand{\est}{\texttt{lattice-estimator}}
+\newcommand{\M}{\mathsf{M}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Norm}{\mathcal{N}}
+\newcommand{\bks}{\beta_{\mathrm{sieve}}}
+
+\title{\bfseries How Much Can You Trust Your Estimator?\\
+\large An Audit of Concrete Lattice Security Estimates}
+\author{\todoauthor\thanks{Full audit artifact: \texttt{~/crypto-deep-research}
+(estimator pinned at commit \texttt{6876cd0}; every number in this paper
+traces to a logged run in that artifact).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+% =====================================================================
+\begin{abstract}
+% Source: PHASE-C-SYNTHESIS.md (Amendment 5), trust/kyber_verdict.md,
+% dualattacks/VALIDITY.md. No trace of the retracted 33x claim.
+Concrete-security estimates produced by the de-facto standard
+\est{} gate every deployment claim for the NIST post-quantum standards,
+yet the tool's heuristics have never been audited end to end: which of
+its internal modeling choices move its outputs, how far do its
+score-prediction models track reality, and what exactly do its numbers
+establish for the schemes under standardization?  We answer these
+questions with a full-scale audit.
+
+\emph{Sensitivity.}  Sweeping every knob the estimator exposes over
+twelve parameter sets (ML-KEM, ML-DSA, FrodoKEM, NTRU-HRSS, and a
+labelled Hawk surrogate; 668 logged runs), the best-attack cost of a
+fixed parameter set moves by up to $3{,}082$ bits across all exposed
+settings and by $6.7$--$35.4$ bits across the \emph{defensible} model
+set --- the four cost-model families actually cited in PQC security
+claims, with all their nearest-neighbour sub-models.  For every audited
+scheme there exists a legitimate setting under which the best attack
+falls below the NIST category threshold.
+
+\emph{Validation.}  With a pre-registered within-database design we
+measure the score variance of dual-sieve distinguishers directly: at
+strong-signal parameters the estimator's independence heuristic
+understates the within-db variance by a factor $10.8$, while the
+corrected covariance-aware models of Ducas--Pulles and Li--Zheng
+predict the measured variance to within $2.5\%$; the cross-vector
+covariance terms carry $89$--$91\%$ of the variance.  Under the
+estimator's repetition architecture the independence input overstates
+per-shot success probability by up to $1.5\times$ ($0.896$ predicted
+vs.\ $0.609$ measured), i.e.\ it understates the required repetitions
+by a factor of about $2$; the corrected input restores agreement
+everywhere.
+
+\emph{Defects and a verdict.}  We catalogue four estimator defects,
+including \texttt{RC.Kyber} raising on every dual attack while
+\texttt{LWE.estimate} silently drops the attacked vector --- a
+$\sim\!7$-bit overstatement of Kyber-512's best-attack cost.  Applying
+the validated models at the estimator's own recorded Kyber-512
+operating points, every defensible dual-sieve configuration fails its
+own success condition (correct-guess $z = 0.22$--$0.35$ where
+$12.5$--$15.8$ is required, and the signal-to-noise ratio saturates at
+$1/\sqrt{K}$ at fixed block size).  The quantified verdict:
+\emph{the best certified attack on Kyber-512 costs between
+$2^{140.2}$ and $2^{146.8}$ operations under the defensible model set;
+the certified interval straddles the NIST Category-1 threshold
+$2^{143}$}, so the claim ``Kyber-512 meets Category 1'' is not
+established at the point-estimate level.  We release the knob
+registry, append-only run log, experiment scripts, and per-run JSON
+records.
+\end{abstract}
+
+% =====================================================================
+\section{Introduction}\label{sec:intro}
+% Source for the dispute chronology: agent-reports/trackB-landscape.md,
+% 01-feasibility-report.md (line 34), PROJECT-SPEC.md.
+
+Lattice-based schemes are standardized on the strength of
+\emph{concrete} security estimates: numbers of the form ``the best
+known attack costs $2^{x}$ operations''.  Unlike asymptotic reductions,
+these numbers are produced by a cost model --- actually, by a stack of
+cost models, BKZ-shape simulators, nearest-neighbour sub-models,
+optimizer ranges and success-probability heuristics --- embodied in
+the community's standard tool, the \est{} of Albrecht et
+al.~\cite{albrecht2015,albrecht2018}.  The tool is excellent
+engineering, but it has no archival methodology paper, and the
+validity domains of its heuristics are, to date, unmapped.  This paper
+is an audit of that stack: we measure how much of the reported
+security level is a property of the scheme, and how much is a property
+of the tool's internal choices.
+
+\paragraph{The dispute that motivated this audit.}
+% Numbers in this paragraph: agent-reports/trackB-landscape.md
+% ("MATZOV 2022 claimed dual attack lowers Kyber-512 to ~2^137.5 gates";
+% "NIST Kyber-512 FAQ (Nov 2023) defends ~2^142.2 + 20-40 bits memory cost";
+% "Ducas-Pulles (CRYPTO 2023, ePrint 2023/302) proved its success heuristics
+% contradict formal theorems in the used regimes"; "Carrier et al. (CRYPTO
+% 2025, ePrint 2022/1750) still ~3.5 bits under category"; DJB posts
+% blog.cr.yp.to 20231003/20231125).
+In 2022, the MATZOV report~\cite{matzov2022} claimed that a dual
+attack with FFT enhancement lowers the cost of attacking Kyber-512 to
+roughly $2^{137.5}$ gates --- uncomfortably close to, and by some
+readings below, the NIST Category~1 requirement of $2^{143}$ gate
+operations.  Ducas and Pulles~\cite{ducas2023work} then showed that
+the success heuristics used by this attack contradict formally proven
+statements in precisely the regimes where the attack is evaluated.
+NIST's Kyber-512 FAQ (November 2023) defended a roughly $2^{142.2}$
+estimate plus a $20$--$40$-bit memory-cost surcharge%
+\footnote{NIST's FAQ argument is a claim about \emph{cost accounting}
+(what to charge for memory), not a validation of the success
+heuristic; see Section~\ref{sec:verdict} for what it does and does not
+establish.}; Bernstein published critiques of both the estimate and
+the FAQ's framing on his blog~\cite{bernstein2023a,bernstein2023b};
+and Carrier et al.~\cite{carrier2022} placed a re-evaluated Kyber-512
+still about $3.5$ bits under the category threshold.  Five years into
+the dispute, the parties do not even disagree about the data --- they
+disagree about \emph{which internal modeling choices are legitimate}.
+
+This is precisely the situation in which a point estimate misleads.
+A number like ``$2^{142.2}$'' conflates two logically distinct
+quantities: the hardness of a fixed mathematical problem, and the
+output of one traversal of a knob-laden optimization surface.  The
+first audit question is therefore \emph{sensitivity}: how much does
+the tool's output move when only its internal choices move?  The
+second is \emph{validity}: do the heuristics that feed its
+optimization --- above all the Independence Heuristic for dual-attack
+scores --- match measured distinguisher behaviour in the regimes where
+the optimization lands?  The third is \emph{accounting}: given
+sensitivity and validity answers, what statement \emph{is} certified?
+
+\paragraph{What we did.}  We audited the estimator at its own API
+boundary (Section~\ref{sec:method}): every knob the API exposes
+(reduction-cost model, shape simulator, NN-search sub-model, optimizer
+step, success-probability target, MitM/FFT switches, search-range
+cap), swept over twelve parameter sets spanning all three NIST
+categories, with every run appended to an append-only log.  We then
+adjudicated the disputed score-prediction models by pre-registered
+experiment (Section~\ref{sec:validation}), at dimensions up to $80$
+with BKZ-reduced bases and up to sieve dimension $56$ with a
+source-built g6k, and introduced a \emph{within-database} design that
+measures the quantity the dispute is actually about ---
+$\Var(S \mid \text{db})$, the score variance at a \emph{fixed} sieve
+database --- separately from between-database variation.  Finally we
+lifted the validated models back to the estimator's own recorded
+Kyber-512 operating points (Section~\ref{sec:verdict}).
+
+\paragraph{Contributions.}
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item \textbf{A sensitivity map on defensible model sets}
+(Section~\ref{sec:sensitivity}).  First full-knob sweep of the
+estimator: across twelve schemes, all-knob spreads of the best-attack
+cost reach $96$--$3{,}082$ bits, but these are dominated by
+legacy/poly-space cost models and crashed code paths; restricted to
+the \emph{defensible} model set (the four cost-model families actually
+cited in PQC claims, all NN sub-models), spreads are
+$6.7$--$35.4$ bits, and every audited scheme has a legitimate setting
+below its NIST category threshold.
+\item \textbf{Adjudication and independent validation of the corrected
+models} (Section~\ref{sec:validation}).  In the non-sieve regime the
+independence and corrected models agree to ${\sim}0.1\%$ (model choice
+immaterial); in the sieve regime at strong signal the independence
+variance is falsified (within-db understatement $10.8\times$;
+grid-pooled $18.5$, jackknife range $[13.3, 19.1]$) while the
+Ducas--Pulles fixed-database model and the Li--Zheng closed form
+predict the measured variance to within $0.1$--$7.5\%$ at every tested
+point, with cross terms carrying $89$--$91\%$ of the variance.  We do
+\emph{not} claim discovery of the covariance effect
+(Section~\ref{sec:related}); our contribution is the within-db
+validation design and the measurement.
+\item \textbf{A repetition-regime test} (Section~\ref{sec:repetition}).
+The estimator's actual operating pattern --- many small-advantage
+repetitions --- is validated \emph{with} the corrected variance, but
+under the independence input the per-shot success probability is
+overestimated up to $1.5\times$, understating the required repetition
+count by about $2\times$; and in the candidate-count regime relevant
+at Kyber scale the corrected models kill the attack outright because
+the SNR saturates at $1/\sqrt{K}$ at fixed block size.
+\item \textbf{A defect catalogue} (Section~\ref{sec:defects}), written
+up for upstream reporting: \texttt{RC.Kyber} cannot cost any dual
+attack while \texttt{LWE.estimate} silently omits the failed vector
+(${\sim}7$-bit overstatement on Kyber-512); \texttt{batch\_estimate}
+swallows failures; the EJK20 MitM path crashes; and the exported
+\texttt{dual\_hybrid} is silently the MATZOV-FFT variant.
+\item \textbf{A trust-regime framework} (Section~\ref{sec:framework}):
+a table stating, for each attack family, whether estimator output is
+trustworthy, with what certified uncertainty, and in which regime it
+must be replaced by an interval.
+\item \textbf{A quantified Kyber-512 verdict} (Section~\ref{sec:verdict}):
+under the defensible model set, every dual-sieve configuration below
+$2^{140.2}$ fails its own success condition under the validated
+corrected models; the certified interval is $[2^{140.2}, 2^{146.8}]$,
+straddling $2^{143}$.
+\end{enumerate}
+
+\paragraph{Honesty statement.}  An adversarial review mid-project
+established that our first sieve-regime implementation tested a
+strawman variance model, and that our original grid's binary/CBD axis
+shared randomness across arms through an RNG-stream overlap
+(Section~\ref{sec:lesson}).  The interim headline of an ``unexplained
+$33\times$ excess'' was \textbf{retracted}: the excess is real, large,
+and \emph{explained} by the published covariance models.  Everything
+in this paper rests on the corrected instruments; the failed
+instruments and the retraction are documented in the paper itself as a
+methodology lesson for audit-style cryptanalysis.
+
+% =====================================================================
+\section{Preliminaries}\label{sec:prelim}
+
+\paragraph{LWE.}  Let $n$ be the dimension, $q$ the modulus, $m$ the
+number of samples, and $\chi$ a secret/error distribution over
+$\mathbb{Z}$.  The Learning-With-Errors instance
+$(\mathbf{A}, \mathbf{b} = \mathbf{A}\mathbf{s} + \mathbf{e} \bmod q)$
+with $\mathbf{A} \leftarrow \mathbb{Z}_q^{m\times n}$,
+$\mathbf{s} \leftarrow \chi_s^n$, $\mathbf{e} \leftarrow \chi_e^m$ is
+to be distinguished from uniform.  The schemes audited here use binary
+or centered-binomial ($\mathrm{CBD}_\eta$) secrets and errors; the
+Kyber-512 parameter set is
+$n{=}512$, $q{=}3329$, $m{=}512$, $\mathrm{X_s} = \mathrm{X_e} =
+\mathrm{CenteredBinomial}(3)$, i.e.\ $\sigma = \sqrt{3/2} \approx
+1.2247$
+% source: trust/kyber_verdict.md ("n = 512, q = 3329, m = 512, Xs = Xe =
+% CenteredBinomial(3) (sigma = sqrt(3/2) ~ 1.2247)"); parameter provenance:
+% estimator/schemes.py (Kyber round-3 spec).
+\cite{kyberspec}.  NIST security categories correspond to thresholds of
+$2^{143}$ (Cat.~1), $2^{207}$ (Cat.~3) and $2^{272}$ (Cat.~5) gate
+operations, the estimator's own convention.
+% source: trust/SENSITIVITY.md margin rows ("margin to NIST Cat1 (2^143)",
+% "Cat3 (2^207)", "Cat5 (2^272)").
+
+\paragraph{Dual attacks and the distinguisher score.}  A dual attack
+seeks short vectors $\mathbf{v}_i$ of the kernel lattice
+$\Lambda = \{\mathbf{v} : \langle \mathbf{v}, \mathbf{A}\mathbf{s}
+\rangle \equiv 0 \bmod q\}$.  For such vectors
+$\langle \mathbf{v}_i, \mathbf{b}\rangle \equiv \langle \mathbf{v}_i,
+\mathbf{e}\rangle \bmod q$, so the score
+\begin{equation}\label{eq:score}
+S \;=\; \sum_{i=1}^{N} \cos\!\Big(\tfrac{2\pi}{q}
+\langle \mathbf{v}_i, \mathbf{b}\rangle\Big)
+\;=\; \sum_{i=1}^{N} \cos\!\Big(\tfrac{2\pi}{q}
+\langle \mathbf{v}_i, \mathbf{e}\rangle\Big)
+\end{equation}
+has a distribution depending on $\chi_e$ but not on the secret's
+distribution; the attack guesses the secret components with the
+largest $|S|$ under the correct-guess hypothesis versus competitor
+hypotheses.  In our experiments the kernel identity is exact and was
+re-verified computationally: scores computed via $\mathbf{b}$ and via
+$\mathbf{e}$ agree to the last digit.
+% source: dualattacks/VALIDITY.md §2 ("the kernel identity <v, A s> = 0 mod q
+% is exact and was re-verified computationally (score computed via b and via e
+% agree to the last digit)").
+
+Classical (non-sieve) dual distinguishers sample short vectors from a
+BKZ-reduced basis of $\Lambda$; sieve-based dual attacks instead use
+the output database of a lattice sieve (here g6k's \texttt{bgj1}
+sieve~\cite{g6k}) on the projected sublattice --- the
+``dimension-for-free'' projection keeps the database vectors exact
+kernel vectors after lifting.
+% source: PHASE-B-SPEC.md Amendment 1 ("dual vectors = the full output db of
+% a g6k bgj1 sieve on the first 56 coordinates ... db vectors are lifted
+% basis-coefficient combinations and remain exact kernel vectors").
+
+\paragraph{The Independence Heuristic and the covariance critique.}
+Writing $\mu(\mathbf{v}) = \E[\cos(2\pi \langle \mathbf{v},
+\mathbf{e}\rangle/q)]$, the exact variance of $S$ over the error
+distribution, for a \emph{fixed} vector set
+$W = \{\mathbf{v}_1, \dots, \mathbf{v}_N\}$, is
+\begin{equation}\label{eq:decomp}
+\Var(S) \;=\; \sum_i \Var_i \;+\; \sum_{i \neq j} \mathrm{Cov}_{ij},
+\qquad
+\Var_i = \tfrac12 + \tfrac{\mu(2\mathbf{v}_i)}{2} - \mu(\mathbf{v}_i)^2,
+\end{equation}
+\begin{equation}\label{eq:cov}
+\mathrm{Cov}_{ij} \;=\;
+\frac{\mu(\mathbf{v}_i + \mathbf{v}_j) + \mu(\mathbf{v}_i -
+\mathbf{v}_j)}{2} \;-\; \mu(\mathbf{v}_i)\,\mu(\mathbf{v}_j),
+\end{equation}
+% source: dualattacks/predictions.py module docstring (the exact variance
+% decomposition) and dualattacks/VALIDITY.md §3.
+by the product-to-sum identity.  The \emph{Independence Heuristic}
+(estimator default; MATZOV-style analysis~\cite{matzov2022}, in the
+Guo--Johansson dual-attack lineage~\cite{guojohansson2021}) drops the
+cross terms and sets $\Var(S) \approx N/2$.  Ducas and
+Pulles~\cite{ducas2023work,ducas2023accurate} showed this cannot be
+right for sieve databases (whose vectors are near-orthogonal but
+numerous and individually tiny, so the cross terms dominate), and
+developed corrected score models; Li and
+Zheng~\cite{lizheng2026} give a unified closed form, which under their
+Assumption~4 (angles between distinct sieve vectors Gaussian with
+variance $1/\beta_{\mathrm{sieve}}$, justified for
+$\beta_{\mathrm{sieve}} \geq 36$) reads
+\begin{equation}\label{eq:lz}
+V[F_W] \;\approx\; \sum_{\mathbf{w}} \Big[\tfrac12 -
+\tfrac{\rho(\|\mathbf{w}\|)^2}{2} + \tfrac{\rho(\|\mathbf{w}\|)^4}{2}\Big]
+\;+\; |W|(|W|{-}1)\,\rho(\ell)^2
+\Big(e^{2\Delta^2 \ell^4 / \beta_{\mathrm{sieve}}} - 1\Big),
+\end{equation}
+with $\rho(t) = e^{\Delta t^2}$, $\Delta = -2\pi^2\sigma_e^2/q^2$, and
+$\ell$ ``the expected length of vectors in $W$'' --- ambiguous between
+the mean norm and the RMS norm; we implement both readings and they
+differ by $<0.3\%$ in all our instances.
+% source: dualattacks/predictions.py (predicted_lz_variance docstring) and
+% dualattacks/VALIDITY.md §3 ("Their l ... is ambiguous between the mean norm
+% and the RMS norm; BOTH implemented ... differ by <0.3% in all our
+% instances").
+
+\paragraph{Cost models.}  The estimator prices BKZ blocks by a
+\emph{reduction-cost model}: the core-SVP counting of
+ADPS16~\cite{adps16} ($2^{0.292\beta}$ classical, $2^{0.265\beta}$
+quantum), the gate models \texttt{BDGL16}~\cite{bdgl16},
+\texttt{GJ21}~\cite{guojohansson2021}, \texttt{MATZOV}~\cite{matzov2022}
+and \texttt{Kyber} (the Kyber submission's own model~\cite{kyberspec}),
+and legacy/poly-space models (\texttt{CheNgu12}, \texttt{LaaMosPol14},
+\texttt{ABFKSW20}, \texttt{ABLR21}, \texttt{ChaLoy21}).  Each gate
+model further parameterizes the nearest-neighbour search
+(\texttt{list\_decoding} vs.\ \texttt{random\_buckets} vs.\
+\texttt{all\_pairs}; classical, \texttt{t\_count}, \texttt{naive},
+\texttt{dw}, \texttt{ge19} quantum variants), and BKZ shapes come from
+simulators (\texttt{GSA}, \texttt{ZGSA}, \texttt{LGSA},
+\texttt{CN11}).  All of these names are the estimator's own
+\texttt{RC} identifiers.
+% source: trust/knobs.py (KNOBS registry, red_cost_models/red_shape_models/
+% nn_grid constructors); core-SVP exponents: agent-reports/trackB-landscape.md
+% ("Alkim et al. 2016 core-SVP costing (2^0.292 beta classical, 2^0.265 beta
+% quantum)").
+
+\paragraph{The estimator and its dual paths.}  We audit the vendored,
+unmodified \est{} at commit \texttt{6876cd0}
+(HEAD, 2026-12-24)~\cite{estimator}.  A naming discovery matters for
+everything that follows: the attack exported as \texttt{dual\_hybrid}
+(and run by \texttt{LWE.estimate} in its default suite) is
+\texttt{lwe\_dual.matsov}, the MATZOV-FFT dual attack, whose success
+analysis states in source that it assumes the Independence Heuristic;
+the Espitau--Joux--Kharchenko dual-hybrid~\cite{ejk20} is exported
+separately (\texttt{dual\_hybrid\_ejk20}) and exposes the
+\texttt{opt\_step}/\texttt{mitm}/\texttt{fft} knobs, but is
+\emph{not} part of \texttt{LWE.estimate}'s default suite at this HEAD.
+% source: trust/knobs.py NON_EXPOSED ("dual-attack optimizer knobs on the
+% default-path dual attack ... `LWE.dual_hybrid` ... is `lwe_dual.matsov`");
+% trust/kyber_verdict.md §3 ("the estimator's `lwe_dual.py` states this in
+% source: `Here, assume the Independence Heuristic, cf. [ia.cr/2023/302]`").
+
+% =====================================================================
+\section{Audit methodology}\label{sec:method}
+
+\subsection{Threat model for the audit}\label{sec:framework-intro}
+
+The audit's object is the \emph{tool}, not the schemes: we hold each
+parameter set fixed and vary only internal modeling choices.  The
+auditable surface divides into (i) knobs the API exposes, (ii) choices
+hard-coded or absent from the API, and (iii) the mathematical
+heuristics the cost records feed on.  We handle (i) by exhaustive
+sweep, (ii) by verbatim documentation (never approximation), and (iii)
+by experiment (Sections~\ref{sec:validation}
+and~\ref{sec:repetition}).
+
+\subsection{Knob registry and logging}
+% Source: trust/knobs.py (KNOBS dict, 10 knobs; NON_EXPOSED dict);
+% trust/harness.py (architecture, append-only log); trust/run_sweep.py (CLI).
+The registry \texttt{trust/knobs.py} declares ten knobs, each with its
+default, the attacks it applies to, and a value grid:
+\texttt{red\_cost\_model} (11 cost-model classes),
+\texttt{red\_shape\_model} (4 simulators; primal/SIS only ---
+the dual attacks fix \texttt{GSA} internally),
+\texttt{nn\_search\_cost} (21 sub-model cells over the Kyber/GJ21/MATZOV
+bases), \texttt{opt\_step} $\in \{1,2,4,8,16\}$,
+\texttt{success\_probability} $\in \{0.51, 0.90, 0.99, 0.999\}$,
+\texttt{mitm\_optimization} $\in \{\texttt{False}, \texttt{analytical},
+\texttt{numerical}\}$, \texttt{fft} $\in \{\texttt{True},
+\texttt{False}\}$, \texttt{optimize\_d}, the global optimizer-range
+cap \texttt{conf.max\_beta} $\in \{1024, 1754\}$, and a
+\texttt{determinism} pseudo-knob (below).
+
+Choices the API does \emph{not} expose are reported verbatim in the
+registry, never approximated: there is no switchable memory (RAM vs.\
+gate) cost model --- memory enters implicitly through the gate-model
+classes and is recorded per run as the \texttt{mem} field; there is no
+optimizer seed (all optimizers are deterministic gradient/binary
+searches); no float-tolerance knob (Sage's \texttt{RR} precision is
+fixed at 53 bits with no API); the dual attacks'
+\texttt{early\_abort\_range} patience and step functions are
+hard-coded; there is no CBA-style optimizer.  Two structurally
+interesting absences: the default-path dual attack exposes no
+optimizer knobs at all, and the \texttt{dual\_attack} shape model is
+not settable.
+
+Every run --- one call into the estimator under one knob
+configuration --- is appended to \texttt{trust/results/
+run\_log.jsonl}, an append-only log recording scheme, knob
+configuration, full cost records (including \texttt{mem} and the dual
+attacks' $\beta$, $\beta_{\mathrm{sieve}}$, $N$, $m$, $\zeta$, $t$, $p$),
+errors, wall time, machine profile and estimator commit; each sweep
+additionally writes \texttt{results/sensitivity\_<scheme>.json}.  The
+Phase~A audit comprises \textbf{668 logged runs} over twelve schemes.
+% source: wc -l trust/results/run_log.jsonl = 668; trust/SENSITIVITY.md
+% per-scheme "runs/errors/wall time" lines: Kyber512 60 (9 errors) 758.3 s;
+% Kyber768 60 (9) 2639.5 s; Kyber1024 36 (2) 2787.7 s; ML-DSA-44 40 (0)
+% 334.8 s; ML-DSA-65 40 (1) 609.7 s; ML-DSA-87 23 (1) 335.3 s; Frodo640 60
+% (7) 2945.4 s; Frodo976 70 (1) 1852.9 s; Frodo1344 70 (1) 630.7 s;
+% NTRU-HRSS-701 19 (0) 1770.9 s; Hawk-512 60 (7) 2701.7 s; Hawk-1024 70 (1)
+% 1826.3 s.
+
+\subsection{Determinism study}\label{sec:determinism}
+Because the estimator exposes no RNG, \emph{seed-perturbation} in the
+usual sense is impossible; instead the registry's
+\texttt{determinism} pseudo-knob (i) re-runs an identical
+configuration and diffs the outputs bit-for-bit, and (ii) emulates
+multistart through the documented optimizer arguments
+\texttt{opt\_step}, \texttt{optimize\_d} and
+\texttt{success\_probability}.  Result: for every scheme, identical
+configuration re-runs produce identical outputs (no diffs), and the
+optimizer-related knobs move the best-attack cost by at most
+$1.57$ bits (\texttt{success\_probability} on Kyber-512:
+$0.51 \to 148.5$, $0.999 \to 150.0$) while \texttt{opt\_step} and
+\texttt{conf.max\_beta} move it by $0.00$ bits.  The estimator's
+determinism is a genuine property, and optimizer-range variance is
+negligible relative to model-choice variance.
+% source: trust/SENSITIVITY.md "Determinism check: identical configuration
+% re-run -> identical outputs (no diffs)" (all 12 schemes) and the isolated
+% knob tables (success_probability spread 1.57; opt_step 0.00; conf.max_beta
+% 0.00; determinism 0.00).
+
+\subsection{Sweep profiles}
+Per-run wall time on a single Apple-silicon Mac (M3, 12 cores)
+% source: dualattacks/VALIDITY.md header ("Machine: Apple M3 (12 cores)");
+% ENVIRONMENT.md ("Apple Silicon Mac (M-series)").
+forced three documented profiles
+(recorded per run in each results JSON):
+\textbf{fast} (60 runs; 40 for SIS): the full grid --- 11 reduction-cost
+models over the all-attacks estimate, 4 shape simulators, 21 NN-submodel
+runs, \texttt{opt\_step} $\in \{1,2,4,8,16\}$,
+\texttt{success\_probability} $\in \{0.51,0.90,0.99,0.999\}$ on the
+dual attacks, the MitM/FFT/\texttt{optimize\_d} grids, the
+\texttt{max\_beta} grid, and the determinism pair;
+\textbf{lite} (36; 23 for SIS): NN sub-models restricted to the MATZOV
+base with 4 sub-models, \texttt{opt\_step} $\in \{4,16\}$,
+\texttt{success\_probability} $\in \{0.51, 0.99\}$;
+\textbf{tiny} (70, mostly cheap per-attack calls): the 11 cost models
+swept on the per-attack calls instead of 11 full all-attacks estimates,
+NN restricted to MATZOV $\times$ 3 sub-models, plus one default full
+estimate.  Used for Kyber512, Kyber768, ML-DSA-44, ML-DSA-65, Frodo640,
+Hawk-512 (fast); Kyber1024, ML-DSA-87 (lite); Frodo976, Frodo1344,
+Hawk-1024 (tiny).
+% source: trust/SENSITIVITY.md "Grid sizes and reductions (honest-coverage
+% disclosure)".
+
+\subsection{The defensible model set}\label{sec:defensible}
+% Source: trust/kyber_verdict.md §1; dualattacks/analyze_defensible.py
+% (DEFENSIBLE_RED constant); dualattacks/results/defensible_sensitivity.json
+% ("defensible_set").
+An interval over \emph{all} exposed settings answers a different
+question than the one PQC users ask: nothing cited in a security claim
+uses \texttt{ChaLoy21} or \texttt{CheNgu12}.  Per the
+adversarial-review guidance (PHASE-B-SPEC.md, Amendment 4, item F7),
+the defensible set was fixed \emph{before} the interval recomputation:
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item \textbf{Included:} \texttt{red\_cost\_model} $\in$
+$\{$\texttt{MATZOV}, \texttt{BDGL16}, \texttt{GJ21}, \texttt{Kyber}$\}$
+--- the estimator default and NIST-process model, the Kyber team's
+classical verification baseline, the Guo--Johansson dual-attack line,
+and the Kyber submission's own model --- with \emph{every}
+nearest-neighbour sub-model cell of the Kyber/GJ21/MATZOV classes
+(7 each); each (base, nn) pair is a legitimate cell of the
+red\_cost $\times$ nn surface.
+\item \textbf{Excluded, with recorded reasons:} \texttt{CheNgu12},
+\texttt{LaaMosPol14}, \texttt{ABFKSW20}, \texttt{ABLR21},
+\texttt{ChaLoy21} (legacy / poly-space models not cited in current PQC
+claims); \texttt{ADPS16} classical and quantum (core-SVP counting,
+superseded; retained only as boundary cases);
+\texttt{mitm\_optimization} $\in \{$analytical, numerical$\}$ on the
+EJK20 dual-hybrid (crashes: \texttt{RuntimeError: $\beta = 47 > d =
+26$} --- no numbers exist to include).  The 7 Kyber-class NN cells
+crash on \texttt{LWE.dual\_matzov} (Section~\ref{sec:defects}), a
+logged estimator defect; those cells enter only through the
+full-estimate default-NN run.
+\end{itemize}
+
+\subsection{Machine and environment}
+Estimator runs execute under Sage 3.11 (conda-forge) via
+\texttt{micromamba}; the vendored estimator source is never modified
+(\texttt{conf.max\_beta} monkeypatching is applied and restored around
+each run).  One environment fix was applied \emph{before} any Phase-A
+run: the Sage environment's \texttt{mpmath} was downgraded
+$1.4.1 \to 1.3.0$ to repair Sage's \texttt{erf} conversion (a
+\texttt{gmpy2.mpz} TypeError that crashed the SIS infinity-norm path)
+--- an environment bug, not an estimator bug.
+% source: trust/SENSITIVITY.md header ("Environment fix applied before any
+% run: sage-env mpmath downgraded 1.4.1 -> 1.3.0 ..."); trust/harness.py
+% ("The vendored estimator source is never modified").
+The Phase-B experiments run under Python 3.15.3 with fpylll 0.6.4 /
+fplll 5.5.0 and a g6k arm64 source build (three documented patches:
+guarding x86-only \texttt{immintrin.h}, clang-compatible shuffles, a
+VLA fix); g6k passes its upstream sieve smoke test after patching.
+% source: dualattacks/VALIDITY.md header; dualattacks/README.md "g6k status"
+% (patch list, CXX=clang++ -std=c++17).
+% =====================================================================
+\section{Sensitivity results}\label{sec:sensitivity}
+% All numbers in this section: trust/SENSITIVITY.md (generated from
+% trust/results/sensitivity_<scheme>.json, mirrored entry-by-entry in the
+% append-only trust/results/run_log.jsonl) and
+% dualattacks/results/defensible_sensitivity.json (defensible-set
+% recomputation by dualattacks/analyze_defensible.py).
+
+\subsection{All-knob spreads, and why they mislead}
+
+Table~\ref{tab:spreads} gives the headline quantities.  Across all
+exposed knob settings, the best-attack cost of a fixed parameter set
+varies by \textbf{96.1 to 3{,}082.1 bits} --- from Kyber-512's 96.13
+bits to Frodo-1344's 3{,}082.10 bits.  We report these numbers because
+they were the pre-registered falsification bound for the sensitivity
+hypothesis (a total spread below 1 bit on all schemes would have
+refuted it), but they are \emph{not} the operationally meaningful
+figure, and presenting them as such would be its own form of
+overclaiming:
+% source: trust/SENSITIVITY.md "Headline spread numbers" table
+% (spread column: 96.13, 157.56, 243.40, 204.74, 345.27, 573.43, 1753.37,
+% 2547.04, 3082.10, 175.27, 1158.36, 2559.37); PROJECT-SPEC.md H1 falsifier
+% ("total spread across all knobs < 1 bit ... -> no meaningful sensitivity
+% result").
+
+\begin{longtable}{@{}lrrrrrr@{}}
+\caption{Best-attack cost of each scheme (log$_2$): all-knob minimum,
+classical-only minimum, modern-gate-model minimum, all-knob spread
+(bits), NIST category, and the classical minimum's margin to the
+category threshold (negative = below).  Source:
+\texttt{trust/SENSITIVITY.md}, headline table; defensible-set
+intervals from \texttt{dualattacks/results/defensible\_sensitivity.json}.}
+\label{tab:spreads}\\
+\toprule
+scheme & min (all) & min (class.) & min (modern) & all-knob spread & cat & margin \\
+\midrule
+\endfirsthead
+\toprule
+scheme & min (all) & min (class.) & min (modern) & all-knob spread & cat & margin \\
+\midrule
+\endhead
+Kyber512 & 102.8 & 102.8 & 131.8 & 96.13 & 1 & $-40.2$ \\
+Kyber768 & 155.7 & 155.7 & 183.4 & 157.56 & 3 & $-51.3$ \\
+Kyber1024 & 215.4 & 215.4 & 243.1 & 243.40 & 5 & $-56.6$ \\
+ML-DSA-44 & 107.2 & 107.2 & 140.2 & 204.74 & 1 & $-35.8$ \\
+ML-DSA-65 & 155.0 & 155.0 & 187.2 & 345.27 & 3 & $-52.0$ \\
+ML-DSA-87 & 223.1 & 223.1 & 254.2 & 573.43 & 5 & $-48.9$ \\
+Frodo640 & 124.6 & 124.6 & 154.1 & 1753.37 & 1 & $-18.4$ \\
+Frodo976 & 179.0 & 179.0 & 224.0 & 2547.04 & 3 & $-28.0$ \\
+Frodo1344 & 231.9 & 231.9 & 281.7 & 3082.10 & 5 & $-40.1$ \\
+NTRU-HRSS-701 & 120.9 & 120.9 & 157.5 & 175.27 & 1 & $-22.1$ \\
+Hawk-512 & 78.6 & 78.6 & 109.0 & 1158.36 & 1 & $-64.4$ \\
+Hawk-1024 & 169.6 & 169.6 & 213.8 & 2559.37 & 5 & $-102.4$ \\
+\bottomrule
+\end{longtable}
+
+\paragraph{An honest note on the all-knob numbers.}  The all-knob
+minimum is attained, for every LWE scheme, by the legacy poly-space
+cost model \texttt{ChaLoy21} (e.g.\ 102.8 bits on Kyber-512) or by
+crashed MitM code paths that report enormous but meaningless costs at
+the top end (Frodo-640's \texttt{dual\_hybrid\_ejk20} MitM branch
+reports up to $2^{1878.0}$; Frodo-976 $2^{2726.0}$; Frodo-1344
+$2^{3314.0}$; Hawk-1024 $2^{2729.0}$).  These are exactly the settings
+\emph{nobody cites}: poly-space models and the broken MitM branch.
+The all-knob spread therefore measures the size of the estimator's
+exposed configuration space, not the uncertainty a practitioner
+faces.  The operationally relevant restriction is the defensible set
+of Section~\ref{sec:defensible}, which we analyse next.  (The
+classical-only minimum in Table~\ref{tab:spreads} excludes the
+ADPS16-quantum and depth-width quantum NN sub-models; the
+modern-gate-model minimum restricts to
+BDGL16/Kyber/GJ21/MATZOV.)
+% source: trust/SENSITIVITY.md isolated knob tables (red_cost_model rows:
+% Kyber512 ChaLoy21 102.8 ... CheNgu12 199.0; Frodo640 mitm_optimization
+% numerical 1875.2 / analytical 1878.0; Frodo976 2721.7/2726.0; Frodo1344
+% 3309.7/3314.0; Hawk-1024 2725.2/2729.0; Hawk-512 1236.5/1237.0) and the
+% "Reading:" paragraph under the headline table.
+
+\subsection{Defensible-set spreads}
+% source: dualattacks/results/defensible_sensitivity.json ("schemes" table,
+% defensible_spread and defensible_interval_log2 fields, computed by
+% dualattacks/analyze_defensible.py from the run log).
+Recomputing each scheme's best-attack interval over the defensible
+model set collapses the spreads dramatically
+(Table~\ref{tab:defensible}): \textbf{6.74 bits (NTRU-HRSS-701) to
+35.43 bits (Kyber-1024)}.  Kyber-768 and Frodo-1344 both spread 24.72
+bits; ML-DSA-87, 30.58.  Two structural facts drive the defensible
+spread.  First, the dual-sieve attacks form the bottom of the
+interval: on Kyber-512 the cheapest defensible cell is
+\texttt{MATZOV(nn='list\_decoding-t\_count')} at $2^{131.8}$, versus
+the best primal attack (\texttt{usvp}/\texttt{bdd}) at $2^{140.2}$
+under MATZOV's model.  Second, the cost-model choice forms the top:
+the Kyber submission's own model and GJ21 place the best attack at
+$2^{146.8}$.
+
+\begin{table}[t]
+\centering
+\caption{Defensible-set intervals for the best-attack cost (log$_2$),
+computed from the audit log by \texttt{dualattacks/analyze\_defensible.py};
+machine-readable form in \texttt{dualattacks/results/
+defensible\_sensitivity.json}.  NIST category thresholds:
+$2^{143}/2^{207}/2^{272}$ (Cat.\ 1/3/5).}
+\label{tab:defensible}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+scheme & defensible interval & spread (bits) & threshold in interval? \\
+\midrule
+Kyber512 & $[131.8,\, 146.8]$ & 14.97 & yes ($2^{143}$) \\
+Kyber768 & $[183.4,\, 208.1]$ & 24.72 & yes ($2^{207}$) \\
+Kyber1024 & $[243.1,\, 278.5]$ & 35.43 & yes ($2^{272}$) \\
+ML-DSA-44 & $[140.2,\, 155.9]$ & 15.70 & yes ($2^{143}$) \\
+ML-DSA-65 & $[187.2,\, 208.7]$ & 21.47 & yes ($2^{207}$) \\
+ML-DSA-87 & $[254.2,\, 284.8]$ & 30.58 & yes ($2^{272}$) \\
+Frodo640 & $[154.1,\, 169.7]$ & 15.51 & no \\
+Frodo976 & $[211.0,\, 225.2]$ & 14.16 & no \\
+Frodo1344 & $[263.2,\, 287.9]$ & 24.72 & yes ($2^{272}$) \\
+NTRU-HRSS-701 & $[157.5,\, 164.3]$ & 6.74 & no \\
+Hawk-512$^{\dagger}$ & $[109.0,\, 119.9]$ & 10.91 & no \\
+Hawk-1024$^{\dagger}$ & $[202.0,\, 215.3]$ & 13.28 & no \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent$^{\dagger}$ Hawk uses the labelled $q$-ary surrogate of
+Section~\ref{sec:limitations}; only its spread is meaningful.
+
+Seven of the twelve defensible intervals straddle their own category
+threshold (Kyber512, Kyber768, Ky1024, ML-DSA-44/65/87, Frodo1344);
+the Frodo640/976 and NTRU intervals sit entirely above theirs, and the
+Hawk intervals entirely below (surrogate caveat applies).
+% source: intervals as in this table (defensible_sensitivity.json);
+% thresholds 2^143/2^207/2^272 (trust/SENSITIVITY.md margin rows).
+
+Two observations sharpen the result.  First, \emph{for every audited
+scheme there exists a legitimate knob setting under which the best
+attack falls below the NIST category threshold}: the classical-only
+minimum sits $18.4$ to $102.4$ bits under the threshold
+(Table~\ref{tab:spreads}, margin column).  This is not a claim that
+the schemes are broken --- the sub-threshold settings are
+unvalidated in exactly the way Section~\ref{sec:validation} makes
+precise for the dual-sieve ones --- but it does mean a point estimate
+can be manufactured on either side of a category boundary by model
+choice alone.  Second, the defensible spread of Kyber-1024 (35.43
+bits) exceeds the entire Cat.-5 threshold headroom question: an
+interval of that width cannot support any single-number claim about a
+category.
+
+\subsection{One-at-a-time sweeps vs.\ the joint surface}
+% source: dualattacks/results/defensible_sensitivity.json
+% ("Kyber512_interaction", cells_dual_hybrid_matzov, joint spread 14.97);
+% trust/kyber_verdict.md §1 ("the joint (red_cost x nn) spread is 14.97
+% bits, bounded by ... 17.19 bits").
+For Kyber-512 we evaluated the joint \texttt{red\_cost} $\times$
+\texttt{nn} surface directly (14 valid dual cells; the 7 Kyber-class
+cells crash, Section~\ref{sec:defects}): the joint spread of the
+best-attack cost is \textbf{14.97 bits}, bounded above by the sum of
+the maximal marginal spreads, \textbf{17.19 bits}.  The two dominant
+knobs interact \emph{sub}-additively, so one-at-a-time sweeps nearly
+bound the joint spread, and they overshoot by ${\sim}15\%$: the
+one-at-a-time interval is conservative, not optimistic.  This is a
+useful sanity property for audit methodology --- it means the
+standard practice of isolated knob studies is not systematically
+blind to interactions here --- though we caution that it was verified
+on one scheme only.
+
+\subsection{Isolated knob effects (Kyber-512 exemplar)}
+% source: trust/SENSITIVITY.md Kyber512 "Isolated knob effects" table.
+On Kyber-512 (fast profile, 60 runs, 9 logged errors), the isolated
+effects of the exposed knobs on the best-attack cost are:
+\texttt{red\_cost\_model}: 96.13 bits (ChaLoy21 $102.8$ \ldots
+CheNgu12 $199.0$); \texttt{nn\_search\_cost}: 45.55 bits
+(MATZOV\,\texttt{t\_count} $131.8$ \ldots all\_pairs-classical
+$177.4$); \texttt{red\_shape\_model}: 1.95 bits (CN11 vs.\ GSA
+variants); \texttt{fft}: 1.74; \texttt{success\_probability}: 1.57;
+\texttt{opt\_step}, \texttt{mitm\_optimization},
+\texttt{optimize\_d}, \texttt{conf.max\_beta}, determinism: 0.00.
+The pattern is representative: on every LWE scheme the reduction-cost
+model and NN sub-model dominate, the shape simulator contributes
+$0.8$--$24.7$ bits, and the optimizer-side knobs are noise-level.
+% source: trust/SENSITIVITY.md isolated knob tables (red_shape_model
+% spreads: Kyber512 1.95, Kyber768 3.92, Kyber1024 6.62, ML-DSA-65 15.69,
+% ML-DSA-87 24.66, Frodo640 2.04, Frodo976 2.95, Frodo1344 4.05, NTRU
+% 1.81, Hawk-512 0.80, Hawk-1024 2.51; success_probability spreads
+% 0.87-1.58).
+
+On the defensible set the interval bottom comes from the NN
+sub-model choice inside MATZOV's own class, not from the base-model
+choice: the defensible full-estimate best-attack values per base
+model are MATZOV $140.2$, BDGL16 $142.6$, Kyber $146.8$, GJ21
+$146.8$ (a $6.6$-bit marginal cost-model spread over full
+estimates), while the cheapest defensible dual cell overall is
+MATZOV\,\texttt{list\_decoding-t\_count} at $131.8$.
+% source: defensible_sensitivity.json Kyber512_interaction
+% best_other_attack_per_base and cells_dual_hybrid_matzov.
+
+% =====================================================================
+\section{Score-prediction validation}\label{sec:validation}
+% Source: dualattacks/VALIDITY.md (FINAL, revised after adversarial review),
+% dualattacks/predictions.py, dualattacks/run_within_db.py,
+% dualattacks/results/{within_db_*.json, robust_stats.json,
+% predictions_implemented_at.txt}.
+
+\subsection{Design}
+The pre-registered question (PHASE-B-SPEC.md) was a head-to-head
+adjudication of the estimator's default (independence) score model
+against the Ducas--Pulles corrected model, by exact KS tests of
+predicted vs.\ empirical score CDFs on a fixed grid:
+$n \in \{40,50,60,70,80\}$, $q = 3329$, $\alpha \in \{0.005, 0.01\}$,
+binary and CBD secrets, 20 seeds per point, decision rule fixed before
+data.  The sieve-regime extension (pre-registered Amendment 1) uses
+the full output database of a g6k \texttt{bgj1} sieve on 56 projected
+coordinates of the BKZ-20-reduced kernel basis (${\sim}10{,}080$
+vectors per db), lifted to exact kernel vectors; instances are
+$\mathbf{b} = \mathbf{A}\mathbf{s} + \mathbf{e} \bmod q$ with
+$m = 4n$ samples and $\sigma = \alpha q$.
+% source: PHASE-B-SPEC.md (grid, decision rule); Amendment 1 (sieve design,
+% 10-seed minimum, machine contention); dualattacks/VALIDITY.md §2.
+
+After the adversarial review, the model set was corrected
+(Amendment 3): the originally implemented per-vector ``M2'' was a
+strawman for the sieve regime, and the real joint models were
+implemented \emph{before} the within-db data was collected
+(Amendment 4, timestamped; implementation date recorded in
+\texttt{results/predictions\_implemented\_at.txt}):
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item \textbf{M1} --- independence heuristic: $\Var = N/2$, exact first
+moment (the estimator's default input);
+\item \textbf{M2} --- per-vector exact second moments (the literal
+i.i.d.-db reading of Ducas--Pulles' $V_S(rp)$; no cross terms);
+\item \textbf{M3} ``DP-joint'' --- the fixed-database exact pairwise
+decomposition, Eqs.~\eqref{eq:decomp}--\eqref{eq:cov}: per-vector terms
+exact for the rounded-Gaussian error via a per-coordinate
+characteristic table, pair terms under the continuous-Gaussian reading
+$\mu(\mathbf{v}) \approx e^{-c\|\mathbf{v}\|^2}$,
+$c = 2\pi^2\sigma^2/q^2$, validated on every db against the exact
+expression on $2 \times 10^5$ random pairs (max log-deviation $0.0035$,
+i.e.\ ${\approx}0.35\%$); the $O(N^2)$ sum runs in blocks over the
+Gram matrix ($10^8$ ordered pairs in seconds);
+\item \textbf{M4} --- the Li--Zheng closed form, Eq.~\eqref{eq:lz},
+both readings of $\ell$.
+\end{itemize}
+% source: dualattacks/predictions.py (docstrings + code); VALIDITY.md §3;
+% PHASE-B-SPEC.md Amendment 4 item 1 (M3/M4 validation numbers below).
+Both joint models were validated against Monte-Carlo \emph{before
+use}: on a synthetic $400 \times 24$ db with $4 \times 10^5$ fresh
+errors, M3 predicts $213.53$, M4 predicts $212.42$, simulation gives
+$213.60 \pm 0.48$.
+
+\subsection{The within-database design}\label{sec:withindb}
+The original grid confounds the two sources of randomness: each sample
+has a \emph{different db and a different} $\mathbf{e}$.  But the
+attack-relevant quantity --- the one the estimator's success condition
+consumes --- is the score variance at a \emph{fixed} sieve database
+over fresh targets.  The within-db design
+(\texttt{run\_within\_db.py}) measures it directly: fix the db; score
+$T = 200$ fresh LWE instances (fresh $(\mathbf{s}, \mathbf{e})$;
+independent RNG streams per trial); repeat over independent dbs (5 per
+point unless noted); 2{,}000 H0 uniform-target scores per db as a
+control.  The variance decomposition
+$\E_{\mathrm{db}}[\Var(S \mid \mathrm{db})] +
+\Var_{\mathrm{db}}(\E[S \mid \mathrm{db}])$ separates the two
+contributions.  Table~\ref{tab:withindb} is the central measurement of
+this paper.
+
+\begin{table}[t]
+\centering
+\caption{Within-db variance measurements
+(\texttt{results/within\_db\_*.json}; medians/aggregates as in
+VALIDITY.md \S4).  ``ratio vs.\ M1'' = measured
+$\E[\Var(S \mid \mathrm{db})]$ divided by the independence
+prediction; ``meas./M3'' = divided by the M3 per-db prediction
+(mean over dbs).  Every number is read from the committed JSON
+records by the analysis scripts; none is hand-entered.}
+\label{tab:withindb}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+point $(n,\alpha)$ & dbs & $\E[\Var(S\|\mathrm{db})]$ & per-db range &
+M1 pred. & ratio vs.\ M1 & meas./M3 \\
+\midrule
+40, 0.005 (strong) & 5 & 54{,}507 & 40{,}177--64{,}507 & 5{,}040 &
+$\mathbf{10.81}$ & $\mathbf{1.025}$ ($0.86$--$1.11$) \\
+40, 0.010 (weak) & 5 & 5{,}418 & 4{,}616--6{,}091 & 5{,}040 &
+$1.075 \pm 0.10$ & $1.075$ \\
+45, 0.005 & 3 & 6{,}152 & 5{,}942--6{,}381 & 5{,}040 & $1.221$ &
+$\mathbf{1.001}$ \\
+40, 0.0075 & 6 & 5{,}492 & 4{,}905--6{,}033 & 5{,}040 & $1.09$ &
+$1.067$ \\
+50, 0.010 & 3 & 4{,}763 & 4{,}411--5{,}163 & 5{,}040 &
+$0.945 \pm 0.05$ & $0.945$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Findings at the strong point:
+(i) the between-db component $\Var_{\mathrm{db}}(\text{mean within
+db}) = 490$, only $0.9\%$ of the total --- the variance is a property
+of the score given the db, so per-db predictions are meaningful;
+(ii) the cross-vector covariance terms carry \textbf{89--91\%} of the
+total variance;
+(iii) the Li--Zheng closed form tracks even the db-to-db variation
+(the least-predictable db is the least-predicted one);
+(iv) the H0 (uniform-target) variance is $4{,}825$--$5{,}046$ against
+the predicted $5{,}040$ --- \emph{no excess}, because the cross terms
+vanish for uniform targets (orthogonality of distinct characters; the
+db contains no $\pm$-pairs mod $q$).  The inflation is a
+correct-guess-side phenomenon.
+% source: dualattacks/VALIDITY.md §4 ("Additional findings at the strong
+% point").
+The crossover sits where the theory says: the Gaussian window
+$c = 2\pi^2\alpha^2$ tightens as $\alpha$ grows and kills the cross
+terms --- at $\alpha = 0.01$ the predicted excess is $0.001\%$ and the
+measured one is $7.5\% \pm 10\%$.
+
+\textbf{Verdict.}  At every tested point the measured within-db
+variance matches the exact pairwise / Li--Zheng prediction within
+$0.1$--$7.5\%$ (all within sampling error), while M1 misses by up to
+$10.8\times$.  The real models absorb the excess --- completely.
+
+\subsection{Robust statistics over the full seed pool}
+% source: dualattacks/VALIDITY.md §5.1 (generated by analyze_robust.py;
+% full jackknife distributions in results/robust_stats.json).
+To place the within-db measurement in context we recomputed the
+grid-level variance ratios over the full seed pool (original seeds
+$1000$--$1009$ plus extension seeds $1100$--$1119$/$1114$; 350 sieve
+runs completed, zero failures), using leave-one-out and
+leave-two-out jackknifes and \emph{exact} KS tests (simple hypothesis:
+parameters predicted per seed, not fitted; $\chi^2$ confidence
+intervals were dropped as circular).  Table~\ref{tab:robust} reports
+the clean-instrument rows.
+
+\begin{table}[t]
+\centering
+\caption{Grid-level empirical/M1 variance ratios over independent
+draws (\texttt{results/robust\_stats.json}; VALIDITY.md \S5.1).
+$^{**}$ = rejected by the exact KS test at the pre-registered $0.01$
+level.  ``bin'' = binary-series seeds only; ``pool'' = both secret
+distributions pooled (their paired correlation is ${\approx}0$ at
+$n \geq 45$; see \S\ref{sec:lesson}).}
+\label{tab:robust}
+\small
+\begin{tabular}{@{}rrrlrrr@{}}
+\toprule
+$n$ & $\alpha$ & mode & seeds & ratio & LOO median [min, max] & KS $p$ \\
+\midrule
+40 & 0.0025 & bin & 20 & 127.29 & 130.28 $[94.25, 134.36]$ & $0.0000^{**}$ \\
+40 & 0.005 & bin & 35 & 18.49 & 18.78 $[13.26, 19.05]$ & $0.0008^{**}$ \\
+40 & 0.0075 & bin & 26 & 0.97 & 0.99 $[0.84, 1.01]$ & 0.030 \\
+40 & 0.01 & bin & 15 & 1.10 & 1.15 $[0.79, 1.19]$ & 0.33 \\
+45 & 0.005 & pool & 33 & 0.97 & 0.99 $[0.73, 1.00]$ & 0.12 \\
+50 & 0.005 & pool & 50 & 1.01 & 1.02 $[0.84, 1.03]$ & 0.79 \\
+50 & 0.01 & pool & 23 & 0.93 & 0.96 $[0.81, 0.98]$ & 0.92 \\
+60 & 0.005 & pool & 20 & 1.67 & 1.74 $[1.35, 1.76]$ & 0.49 \\
+60 & 0.01 & pool & 20 & 0.98 & 0.99 $[0.86, 1.03]$ & 0.34 \\
+70 & 0.005 & pool & 20 & 1.25 & 1.29 $[0.96, 1.32]$ & 0.89 \\
+70 & 0.01 & pool & 20 & 0.74 & 0.77 $[0.54, 0.78]$ & 0.41 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Reading: at $\alpha \leq 0.005$, $n = 40$ the M1 ratio is $18.5$--$127$
+with jackknife ranges far from 1, and the exact KS test rejects the
+predicted Gaussian CDF ($p \leq 0.0008$) --- M1 is falsified as a
+variance model there, decisively and robustly.  Everywhere else the
+ratios sit in $0.93$--$1.67$ with no KS rejection at the 0.01 level,
+and the mild elevations are partly predicted by M3 itself (at
+$(45, 0.005)$ the model predicts $1.22$; the within-db measurement
+gives $1.221$).  At $\alpha = 0.0025$ the excess grows to
+${\sim}127\times$ (20 independent seeds, LOO $[94, 134]$); the
+Li--Zheng equal-length closed form predicts ${\sim}102$ there --- a
+$20\%$ gap at the most extreme point, the per-db exact model being the
+accurate instrument.
+% source: PHASE-C-SYNTHESIS.md Amendment 5 item 2; VALIDITY.md §5.1.
+
+\paragraph{Power analysis, to prevent over-reading.}  Under a
+two-sided level-$0.05$ variance-ratio test, at 10--25 seeds a true
+$1.5$--$2\times$ deviation is usually undetectable (detection
+probability $0.18$--$0.63$ under Gaussian sampling, less under $t_5$);
+at 50 seeds a $2\times$ effect is detected with probability $0.93$.
+The $0.6$--$1.2\times$ entries in Table~\ref{tab:robust} are therefore
+explicitly \emph{not interpreted}.
+% source: VALIDITY.md §5.1 power table (rows: 10 seeds 0.18/0.20, 0.39/0.34,
+% 0.71/0.59, 0.92/0.85, 0.99/0.98; 20 seeds 0.29/0.29, 0.63/0.52, 0.93/0.83,
+% 1.00/0.98, 1.00; 50 seeds 0.56/0.47, 0.93/0.82, 1.00, 1.00, 1.00).
+
+\subsection{Negative and null results, retained}
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item \textbf{Non-sieve adjudication: null.}  In the BKZ-only regime
+(20 points $\times$ 20 seeds, $n \leq 80$), the M1 and M2 variance
+formulas agree to ${\sim}0.1\%$ at BKZ-20 vector norms and both match
+the empirical score distributions (KS $p$ median ${\approx}0.5$;
+grid-level M1 ratios $0.85$--$1.2$).  No adjudication is possible
+there; the regime is safe for the estimator's defaults at our scale.
+% source: PHASE-C-SYNTHESIS.md Claim 2; VALIDITY.md §9 item 2 and §8 row 1.
+\item \textbf{$n = 80$ fplll aborts.}  At $n = 80$, 15/20 seeds
+complete; 5 seeds per point abort irrecoverably inside fplll's BKZ
+(``infinite loop in babai'', including the \texttt{dpe} and
+bounded-tour fallback paths).  These are logged as failures in
+\texttt{results/grid\_n80\_*.json}, never imputed; the $n{=}80$ points
+are reported with 15 seeds.
+% source: PHASE-B-SPEC.md second amendment note.
+\item \textbf{Unresolved weak-point deficits.}  The pooled ratios
+below 1 at $(40, 0.0075)$: $0.76$, $(50, 0.01)$: $0.61$, $(70, 0.01)$:
+$0.74$ in the raw grid are documented as unresolved small-sample /
+db-heterogeneity phenomena under the Amendment-4 anomaly protocol;
+the dedicated within-db instruments at $(40, 0.0075)$ and $(50,
+0.01)$ measured $1.09$ and $0.945 \pm 0.05$.  They occur only where
+the distinguisher has no signal ($z < 0.5$) and carry no
+attack-relevant consequence, but we do not claim they are fully
+understood.
+% source: PHASE-C-SYNTHESIS.md Amendment 5 item 6; VALIDITY.md §5.2.
+\end{itemize}
+
+\subsection{A methodology lesson: the RNG-stream-overlap instrument
+flaw}\label{sec:lesson}
+% source: dualattacks/VALIDITY.md §5.2; PHASE-B-SPEC.md Amendment 3 item 2-4.
+The anomaly protocol (Amendment 4, item 8), triggered by the sub-1
+pooled ratios, found that the original grid's ``binary vs.\ CBD''
+axis was worse than a no-op:
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item By construction the score depends only on $(\mathrm{db},
+\mathbf{e})$, not on the secret distribution --- the axis was a no-op
+from the start (Amendment 3).
+\item Worse: at the same seed, the binary and CBD arms share the
+matrix $\mathbf{A}$ (the first draw of a shared RNG stream), hence
+deterministically the \emph{same} sieve database (verified: predicted
+means identical to machine precision at every paired point), and
+their error vectors are not independent either: at $n = 40$ the two
+arms share \textbf{102 of 160} identical underlying normal draws
+(sorted-value correlation $0.998$) --- an overlap of the numpy PCG64
+stream segments consumed by the instance generator.
+\item Consequently the paired scores correlate $0.33$--$0.47$ at every
+$n = 40$ point (vs.\ ${\approx}0$ at $n \geq 45$), and the pooled
+per-point variance estimates mix partially duplicated draws: unbiased,
+but with far larger sampling variance than the nominal
+$\chi^2$/jackknife assume.
+\end{itemize}
+This dissolves the anomalies that triggered the investigation: the
+original grid's ``$33\times$ (binary) vs.\ $5.4\times$ (cbd)'' contrast
+was two heavily correlated subsamples of one heavy-tailed
+distribution.  Three consequences: (i) all variance claims are
+restated on the clean instruments (within-db design; distinct-seed
+series), and the headlines of this paper are unaffected; (ii)
+\texttt{reduction.py} gained
+\texttt{gen\_instance\_independent} (three independent RNG streams)
+plus a warning, so future runs cannot reproduce the defect; (iii) the
+CBD runs are retained in \texttt{results/} as clearly-labelled paired
+replicates.  We publish this episode because audit-style
+cryptanalysis is exactly where such instrument flaws produce
+false discoveries; our own interim report contained one.
+
+\textbf{What was retracted.}  The interim claim of an ``unexplained
+${\sim}33\times$ variance excess'' (original Claim 3) is retracted in
+its entirety: with the real joint covariance models implemented, the
+excess is the published Ducas--Pulles / Li--Zheng covariance effect,
+measured here at $10.8\times$ against independence and predicted by
+the corrected models to within $2.5\%$ in aggregate (worst single db:
+$14\%$).  No number from the retracted claim appears in this paper's
+results.
+% source: PHASE-C-SYNTHESIS.md Amendment 5 item 1; VALIDITY.md §1
+% ("The 'unexplained excess' of the interim report is the published
+% covariance effect, confirmed and quantified --- not a new discovery.").
+
+% =====================================================================
+\section{The repetition regime}\label{sec:repetition}
+% source: dualattacks/VALIDITY.md §6; dualattacks/run_repetition.py;
+% dualattacks/results/repetition_{strong,weak}.json (model columns
+% recomputed post-hoc by fix_repetition_models.py after a documented
+% competitor-variance bug).
+
+\subsection{Design}
+The strong point's per-score advantage ($z \approx 4$ per single
+score) is \emph{not} the regime dual attacks operate in; real attacks
+combine many small-advantage projections by repetition.  Fixing each
+db, $R = 1000$ repetitions are run; repetition $r$ uses a random
+subset of $m \in \{128, 512, 2048, N{=}10{,}080\}$ db vectors and a
+\emph{fresh} LWE instance; its competitors are
+$T_{\mathrm{cand}} \in \{1, 16, 256\}$ scores of the same subset on
+uniform targets (resampled per repetition from a pool of 4{,}000 ---
+a documented approximation).  Measured: per-shot success
+$\hat{p} = \Pr[\text{correct score} > \max \text{competitor}]$.
+Model predictions implement the estimator's own success-condition
+structure --- Gaussian score vs.\ maximum of Gaussian competitors ---
+with three variance inputs (M1: $m/2$; M3: the joint pairwise
+variance of the subset; M4: the Li--Zheng closed form), each
+evaluated by Monte-Carlo over the Gaussian model
+($2 \times 10^5$ draws, fixed seed).  The H0 side keeps variance
+$m/2$: uniform targets have no cross terms (measured,
+Section~\ref{sec:withindb}).  A post-hoc correction
+(\texttt{fix\_repetition\_models.py}) documented inside the JSONs
+fixed a bug in the original competitor-variance wiring;
+$\hat{p}$ and all stored predictions are model-independent and
+unchanged.
+% source: VALIDITY.md §6 header + run_repetition.py docstring and code
+% (gauss_success_mc default n_mc=200_000, seed=12345);
+% NOTE: run_repetition.py's docstring says "10^6 draws" but the code
+% default (and the call used) is n_mc=200_000; we report the code value.
+% fix_repetition_models.py docstring.
+
+\subsection{Results}
+
+\begin{table}[t]
+\centering
+\caption{Repetition regime at the strong point ($n{=}40$,
+$\alpha{=}0.005$): per-shot success probability, medians over 5 dbs
+(\texttt{results/repetition\_strong.json}, aggregate
+\texttt{per\_block\_median}; M4 agrees with M3 to $<0.3\%$ everywhere
+and is omitted for space).}
+\label{tab:repetition}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+$m$ & $T_{\mathrm{cand}}=1$ & $T_{\mathrm{cand}}=16$ &
+$T_{\mathrm{cand}}=256$ \\
+\midrule
+128 & $0.625 / 0.631 / 0.627$ & $0.133 / 0.127 / 0.138$ &
+$0.019 / 0.013 / 0.018$ \\
+512 & $0.732 / 0.747 / 0.725$ & $0.274 / 0.236 / 0.271$ &
+$0.075 / 0.039 / 0.070$ \\
+2048 & $0.833 / 0.909 / 0.828$ & $0.498 / 0.546 / 0.529$ &
+$0.264 / 0.189 / 0.298$ \\
+$10{,}080$ & $0.939 / 0.998 / 0.890$ & $0.779 / 0.982 / 0.768$ &
+$\mathbf{0.609} / \mathbf{0.896} / 0.661$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent Cells are $\hat{p} \,/\, p_{\mathrm{M1}} \,/\,
+p_{\mathrm{M3}}$.  At the weak point ($n = 40$, $\alpha = 0.01$),
+$\hat{p} = p_{\mathrm{M1}} = p_{\mathrm{M3}}$ at every cell (e.g.\
+$0.062/0.059/0.059$ at $T_{\mathrm{cand}} = 16$ for every $m$).
+% source: VALIDITY.md §6 table + weak-point line.
+
+\textbf{Verdicts.}
+(1)~\emph{The estimator's repetition architecture is validated} ---
+per-shot success probabilities and the $1-(1-p)^k$ amplification match
+the Gaussian success-condition model at every cell of both points,
+\emph{provided} the variance input is the corrected, covariance-aware
+one: measured $\hat{p}$ tracks M3/M4 within ${\approx}0.05$ everywhere.
+(2)~\emph{The independence variance --- the estimator's actual input
+--- overestimates per-shot success} at strong-signal parameters, and
+the distortion grows with the vector budget: parity at $m = 128$, up
+to $0.896$ predicted vs.\ $0.609$ measured at $m = N$,
+$T_{\mathrm{cand}} = 256$ --- a $1.5\times$ overestimate of $p$, which
+compounds in the repetition count.  For 99\% success the
+M1-variance model predicts a median of 3 repetitions where the
+measured per-shot rates require a median of 5 (per-db: 2--3 predicted
+vs.\ 5--6 measured; \texttt{repetition\_strong.json},
+\texttt{reps\_hat} vs.\ \texttt{reps\_M1} at $m = N$,
+$T_{\mathrm{cand}} = 256$) --- about a $2\times$ understatement of the
+required repetitions.  The direction is exactly the Ducas--Pulles
+critique: the independence heuristic flatters the attack.
+(3)~\emph{No failure appears in the genuinely small-advantage regime
+at our scale}: at $m = 128$ (per-shot $z \approx 0.34$) all models
+agree and match.  The failure region of the default model is set both
+by signal strength (the cross-term excess grows $\propto m^2$ with the
+vector budget) and by the candidate-count regime: at Kyber-512-scale
+$T$ the corrected model kills the attack outright, and repetitions
+cannot help because each repetition redraws the same losing game
+(Section~\ref{sec:verdict}).
+(4)~\emph{Residual deviation, stated honestly}: at the full-db,
+$T_{\mathrm{cand}} = 1$ cell, $\hat{p} = 0.939$ exceeds the corrected
+prediction $0.890$ by ${\approx}0.05$ --- the empirical H1
+distribution is slightly right-skewed relative to the Gaussian with
+the correct variance, opposite in sign to the estimator's optimism,
+and a reminder that the Gaussian \emph{shape} is approximate even
+when the variance is right.
+% source: VALIDITY.md §6 verdicts 1-4; repetition counts: derived from
+% repetition_strong.json per-db reps_hat/reps_M1 (values 5,5,6,5,5 vs
+% 3,3,3,2,3). NOTE: VALIDITY.md §6 verdict 2 states "2 predicted vs 4
+% needed", which does not match the committed per-db records (medians 3
+% vs 5); we report the JSON-derived medians here. Flagged for
+% reconciliation.
+% =====================================================================
+\section{The quantified Kyber-512 verdict}\label{sec:verdict}
+% Source: trust/kyber_verdict.md (FINAL, 2026-12-25);
+% dualattacks/analyze_kyber_verdict.py;
+% dualattacks/results/kyber_verdict_numbers.json (32 cells: 14 Kyber512,
+% 14 Kyber768, 4 Kyber1024); trust/results/run_log.jsonl.
+
+\subsection{Setup}
+We evaluate Kyber-512 (ML-KEM-512; $n = 512$, $q = 3329$,
+$m = 512$, $\mathrm{X_s} = \mathrm{X_e} = \mathrm{CenteredBinomial}(3)$,
+$\sigma = \sqrt{3/2} \approx 1.2247$) against the NIST Category-1
+threshold $2^{143}$ gate operations.  Every dual-sieve configuration
+in the defensible set bases its success condition on the Independence
+Heuristic --- the estimator's \texttt{lwe\_dual.py} states this in
+source (``Here, assume the Independence Heuristic, cf.\
+[ia.cr/2023/302]'').  We take the estimator's \emph{own} recorded
+optimal operating points $(\beta, \bks, N, m, \zeta, k_{\mathrm{fft}},
+p)$ from the audit log's cost records (the recorded $N$ is reproduced
+exactly from its \texttt{Nf} at the recorded configuration) and
+evaluate them under the corrected, experimentally validated models of
+Section~\ref{sec:validation}.
+% source: trust/kyber_verdict.md §§2-3; VALIDITY.md §7 ("the evaluation uses
+% the estimator's own recorded N (reproduced exactly from its Nf ...)").
+
+\subsection{The estimator's own interval already straddles the threshold}
+% source: trust/kyber_verdict.md §2.
+Under the defensible model set, the estimator's best-attack cost for
+Kyber-512 ranges over $\mathbf{[2^{131.8},\, 2^{146.8}]}$ --- a
+15.0-bit interval straddling $2^{143}$ --- before any model criticism
+whatsoever.  The bottom is a dual-sieve attack
+(\texttt{dual\_hybrid\_matzov} with
+\texttt{MATZOV(nn='list\_decoding-t\_count')}); the top is the Kyber
+submission's own cost model.  The best \emph{primal} attack
+(\texttt{usvp}/\texttt{bdd}) costs $2^{140.2}$ (MATZOV), $2^{142.6}$
+(BDGL16), $2^{146.8}$ (Kyber/GJ21).  The estimator's own models
+therefore do not decide Category~1 for Kyber-512; the decisive spread
+is driven by the dual-sieve attacks (bottom) against the cost-model
+choice (top).
+
+\subsection{The corrected models at the recorded operating points}
+% source: trust/kyber_verdict.md §3 table ("best 5 of 14") and
+% kyber_verdict_numbers.json (per-cell z_corrected 0.2229-0.3479,
+% z_required, F_LZ 6.5e4-2.7e7).
+At every defensible dual-sieve configuration the estimator's optimizer
+selected for Kyber-512 (14 cells, $\bks \in 365$--$398$, $N$ up to
+$2^{82}$, $T = 2^{112}$--$2^{180}$ candidate scores), the
+Li--Zheng corrected variance exceeds the independence variance by
+$F = 6.5 \times 10^4$ to $2.7 \times 10^7$ ($16.0$--$24.7$ bits), and
+the correct-guess $z$-score drops from the independence claim of
+$58$--$1772$ to $\mathbf{0.22}$--$\mathbf{0.35}$, against a required
+$z$ of $12.5$--$15.8$.  Table~\ref{tab:verdict} shows the five
+cheapest cells.
+
+\begin{table}[t]
+\centering
+\caption{The five cheapest of the 14 defensible dual-sieve cells the
+estimator's optimizer selects for Kyber-512, evaluated at their own
+recorded operating points
+(\texttt{dualattacks/results/kyber\_verdict\_numbers.json};
+\texttt{trust/kyber\_verdict.md} \S3).  $F$ = corrected/independence
+variance ratio; $z$ = correct-guess $z$-score.}
+\label{tab:verdict}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+config & $\log_2$ rop & $\bks$ & $K$ & $F$ & $z$ indep. & $z$ corr. \\
+\midrule
+MATZOV\,(t\_count) & 131.8 & 398 & 17.6 & $1.7{\times}10^{5}$ & 97.5 &
+$\mathbf{0.239}$ \\
+MATZOV\,(naive\_cl.) & 134.6 & 392 & 20.1 & $6.8{\times}10^{4}$ & 58.2 &
+$\mathbf{0.223}$ \\
+MATZOV\,(dw) & 134.6 & 397 & 19.3 & $6.5{\times}10^{4}$ & 58.2 &
+$\mathbf{0.227}$ \\
+GJ21\,(t\_count) & 136.2 & 396 & 19.5 & $6.6{\times}10^{4}$ & 58.2 &
+$\mathbf{0.227}$ \\
+GJ21\,(dw) & 139.1 & 395 & 8.3 & $2.6{\times}10^{7}$ & 1771.6 &
+$\mathbf{0.348}$ \\
+\midrule
+required & & & & & & $12.5$--$15.8$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The failure is structural.}  With cross-vector covariance,
+the correct-guess signal-to-noise ratio \emph{saturates at
+$1/\sqrt{K}$ as the number of dual vectors grows at fixed block size}
+(mean and cross-variance both grow $\propto N^2 \varepsilon^2$): no
+increase in the number of dual vectors --- the only knob the attack
+has left at fixed $\beta$ --- can restore the advantage.  In the
+per-cell records the corrected $z$ equals the $1/\sqrt{K}$ asymptote
+to seven significant figures.  Every defensible dual-sieve
+configuration fails its own success condition under the corrected
+models by a factor of ${\sim}35$--$70$ in $z$.
+% source: trust/kyber_verdict.md §3 ("saturates at 1/sqrt(K) ... by a factor
+% of ~35-70 in z"); kyber_verdict_numbers.json (z_asymptote_1_over_sqrtK
+% equals z_corrected to ~7 digits in every cell shown).
+The same evaluation at Kyber-768/1024 gives corrected
+$z = 0.066$--$0.189$ against required $14.9$--$22.6$.
+% source: kyber_verdict_numbers.json non-Kyber512 cells
+% (z_corrected 0.0665-0.1891; z_required 14.94-22.58); VALIDITY.md §7.
+
+\paragraph{Direction-independence.}  Three consistency checks
+corroborate the verdict's direction.  (i)~Our $F$ is computed as an
+upper bound: it ignores any dilution of the cross terms by
+FFT/modulus-switching noise, so it is conservative in the attack's
+favour.  (ii)~The H0-side floor phenomenon (heavier-than-Gaussian
+tails of the competitors' scores) would only reduce the success
+probability further.  (iii)~The independent Ducas--Pulles geometric
+``contradictory regime'' criterion places the GJ21/MATZOV Kyber-512
+instantiations deep inside the failure region (our reproduction of
+their criterion: $T = 2^{112}$--$2^{180}$ candidate scores at $\bks =
+365$--$398$).
+% source: trust/kyber_verdict.md §3 ("Direction-independence of the
+% conclusion"); VALIDITY.md §7 consistency checks.
+
+\subsection{The certified statement}
+% Source: trust/kyber_verdict.md §4 (the "final statement (for the paper)").
+\begin{quote}\small
+\textbf{Kyber-512 (ML-KEM-512), NIST Category 1.}  Under the
+defensible model set, the lattice-estimator's best-attack cost for
+Kyber-512 ranges over $[2^{131.8}, 2^{146.8}]$ --- a 15.0-bit interval
+that straddles the Cat.-1 threshold $2^{143}$; one-at-a-time knob
+sweeps bound this joint spread ($14.97 \leq 17.19$ bits).  Every
+configuration below $2^{140.2}$ is a dual-sieve attack whose success
+condition rests on the Independence Heuristic; evaluated at the
+estimator's own recorded operating points with the corrected
+covariance models of Ducas--Pulles and Li--Zheng --- which we validate
+experimentally to within $2.5\%$ at small scale --- every one of these
+configurations fails its success condition (correct-guess
+$z = 0.22$--$0.35$ where $\geq 12.5$ is required; the shortfall cannot
+be closed at fixed block size).  No re-optimization of the dual-sieve
+attack under the corrected models exists in the estimator, so no
+dual-sieve cost below the best primal attack is certified.  The
+supportable statement is therefore: \emph{the best certified attack on
+Kyber-512 costs between $2^{140.2}$ and $2^{146.8}$ operations under
+the defensible model set}; the claim ``Kyber-512 meets NIST Category
+1'' is not established at the point-estimate level --- the certified
+interval straddles the threshold, and any single-number claim (e.g.\
+``$2^{142.2}$'') carries an unquantified model risk of at least
+$\pm 3.3$ bits (half the defensible spread) on the primal side alone.
+\end{quote}
+
+\paragraph{What NIST's FAQ does and does not establish.}  The
+Kyber-512 FAQ~\cite{nistfaq} defends a point estimate of
+${\sim}2^{142.2}$ (the estimator's BDGL16-path value%
+\footnote{Our baseline reproduction: \texttt{LWE.estimate(Kyber512,
+red\_cost\_model=RC.BDGL16)} gives \texttt{dual\_hybrid} rop
+$\approx 2^{142.2}$, $\beta = 386$, $\zeta = 10$, $t = 40$
+(\texttt{ENVIRONMENT.md}, verified-baseline note).}) and argues that a
+$20$--$40$-bit memory-cost surcharge restores the category margin.
+Two things the FAQ establishes: the \emph{arithmetic} of the estimate
+under its chosen model, and the legitimacy of charging for memory.
+Two things it does not establish: (i) that the interval of defensible
+\emph{classical-cost} models lies above $2^{143}$ --- it does not; the
+defensible interval straddles the threshold before any memory
+accounting, with the dual-sieve bottom of the interval resting on a
+success condition the FAQ does not address; and (ii) that the
+Independence-Heuristic success condition is valid at the operating
+points where the $2^{142}$-level numbers are produced --- under the
+corrected models it fails (Table~\ref{tab:verdict}).  Our verdict is
+symmetric: the FAQ's number is not certified either, because
+``$2^{142.2}$'' sits inside $[2^{140.2}, 2^{146.8}]$ and the
+interval's width is the certified uncertainty.
+% source: agent-reports/trackB-landscape.md (FAQ content); ENVIRONMENT.md
+% (baseline); trust/kyber_verdict.md §2; the "does/does not" framing is the
+% author's synthesis of kyber_verdict.md §4 and §5 caveat 1-3.
+
+% =====================================================================
+\section{Estimator defects}\label{sec:defects}
+% Source: PHASE-C-SYNTHESIS.md Claim 4; upstream/RC-Kyber-bug-report.md;
+% trust/SENSITIVITY.md "Knobs not exposed" last bullet.
+At estimator HEAD \texttt{6876cd0} we verified four defects, all
+reproducible and logged:
+\begin{enumerate}[leftmargin=*,itemsep=0pt]
+\item \textbf{\texttt{RC.Kyber} $\times$ dual attacks.}  Any dual-style
+attack under \texttt{red\_cost\_model = RC.Kyber} raises
+\texttt{TypeError: Kyber.short\_vectors() got an unexpected keyword
+argument 'sieve\_dim'} (\texttt{reduction.py} vs.\
+\texttt{lwe\_dual.py:605}).  Direct calls fail loudly, but
+\texttt{LWE.estimate} catches the per-attack failure, prints one
+stderr line, and \emph{silently omits} \texttt{dual\_hybrid} from the
+returned dict.  A user auditing with the Kyber submission's own cost
+model sees \texttt{usvp/bdd/bdd\_mitm\_hybrid/dual} only and can
+wrongly conclude a larger margin: on Kyber-512 the dropped
+\texttt{dual\_hybrid} is ${\approx}2^{139.7}$ vs.\ the reported
+\texttt{bdd} ${\approx}2^{146.8}$ --- a \textbf{${\sim}7$-bit
+overstatement} of the best-attack cost in the reported summary.  A
+draft upstream bug report is included in the artifact
+(\texttt{upstream/RC-Kyber-bug-report.md}), unposted pending
+authorization.
+\item \textbf{\texttt{batch\_estimate} swallows failures.}  Internal
+exceptions in per-attack cost evaluation are caught and reduced to a
+stderr line; two ML-DSA sweeps lost CN11 results to this silent
+swallowing (\texttt{red\_shape\_model=CN11} on ML-DSA-65/87:
+``silent-failure: estimator returned no successful attack'').
+\item \textbf{EJK20 MitM path crashes on Kyber shapes.}  Both
+\texttt{mitm\_optimization} modes raise \texttt{RuntimeError: $\beta =
+47 > d = 26$} on the audited LWE shapes, removing the
+\texttt{mitm} knob from the EJK20 dual-hybrid wherever it is run
+(and producing the meaningless $2^{1878}$--$2^{3314}$ top-end values
+on Frodo/Hawk where the branch ``succeeds'').
+\item \textbf{Exported \texttt{dual\_hybrid} is silently the MATZOV-FFT
+variant.}  The attack a user gets from \texttt{LWE.estimate} as
+\texttt{dual\_hybrid} is \texttt{lwe\_dual.matsov}, not the
+EJK20 dual-hybrid; the two have different knobs and different success
+analyses, and the naming is not surfaced in the output
+(Section~\ref{sec:prelim}).
+\end{enumerate}
+Defect 1 was reported to the sensitivity-map pipeline as a
+\emph{missing attack}, never fabricated; the seven crashed Kyber-class
+NN cells are excluded from the defensible intervals and enter only
+through the full-estimate default-NN run.
+% source: trust/SENSITIVITY.md failed-runs lists (Kyber nn cells TypeError
+% on Kyber512/768/Frodo640/Hawk-512; red_cost_model=Kyber on Frodo976/1344/
+% Hawk-1024; CN11 silent failures on ML-DSA-65/87; mitm RuntimeError on all
+% LWE schemes); RC-Kyber-bug-report.md.
+
+% =====================================================================
+\section{The trust-regime framework}\label{sec:framework}
+% Source: PHASE-C-SYNTHESIS.md ("The trust-regime statement (deliverable)"
+% table, row 3 as replaced by Amendment 5 item 5) and dualattacks/VALIDITY.md
+% §8 (final regime map).
+The audit's deliverable is a statement of the form: for a claim
+``scheme $S$ has $\geq \lambda$ bits of security against attack family
+$F$'', what is the estimator output's status and its certified
+uncertainty?  Table~\ref{tab:regimes} merges the synthesis table
+(Amendment 5, row 3 replaced) with the final regime map of
+VALIDITY.md \S8.
+
+\begin{table}[t]
+\centering
+\caption{Trust regimes for concrete lattice security estimation
+(PHASE-C-SYNTHESIS.md, as amended; VALIDITY.md \S8).}
+\label{tab:regimes}
+\small
+\begin{tabular}{@{}p{4.3cm}p{4.6cm}p{5.6cm}@{}}
+\toprule
+regime & M1 (independence) variance & status of estimator output \\
+\midrule
+Primal attacks, gate-model cost models & n/a & trustworthy as a
+comparative tool; report a knob interval ($6.7$--$35.4$ bits on the
+defensible set), not a point \\
+\addlinespace
+Classical (BKZ-basis) dual, $n \leq 80$ & correct (ratios $0.85$--$1.2$)
+& model choice immaterial (M1 $\approx$ M2/M3 to ${\sim}0.1\%$);
+trustworthy at our scale, reduction-quality only \\
+\addlinespace
+Sieve, weak signal ($\alpha \geq 0.0075$, or $n \geq 45$ at
+$\alpha = 0.005$) & correct within power ($0.95$--$1.22$; M3 predicts
+the small excesses) & estimator defaults safe at our scale \\
+\addlinespace
+Sieve, strong signal ($n{=}40$, $\alpha \leq 0.005$) & understated by
+$10.8\times$ within-db ($18.5$ pooled; ${\sim}127\times$ at
+$\alpha{=}0.0025$) & M1/M2 falsified; M3/M4 confirmed to $0.1$--$7.5\%$;
+per-shot success overestimated up to $1.5\times$ \\
+\addlinespace
+Kyber-512 dual-sieve operating points ($\bks = 365$--$398$,
+$T \leq 2^{180}$) & understated by $10^{16}$--$10^{24}$ &
+fails: $z = 0.22$--$0.35$ vs.\ required $12.5$--$15.8$; SNR saturates
+at $1/\sqrt{K}$; no defensible dual-sieve configuration certified;
+primal-only floor $2^{140.2}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Any single-number security claim produced by this tool alone is
+certified by none of these regimes and must carry both a knob interval
+and a regime label.
+
+% =====================================================================
+\section{Related work}\label{sec:related}
+% Source: PROJECT-SPEC.md ("Prior art that must be cited and
+% differentiated"), agent-reports/trackB-landscape.md,
+% 01-feasibility-report.md, PHASE-B-SPEC.md Amendment 3 item 4,
+% dualattacks/predictions.py (titles), dualattacks/VALIDITY.md §9 item 6.
+
+\paragraph{Cost-model lineage.}  The concrete-security programme for
+LWE begins with Albrecht, Player and Scott~\cite{albrecht2015}; the
+estimator itself and its cost-model comparison are Albrecht et
+al.~\cite{albrecht2018}.  Core-SVP counting dates to Alkim et
+al.~\cite{adps16}; the gate-model sieving costs to BDGL16~\cite{bdgl16}
+and G6K~\cite{g6k}; the MATZOV report~\cite{matzov2022} introduced the
+FFT-enhanced dual analysis whose independence-based success condition
+is the audit's central object.  None of these works audits the
+estimator itself at its API boundary; \cite{albrecht2018} compares
+cost models but predates MATZOV and contains no optimizer or
+variance study.
+% source: PROJECT-SPEC.md ("Albrecht et al. 2018/331: cost-model comparison
+% (pre-MATZOV, no optimizer/variance study)").
+
+\paragraph{The dual-attack dispute.}  MATZOV~\cite{matzov2022} claimed
+Kyber-512 at ${\sim}2^{137.5}$ gates.  Ducas and Pulles, in
+\emph{Does the Dual-Sieve Attack on LWE even Work?}~\cite{ducas2023work}
+(CRYPTO 2023), proved the success heuristics contradict formal
+theorems in the used regimes, identifying the cross terms of
+Eq.~\eqref{eq:cov} as the Independence Heuristic's failure mode; their
+follow-up~\cite{ducas2023accurate} (ePrint 2023/1850; J.\ Cryptol.\
+2026) gives accurate score models under an i.i.d.-uniform-in-ball
+database heuristic.  Bashir and Wiemer~\cite{bashir2023} demonstrated
+the covariance effect theoretically and experimentally; Li and
+Zheng~\cite{lizheng2026} give the unified closed form used in
+Section~\ref{sec:verdict}.  NIST's Kyber-512
+FAQ~\cite{nistfaq} defended the ${\sim}2^{142.2}$ estimate with a
+memory surcharge; Bernstein's blog posts~\cite{bernstein2023a,
+bernstein2023b} criticized the estimate and the FAQ; Carrier et
+al.~\cite{carrier2022} (CRYPTO 2025) re-evaluated Kyber-512 still
+${\sim}3.5$ bits under the category threshold with attack-scale
+validation.  \textbf{Positioning:} none of these works audits the
+\emph{estimator}: the dispute's participants argue about the
+mathematics of dual attacks, while the tool through which the
+community consumes all of these models remained unaudited.  We
+explicitly do \emph{not} claim discovery of the covariance effect ---
+it is Bashir--Wiemer's and Ducas--Pulles' result, and Li--Zheng's
+closed form; our contribution is the estimator-level audit, the
+within-db validation design, and the certified-interval framework.
+% source: PHASE-B-SPEC.md Amendment 3 item 4 ("The sieve-regime result of
+% this project is an independent small-scale replication, NOT a novel
+% discovery"); VALIDITY.md §9 item 6.
+
+\paragraph{Estimator criticism and adjacent audits.}  The hs-pqc
+research note (H.~Cho, 2026~\cite{hs-pqc}) and \est{} issue \#219 document $\zeta/t$
+grid artifacts of $0.60$/$0.81$/$1.19$ bits on ML-KEM and a call-path
+sensitivity of $5.9$--$15.2$ bits; both are non-archival, and our
+audit extends the programme to all exposed knobs, determinism,
+Frodo/Hawk, and the success heuristics themselves.
+% source: PROJECT-SPEC.md prior-art item 1.
+Wenger et al.~\cite{wenger2024} benchmark sparse-secret attacks;
+Karenin et al.~\cite{karenin2025} extend the dual line
+(both are adjacent in measuring attack behaviour, neither audits the
+estimator's model stack).  The provable-correctness line for sieving
+heuristics (Pouly and Shen, EUROCRYPT 2024~\cite{pouly2024};
+Qu--Xu, ASIACRYPT 2025~\cite{quxu2025}; and Li, Wang and Wang,
+ePrint 2026/2166~\cite{liwangwang2026}) is complementary: it proves
+what our experiments measure.
+% source: eprint.iacr.org/2023/1508, /2025/859, /2026/2166 pages
+% (titles/authors verified 2026-12-25); Springer DOIs
+% 10.1007/978-3-031-58754-2_10, 10.1007/978-981-95-5099-9_2.
+
+% =====================================================================
+\section{Limitations}\label{sec:limitations}
+% Source: PHASE-C-SYNTHESIS.md "What this does NOT claim"; VALIDITY.md §9;
+% trust/SENSITIVITY.md "Modeling caveats"; trust/kyber_verdict.md §5.
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item \textbf{Scale, and labelled extrapolation.}  All direct
+experiments run at $n \leq 70$ (sieve dimension $56$); production
+parameters are ${\sim}500$.  Every Kyber-scale statement is a model
+extrapolation ($\bks$ scaled ${\sim}7\times$ from the validated
+$\bks = 56$), flagged as such throughout; the models' internal
+assumptions hold at the extrapolation point and the direction is
+independently corroborated (Section~\ref{sec:verdict}), but no direct
+experiment at that scale exists (out of reach by ${\sim}15$ orders of
+magnitude in computation).  The verdict is ``not certified'', not
+``certified broken''.  A skeptic can reasonably ask for an
+intermediate validation at $\bks \approx 100$--$200$.
+\item \textbf{Hawk is a surrogate.}  Hawk's key security is an
+instance of the (Gram) lattice-isomorphism problem with no $q$-ary
+instance (the HAWK specification's NTRU modulus is one); we estimate a
+clearly-labelled $q$-ary surrogate built from the specification's own
+numbers (modulus $2^{15}$/$2^{17}$, $\sigma_{\mathrm{krsec}} =
+1.425/1.974$).  Hawk \emph{absolute} costs are surrogate outputs; only
+the knob \emph{spread} is well defined.
+% source: trust/SENSITIVITY.md "Modeling caveats" (Hawk bullet) and
+% trust/schemes_conf.py.
+\item \textbf{No quantum-cost adjudication.}  Quantum cost models
+(ADPS16-quantum, \texttt{dw}/\texttt{ge19} sub-models) are swept as
+knobs and reported as boundary cases, but the defensible set is
+deliberately the classical-cost models cited for the Cat.-1 claim; we
+offer no quantum-cost validation.
+% source: trust/kyber_verdict.md §5 caveat 4.
+\item \textbf{Single machine, single $q$, single shape.}  One Apple
+M3 (12 cores); the Phase-B experiments use one modulus
+$q = 3329$, $m = 4n$ samples, and BKZ-20 bases; the $q$-dependence of
+the safe/unsafe crossover is unexplored, and the extreme
+$\alpha = 0.0025$ point (${\sim}127\times$) is measured at one
+$(n, \alpha)$ only.  Three sweep profiles (fast/lite/tiny) mean the
+\emph{grid depth} is not uniform across schemes (documented per run).
+\item \textbf{Statistical power.}  At 10--25 seeds, only
+$\geq 2$--$3\times$ effects are detectable
+(Section~\ref{sec:validation}); several mild deviations are explicitly
+not interpreted; the weak-point sub-1 pooled ratios remain formally
+unresolved (within the duplication-complicated sampling noise).
+\item \textbf{No re-optimized dual-sieve attack.}  The corrected models
+show the \emph{as-tuned} configurations fail; whether a differently
+configured dual-sieve attack could beat $2^{140.2}$ on Kyber-512 is
+exactly the open question the corrected models raise (Ducas--Pulles
+suspend judgment; Li--Zheng provide the tool, but the estimator cannot
+express the corrected condition).  The certified interval is a
+statement about the estimator's model space, not about the true
+hardness of Kyber-512; the $2^{140.2}$ floor is itself model-dependent
+(primal attacks under MATZOV's model; $2^{142.6}$ under BDGL16,
+$2^{146.8}$ under Kyber/GJ21).
+% source: trust/kyber_verdict.md §5 caveats 1-3.
+\item \textbf{ML-DSA surface asymmetry.}  The estimator models ML-DSA
+as MSIS; its SIS attack suite exposes fewer optimizer knobs than the
+LWE suite.  This asymmetry is inherent to the estimator, not the
+harness.
+% source: trust/SENSITIVITY.md "Modeling caveats" (ML-DSA bullet).
+\end{enumerate}
+
+% =====================================================================
+\appendix
+\section{Artifact appendix}\label{sec:artifact}
+% Source: repository layout (this paper's repo), trust/run_remaining.sh,
+% run_sieve_*.sh, dualattacks/README.md, ENVIRONMENT.md,
+% dualattacks/VALIDITY.md §2 (seeds), run_within_db.py / run_repetition.py
+% (seed formulas).
+
+\subsection{Repository layout}
+\begin{verbatim}
+crypto-deep-research/
+  estimator/            vendored lattice-estimator @6876cd0 (unmodified)
+  trust/                Phase A audit
+    harness.py          run logging, JSON-safe cost records
+    knobs.py            knob registry + non-exposed choices (verbatim)
+    run_sweep.py        CLI: --schemes, --profile fast|lite|tiny, --workers
+    schemes_conf.py     12 scheme configurations (incl. Hawk surrogate)
+    SENSITIVITY.md      generated sensitivity map
+    kyber_verdict.md    final quantified verdict
+    results/run_log.jsonl       append-only log, 668 runs
+    results/sensitivity_<scheme>.json
+  dualattacks/          Phase B adjudication
+    predictions.py      M1/M2/M3/M4 + H0 models (all readings, labelled)
+    reduction.py        instance generation (incl. gen_instance_independent)
+    scoring.py, ks.py   scores, exact KS machinery
+    run_grid.py         pre-registered non-sieve grid
+    run_seed.py, run_seed_sieve.py    single-run drivers (sieve saves db)
+    run_within_db.py    within-db design (Sec. 6.2)
+    run_repetition.py   repetition regime (Sec. 7)
+    analyze_robust.py, analyze_defensible.py, analyze_kyber_verdict.py
+    fix_repetition_models.py          post-hoc competitor-variance fix
+    VALIDITY.md         final adjudication report
+    results/            per-run JSONs; within_db_*.json; robust_stats.json;
+                        repetition_*.json; defensible_sensitivity.json;
+                        kyber_verdict_numbers.json; dbs/*.npz
+  upstream/RC-Kyber-bug-report.md     draft upstream report (unposted)
+  PHASE-B-SPEC.md       pre-registered design + dated amendments 1-5
+  PHASE-C-SYNTHESIS.md  synthesis + Amendment 5 (retraction)
+  SCORECARD.md          honest self-assessment
+  paper/                this paper
+\end{verbatim}
+
+\subsection{Environment}
+Two Python environments (documented in \texttt{ENVIRONMENT.md}):
+\texttt{sage-env} (conda-forge Sage, Python 3.11) for all estimator
+work, after the \texttt{mpmath} $1.4.1 \to 1.3.0$ downgrade and the
+libc++ fix; \texttt{venv} (Python 3.15.3, fpylll 0.6.4 / fplll 5.5.0,
+OR-Tools) for the Phase-B experiments, plus the patched g6k arm64
+source build (patches: \texttt{G6K\_NO\_IMMINTRIN} guard,
+clang-compatible shuffles, VLA fix; build:
+\texttt{CXX=clang++ -std=c++17}).  Machine: Apple M3, 12 cores; sieve
+jobs niced, capped at 4 concurrent.
+% source: ENVIRONMENT.md; dualattacks/README.md g6k status;
+% run_sieve_chunk.sh ("Workers capped at 4; jobs niced").
+
+\subsection{Reproduction commands}
+% source: CLIs as verified by inspection of the named scripts.
+\begin{verbatim}
+# Phase A: one scheme's full-knob sweep (append-only logging)
+./micromamba run -p ./sage-env python -m trust.run_sweep \
+    --schemes Kyber512 --profile fast --workers 2
+# profiles: fast (Kyber512/768, ML-DSA-44/65, Frodo640, Hawk-512),
+#           lite (Kyber1024, ML-DSA-87, [Frodo976]),
+#           tiny (Frodo976/1344, Hawk-1024)         [trust/run_remaining.sh]
+
+# Phase B, non-sieve grid (pre-registered; n=80 aborts logged, not imputed)
+./venv/bin/python -m dualattacks.run_grid --n 40 50 60 70 80 \
+    --alpha 0.005 0.01 --dist binary cbd --seeds 20
+
+# Phase B, sieve grid (drivers cap concurrency at 4, nice 19)
+./run_sieve_chunk.sh        # n in {40,50,60,70}, seeds 1000-1009
+./run_sieve_ext.sh          # n=40 alpha in {0.0025,0.005,0.0075} seeds
+                            # 1100-1119; n in {45,50} alpha=0.005 seeds
+                            # 1100-1114 (180 jobs; 350/350 completed)
+
+# Phase B, saved-database experiments (dbs from seeds 2000-2005)
+./run_sieve_dbbuild.sh
+./venv/bin/python -m dualattacks.run_within_db --point strong \
+    --seeds 2000,2001,2002,2003,2004 --out dualattacks/results/within_db_strong.json
+./venv/bin/python -m dualattacks.run_within_db --point weak \
+    --out dualattacks/results/within_db_weak.json
+./venv/bin/python -m dualattacks.run_within_db --n 45 --alpha 0.005 \
+    --out dualattacks/results/within_db_n45_a0.005.json   # etc.
+./venv/bin/python -m dualattacks.run_repetition --point strong \
+    --out dualattacks/results/repetition_strong.json
+./venv/bin/python -m dualattacks.fix_repetition_models   # documented fix
+
+# Analysis (regenerate every table in this paper from committed JSONs)
+./venv/bin/python -m dualattacks.analyze_robust        # Tab. 4, power table
+./venv/bin/python -m dualattacks.analyze_defensible    # Tab. 3
+./venv/bin/python -m dualattacks.analyze_kyber_verdict # Tab. 5
+\end{verbatim}
+
+\subsection{Seeds}
+% source: dualattacks/VALIDITY.md §2; run_within_db.py; run_repetition.py.
+Grid seeds: $1000$--$1009$ (original sieve + non-sieve grids),
+$1100$--$1119$ (extension, $n = 40$), $1100$--$1114$ (extension,
+$n \in \{45, 50\}$), $2000$--$2005$ and $3000$--$3005$
+(db-building/anomaly runs, reused as grid seeds).  Within-db fresh
+instances: seed $1{,}000{,}003 \cdot \text{base} + 7919 t$
+($t = 0..199$); H0 targets: $1{,}000{,}003 \cdot \text{base} +
+104{,}729$.  Repetition regime: RNG
+$9{,}000{,}001 + 7919 \cdot \text{base}$; subsets
+$9{,}000{,}002 + 7919 \cdot \text{base} + m$; fresh instances
+$9{,}000{,}003 + 104{,}729 \cdot (\text{base} \cdot 1000 + r)$.
+Gaussian-model Monte-Carlo: seed $12345$,
+$2 \times 10^5$ draws.  All seeds are recorded inside every JSON
+record.  The \texttt{determinism} check of Phase~A verifies
+bit-identical re-runs of identical configurations.
+
+\subsection{Machine profiles}
+Three Phase-A profiles (fast/lite/tiny) as specified in
+Section~\ref{sec:method}, recorded per run in
+\texttt{meta.profile}; per-scheme wall times in
+\texttt{trust/SENSITIVITY.md} (e.g.\ Kyber-512 fast: 60 runs, 9
+errors, $758.3$\,s; Kyber-768: $2{,}639.5$\,s; Frodo-640:
+$2{,}945.4$\,s).  Phase-B wall times are recorded per run in each
+JSON (\texttt{wall\_s}).
+
+% =====================================================================
+\section*{Acknowledgements}
+\todoauthor
+% TODO-AUTHOR: acknowledgements, funding, artifact-availability statement.
+
+% =====================================================================
+\begin{thebibliography}{99}\small
+% Every entry below is pinned to a repository file (given as a comment).
+% Entries whose title/venue is NOT stated in the repo carry a TODO-CHECK.
+
+\bibitem{matzov2022}
+MATZOV. \emph{Report on the Security of LWE: Improved Dual Lattice
+Attack}. Zenodo, 2022-04-04. DOI
+\texttt{10.5281/zenodo.6493704}.
+% source: Zenodo API record 6493704 (title, creator "MATZOV",
+% publication_date 2022-04-04, DOI); verified 2026-12-25.
+
+\bibitem{ducas2023work}
+L.~Ducas and L.~Pulles. Does the Dual-Sieve Attack on Learning with
+Errors even Work? In \emph{CRYPTO 2023}, LNCS. Springer, 2023, pp.\
+37--69. DOI \texttt{10.1007/978-3-031-38548-3\_2}. IACR ePrint
+2023/302.
+% source: eprint.iacr.org/2023/302 (authors "Léo Ducas", "Ludo Pulles");
+% Crossref 10.1007/978-3-031-38548-3_2 (pages 37--69, 2023);
+% verified 2026-12-25.
+
+\bibitem{ducas2023accurate}
+L.~Ducas and L.~N.~Pulles. Accurate Score Prediction for Dual-Sieve
+Attacks. \emph{Journal of Cryptology} 39(1), art.\ 8, 2026. DOI
+\texttt{10.1007/s00145-025-09560-7}. IACR ePrint 2023/1850.
+% source: eprint.iacr.org/2023/1850 (authors "Léo Ducas",
+% "Ludo N. Pulles"); Crossref 10.1007/s00145-025-09560-7 (J. Cryptol.,
+% vol.\ 39, online 2025-11-20); CWI preprint header "(2026) 39:8";
+% verified 2026-12-25.
+
+\bibitem{bashir2023}
+K.~Bashiri and A.~Wiemers. On the Independence Heuristic in the Dual
+Attack. \emph{Journal of Mathematical Cryptology} 19(1), 2025. DOI
+\texttt{10.1515/jmc-2024-0028}. IACR ePrint 2023/1238.
+% source: Crossref 10.1515/jmc-2024-0028 (authors "Kaveh Bashiri",
+% "Andreas Wiemers"; JMC vol.\ 19, issue 1, 2025); eprint.iacr.org/
+% 2023/1238; verified 2026-12-25.
+
+\bibitem{lizheng2026}
+Y.~Li and Q.~Zheng. Unified Dual Attack Analyses: Covariance-Based
+Score Distribution Prediction for LWE. IACR ePrint 2026/1048.
+% source: eprint.iacr.org/2026/1048 (title; authors "Yechen Li",
+% "Qunxiong Zheng"); verified 2026-12-25.
+
+\bibitem{carrier2022}
+K.~Carrier, C.~Meyer-Hilfiger, Y.~Shen and J.-P.~Tillich. Assessing
+the Impact of a Variant of MATZOV's Dual Attack on Kyber. In
+\emph{CRYPTO 2025}, LNCS. Springer, 2025, pp.\ 444--476. DOI
+\texttt{10.1007/978-3-032-01855-7\_15}. IACR ePrint 2022/1750.
+% source: eprint.iacr.org/2022/1750 (title, authors); Crossref
+% 10.1007/978-3-032-01855-7_15 (CRYPTO 2025, pp.\ 444--476);
+% verified 2026-12-25.
+
+\bibitem{wenger2024}
+E.~Wenger, E.~Saxena, M.~Malhou, E.~Thieu and K.~Lauter. Benchmarking
+Attacks on Learning with Errors. In \emph{IEEE Symposium on Security
+and Privacy (S\&P) 2025}. IACR ePrint 2024/1229.
+% source: eprint.iacr.org/2024/1229 (title, authors); IEEE Xplore
+% document 11023470 and sp2025.ieee-security.org accepted papers;
+% verified 2026-12-25.
+
+\bibitem{karenin2025}
+A.~Karenin, E.~Kirshanova, J.~Nowakowski, E.~W.~Postlethwaite,
+L.~N.~Pulles, F.~Virdia and P.~Vi\'e. Cool + Cruel = Dual, and New
+Benchmarks for Sparse LWE. In \emph{EUROCRYPT 2026}, LNCS. Springer,
+2026, pp.\ 304--333. DOI \texttt{10.1007/978-3-032-25327-9\_11}. IACR
+ePrint 2025/1002.
+% source: eprint.iacr.org/2025/1002 (title, authors); Crossref
+% 10.1007/978-3-032-25327-9_11 (EUROCRYPT 2026 proceedings, pp.\
+% 304--333); verified 2026-12-25.
+
+\bibitem{albrecht2015}
+M.~R.~Albrecht, R.~Player and S.~Scott. On the Concrete Hardness of
+Learning with Errors. \emph{Journal of Mathematical Cryptology}
+9(3), pp.\ 169--203, 2015. DOI \texttt{10.1515/jmc-2015-0016}. IACR
+ePrint 2015/046.
+% source: Crossref 10.1515/jmc-2015-0016 (JMC vol.\ 9, pp.\ 169--203,
+% 2015-10-01); eprint.iacr.org/2015/046 (authors "Martin R. Albrecht",
+% "Rachel Player", "Sam Scott"); verified 2026-12-25.
+
+\bibitem{albrecht2018}
+M.~R.~Albrecht, B.~R.~Curtis, A.~Deo, A.~Davidson, R.~Player,
+E.~W.~Postlethwaite, F.~Virdia and T.~Wunderer. Estimate All the
+\{LWE, NTRU\} Schemes! In \emph{Applied Cryptography and Network
+Security (ACNS) 2018}, LNCS. Springer, 2018, pp.\ 351--367. DOI
+\texttt{10.1007/978-3-319-98113-0\_19}. IACR ePrint 2018/331.
+% source: eprint.iacr.org/2018/331 (title, authors); Crossref
+% 10.1007/978-3-319-98113-0_19 (ACNS 2018 proceedings, pp.\ 351--367);
+% verified 2026-12-25.
+
+\bibitem{estimator}
+M.~Albrecht et al. \emph{malb/lattice-estimator}, commit
+\texttt{6876cd014402e136663b93143283fae37c455ff7} (HEAD, 2026-12-24),
+vendored unmodified at \texttt{estimator/}.
+% source: trust/SENSITIVITY.md header; ENVIRONMENT.md.
+
+\bibitem{nistfaq}
+NIST. FAQ on Kyber512. \texttt{csrc.nist.gov}, December 2023.
+\url{https://csrc.nist.gov/csrc/media/Projects/post-quantum-cryptography/documents/faq/Kyber-512-FAQ.pdf}.
+% source: the PDF itself (page header "FAQ on Kyber512 / NIST /
+% December 2023"; XMP CreateDate 2023-12-19); verified 2026-12-25.
+% (Earlier repo notes said "Nov 2023"; the document is dated Dec 2023.)
+
+\bibitem{bernstein2023a}
+D.~J.~Bernstein. The inability to count correctly. Blog post,
+\texttt{blog.cr.yp.to}, 2023-10-03.
+\texttt{https://blog.cr.yp.to/20231003-countcorrectly.html}.
+% source: blog.cr.yp.to/20231003-countcorrectly.html (page title
+% "2023.10.03: The inability to count correctly"); verified 2026-12-25.
+
+\bibitem{bernstein2023b}
+D.~J.~Bernstein. Another way to botch the security analysis of
+Kyber-512. Blog post, \texttt{blog.cr.yp.to}, 2023-11-25.
+\texttt{https://blog.cr.yp.to/20231125-kyber.html}.
+% source: blog.cr.yp.to/20231125-kyber.html (page title "2023.11.25:
+% Another way to botch the security analysis of Kyber-512");
+% verified 2026-12-25.
+
+\bibitem{hs-pqc}
+H.~Cho. From Empirical Formulas to Search Resolution: Rethinking
+$\zeta_{\mathrm{opt}}$ in Dual Hybrid Attacks on LWE. Non-archival
+research note (work in progress), 2026,
+\url{https://github.com/hs-pqc/lattice-estimator-mlkem}
+(\texttt{RESEARCH\_NOTE.md}); and
+\texttt{malb/lattice-estimator} issue \#219 ($\zeta/t$ grid artifacts
+$0.60/0.81/1.19$ bits on ML-KEM; call-path sensitivity
+$5.9$--$15.2$ bits).
+% source: RESEARCH_NOTE.md header ("Author: Hangshin Cho (hs-pqc)",
+% June/July 2026) in the hs-pqc/lattice-estimator-mlkem repository;
+% verified 2026-12-25.
+
+\bibitem{adps16}
+E.~Alkim, L.~Ducas, T.~P\"oppelmann, P.~Schwabe. Post-quantum Key
+Exchange --- A New Hope. In \emph{USENIX Security 2016}.
+% source: agent-reports/trackB-landscape.md ("Alkim et al. 2016 core-SVP
+% costing"); the title/venue are standard for this work; verify before
+% submission.
+
+\bibitem{bdgl16}
+A.~Becker, L.~Ducas, N.~Gama and T.~Laarhoven. New directions in
+nearest neighbor searching with applications to lattice sieving. In
+\emph{Proceedings of the Twenty-Seventh Annual ACM-SIAM Symposium on
+Discrete Algorithms (SODA 2016)}. SIAM, 2016, pp.\ 10--24. DOI
+\texttt{10.1137/1.9781611974331.ch2}. IACR ePrint 2015/1128.
+% source: eprint.iacr.org/2015/1128 (title, authors "Anja Becker",
+% "Léo Ducas", "Nicolas Gama", "Thijs Laarhoven"); Crossref
+% 10.1137/1.9781611974331.ch2 (SODA, pp.\ 10--24); verified 2026-12-25.
+
+\bibitem{g6k}
+M.~R.~Albrecht, L.~Ducas, G.~Herold, E.~Kirshanova,
+E.~W.~Postlethwaite and M.~Stevens. The General Sieve Kernel and New
+Records in Lattice Reduction. In \emph{EUROCRYPT 2019}, LNCS.
+Springer, 2019, pp.\ 717--746. DOI
+\texttt{10.1007/978-3-030-17656-3\_25}. IACR ePrint 2019/089.
+% source: eprint.iacr.org/2019/089 (title, authors); Crossref
+% 10.1007/978-3-030-17656-3_25 (EUROCRYPT 2019, pp.\ 717--746);
+% verified 2026-12-25.
+
+\bibitem{guojohansson2021}
+Q.~Guo and T.~Johansson. Faster Dual Lattice Attacks for Solving LWE
+with Applications to CRYSTALS. In \emph{ASIACRYPT 2021, Part I},
+LNCS 13093. Springer, 2021, pp.\ 33--62. DOI
+\texttt{10.1007/978-3-030-92068-5\_2}.
+% source: Crossref 10.1007/978-3-030-92068-5_2 (authors "Qian Guo",
+% "Thomas Johansson"; ASIACRYPT 2021, pp.\ 33--62); Springer
+% link.springer.com/chapter/10.1007/978-3-030-92068-5_2 (LNCS 13093);
+% verified 2026-12-25. (No ePrint number pinned: eprint 2021/1527 is
+% an unrelated paper.)
+
+\bibitem{ejk20}
+T.~Espitau, A.~Joux and N.~Kharchenko. On a Dual/Hybrid Approach to
+Small Secret LWE. In \emph{INDOCRYPT 2020}, LNCS. Springer, 2020,
+pp.\ 440--462. DOI \texttt{10.1007/978-3-030-65277-7\_20}. IACR
+ePrint 2020/515.
+% source: eprint.iacr.org/2020/515 (authors "Thomas Espitau",
+% "Antoine Joux", "Natalia Kharchenko"; ePrint title "On a hybrid
+% approach to solve small secret LWE"); Crossref
+% 10.1007/978-3-030-65277-7_20 (INDOCRYPT 2020, pp.\ 440--462);
+% verified 2026-12-25.
+
+\bibitem{pouly2024}
+A.~Pouly and Y.~Shen. Provable Dual Attacks on Learning with Errors.
+In \emph{EUROCRYPT 2024, Part VII}, LNCS. Springer, 2024, pp.\
+256--285. DOI \texttt{10.1007/978-3-031-58754-2\_10}. IACR ePrint
+2023/1508.
+% source: eprint.iacr.org/2023/1508; Crossref
+% 10.1007/978-3-031-58754-2_10 (EUROCRYPT 2024, pp.\ 256--285);
+% verified 2026-12-25.
+
+\bibitem{quxu2025}
+H.~Qu and G.~Xu. On the Provable Dual Attack for LWE by Modulus
+Switching. In \emph{ASIACRYPT 2025}, LNCS. Springer, 2025, pp.\
+34--64. DOI \texttt{10.1007/978-981-95-5099-9\_2}. IACR ePrint
+2025/859.
+% source: eprint.iacr.org/2025/859 (title, authors "Hongyuan Qu",
+% "Guangwu Xu"); Crossref 10.1007/978-981-95-5099-9_2 (ASIACRYPT
+% 2025 proceedings, pp.\ 34--64); verified 2026-12-25.
+
+\bibitem{liwangwang2026}
+J.~Li, L.-P.~Wang and H.~Wang. A Provable Correctness Analysis of the
+MATZOV-Style FFT Dual Attack on ML-KEM. IACR ePrint 2026/2166.
+% source: eprint.iacr.org/2026/2166 (title; authors "Jiale Li",
+% "Li-Ping Wang", "Huaxiong Wang"); verified 2026-12-25.
+
+\bibitem{kyberspec}
+{Kyber} Round-3 specification (as vendored in
+\texttt{estimator/schemes.py}, ``Kyber round-3 spec, Table 1'').
+ML-KEM is standardized as FIPS 203, \emph{Module-Lattice-Based
+Key-Encapsulation Mechanism Standard}, NIST, August 13, 2024 (DOI
+\texttt{10.6028/NIST.FIPS.203}); ML-DSA as FIPS 204, \emph{Module-
+Lattice-Based Digital Signature Standard}, NIST, August 13, 2024
+(DOI \texttt{10.6028/NIST.FIPS.204}).
+% source: csrc.nist.gov/pubs/fips/203/final and /pubs/fips/204/final
+% (titles, issue dates 2024-08-13, DOIs); verified 2026-12-25.
+
+\bibitem{hawkspec}
+{HAWK} Specification v1.1, Table 4 and Sec.~4.1 ($\sigma_{\mathrm{krsec}}
+= 1.425/1.974$; NTRU modulus one).
+% source: trust/SENSITIVITY.md Hawk provenance; trust/schemes_conf.py.
+\end{thebibliography}
+
+\end{document}

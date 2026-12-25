@@ -1,0 +1,1987 @@
+{
+ "meta": {
+  "scheme": "Kyber1024",
+  "family": "LWE",
+  "provenance": "estimator/schemes.py (Kyber round-3 spec, Table 1)",
+  "profile": "lite",
+  "harness_version": "0.1.0",
+  "n_runs": 36,
+  "n_errors": 2,
+  "wall_time_s": 2787.7,
+  "timestamp": "2026-12-24T18:22:23.334650+00:00",
+  "environment": {
+   "machine": "Sapa-Laptop.local",
+   "platform": "macOS-27.0.1-arm64-arm-64bit",
+   "python": "3.11.18",
+   "sage": "10.7",
+   "estimator_head": "6876cd014402e136663b93143283fae37c455ff7",
+   "estimator_path": "/Users/nikolassapalidis/crypto-deep-research/estimator"
+  },
+  "nist_category": null
+ },
+ "runs": [
+  {
+   "run_id": "03007d8f9255",
+   "timestamp": "2026-12-24T17:47:27.028595+00:00",
+   "elapsed_s": 679.81,
+   "error": null,
+   "attacks": {
+    "usvp": {
+     "rop_log2": 745.2566854773314,
+     "red_log2": 745.2566854773314,
+     "delta": 1.0022615813544238,
+     "beta": 874.0,
+     "d": 1867.0,
+     "tag": "usvp"
+    },
+    "bdd": {
+     "rop_log2": 738.3270047925394,
+     "red_log2": 737.712694005761,
+     "svp_log2": 736.7990063233481,
+     "beta": 867.0,
+     "eta": 878.0,
+     "d": 1887.0,
+     "tag": "bdd"
+    },
+    "bdd_hybrid": {
+     "rop_log2": 738.3394368816496,
+     "red_log2": 737.7316821061413,
+     "svp_log2": 736.7990063233481,
+     "beta": 867.0,
+     "eta": 878.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1912.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "hybrid"
+    },
+    "bdd_mitm_hybrid": {
+     "rop_log2": 621.9919570266932,
+     "red_log2": 620.474006466951,
+     "svp_log2": 621.3722839732956,
+     "beta": 669.0,
+     "eta": 2.0,
+     "zeta": 477.0,
+     "|S|": 2.0887320779147193e+307,
+     "d": 1270.0,
+     "prob": 3.0136897730408517e-27,
+     "repetitions": 1.5280836890326021e+27,
+     "tag": "hybrid"
+    },
+    "dual": {
+     "rop_log2": 742.1845284562489,
+     "mem_log2": 707.5528773550909,
+     "m": 891.0,
+     "beta": 871.0,
+     "d": 1915.0,
+     "repetitions": 1.0,
+     "tag": "dual"
+    },
+    "dual_hybrid": {
+     "rop_log2": 458.76969759372196,
+     "red_log2": 458.2306965302955,
+     "guess_log2": 457.08817158387853,
+     "beta": 596.0,
+     "p": 3.0,
+     "zeta": 10.0,
+     "t": 260.0,
+     "beta_": 2.0,
+     "N": 1.0201831937516214e+127,
+     "m": 1024.0
+    }
+   },
+   "scheme": "Kyber1024",
+   "family": "LWE",
+   "knob": "red_cost_model",
+   "value": "CheNgu12",
+   "call": "LWE.estimate",
+   "kwargs": {
+    "red_cost_model": "CheNgu12"
+   },
+   "profile": "lite"
+  },
+  {
+   "run_id": "4e50fa312bcf",
+   "timestamp": "2026-12-24T17:42:21.978176+00:00",
+   "elapsed_s": 374.74,
+   "error": null,
+   "attacks": {
+    "usvp": {
+     "rop_log2": 285.4745062122262,
+     "red_log2": 285.4745062122262,
+     "delta": 1.0022615813544238,
+     "beta": 874.0,
+     "d": 1867.0,
+     "tag": "usvp"
+    },
+    "bdd": {
+     "rop_log2": 278.9595549017416,
+     "red_log2": 277.8832787397096,
+     "svp_log2": 278.032,
+     "beta": 848.0,
+     "eta": 895.0,
+     "d": 1868.0,
+     "tag": "bdd"
+    },
+    "bdd_hybrid": {
+     "rop_log2": 278.96977429730435,
+     "red_log2": 277.9047432488982,
+     "svp_log2": 278.032,
+     "beta": 848.0,
+     "eta": 895.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1896.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "hybrid"
+    },
+    "bdd_mitm_hybrid": {
+     "rop_log2": 495.90701088150524,
+     "red_log2": 449.8058344560675,
+     "svp_log2": 495.90701088150524,
+     "beta": 875.0,
+     "eta": 2.0,
+     "zeta": 307.0,
+     "|S|": 7.087195502562734e+186,
+     "d": 1606.0,
+     "prob": 1.648498807781279e-49,
+     "repetitions": 2.793553846839724e+49,
+     "tag": "hybrid"
+    },
+    "dual": {
+     "rop_log2": 294.2913274854191,
+     "mem_log2": 197.40157045020482,
+     "m": 918.0,
+     "beta": 904.0,
+     "d": 1942.0,
+     "repetitions": 1.0,
+     "tag": "dual"
+    },
+    "dual_hybrid": {
+     "rop_log2": 268.6596943567552,
+     "red_log2": 268.29288933622996,
+     "guess_log2": 266.5044945116625,
+     "beta": 815.0,
+     "p": 4.0,
+     "zeta": 20.0,
+     "t": 100.0,
+     "beta_": 815.0,
+     "N": 5.548894136403111e+50,
+     "m": 1024.0
+    }
+   },
+   "scheme": "Kyber1024",
+   "family": "LWE",
+   "knob": "red_cost_model",
+   "value": "BDGL16",
+   "call": "LWE.estimate",
+   "kwargs": {
+    "red_cost_model": "BDGL16"
+   },
+   "profile": "lite"
+  },
+  {
+   "run_id": "dcf9233afeca",
+   "timestamp": "2026-12-24T17:41:37.729003+00:00",
+   "elapsed_s": 330.39,
+   "error": null,
+   "attacks": {
+    "usvp": {
+     "rop_log2": 261.8765062122262,
+     "red_log2": 261.8765062122262,
+     "delta": 1.0022615813544238,
+     "beta": 874.0,
+     "d": 1867.0,
+     "tag": "usvp"
+    },
+    "bdd": {
+     "rop_log2": 255.41071429358243,
+     "red_log2": 254.4503110549195,
+     "svp_log2": 254.37,
+     "beta": 846.0,
+     "eta": 897.0,
+     "d": 1859.0,
+     "tag": "bdd"
+    },
+    "bdd_hybrid": {
+     "rop_log2": 255.4250011050337,
+     "red_log2": 254.47798213305845,
+     "svp_log2": 254.37,
+     "beta": 846.0,
+     "eta": 897.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1895.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "hybrid"
+    },
+    "bdd_mitm_hybrid": {
+     "rop_log2": 495.90701088150524,
+     "red_log2": 426.1808344560675,
+     "svp_log2": 495.90701088150524,
+     "beta": 875.0,
+     "eta": 2.0,
+     "zeta": 307.0,
+     "|S|": 7.087195502562734e+186,
+     "d": 1606.0,
+     "prob": 1.648498807781279e-49,
+     "repetitions": 2.793553846839724e+49,
+     "tag": "hybrid"
+    },
+    "dual": {
+     "rop_log2": 269.8833274854192,
+     "mem_log2": 197.40157045020482,
+     "m": 918.0,
+     "beta": 904.0,
+     "d": 1942.0,
+     "repetitions": 1.0,
+     "tag": "dual"
+    },
+    "dual_hybrid": {
+     "rop_log2": 248.515038537008,
+     "red_log2": 248.1503528554151,
+     "guess_log2": 246.3524938072577,
+     "beta": 822.0,
+     "p": 4.0,
+     "zeta": 20.0,
+     "t": 90.0,
+     "beta_": 822.0,
+     "N": 1.4619333401566973e+51,
+     "m": 1024.0
+    }
+   },
+   "scheme": "Kyber1024",
+   "family": "LWE",
+   "knob": "red_cost_model",
+   "value": "LaaMosPol14",
+   "call": "LWE.estimate",
+   "kwargs": {
+    "red_cost_model": "LaaMosPol14"
+   },
+   "profile": "lite"
+  },
+  {
+   "run_id": "4845137610c3",
+   "timestamp": "2026-12-24T17:51:55.030960+00:00",
+   "elapsed_s": 592.01,
+   "error": null,
+   "attacks": {
+    "usvp": {
+     "rop_log2": 619.7237307551665,
+     "red_log2": 619.7237307551665,
+     "delta": 1.0022615813544238,
+     "beta": 874.0,
+     "d": 1867.0,
+     "tag": "usvp"
+    },
+    "bdd": {
+     "rop_log2": 721.0438528686878,
+     "red_log2": 620.5962712540745,
+     "svp_log2": 721.0438528686878,
+     "beta": 875.0,
+     "eta": 871.0,
+     "d": 1890.0,
+     "tag": "bdd"
+    },
+    "bdd_hybrid": {
+     "rop_log2": 694.7023989653115,
+     "red_log2": 692.5398572580266,
+     "svp_log2": 694.3377124144532,
+     "beta": 875.0,
+     "eta": 688.0,
+     "zeta": 95.0,
+     "|S|": 2.494537652693396e+27,
+     "d": 1828.0,
+     "prob": 9.808050397871987e-22,
+     "repetitions": 4.695296209924916e+21,
+     "tag": "hybrid"
+    },
+    "bdd_mitm_hybrid": {
+     "rop_log2": 590.4574127400341,
+     "red_log2": 588.9152380379763,
+     "svp_log2": 589.8505708556537,
+     "beta": 731.0,
+     "eta": 2.0,
+     "zeta": 447.0,
+     "|S|": 4.2398822451685165e+288,
+     "d": 1347.0,
+     "prob": 4.7091550102325694e-27,
+     "repetitions": 9.77918581142789e+26,
+     "tag": "hybrid"
+    },
+    "dual": {
+     "rop_log2": 636.3900770522786,
+     "mem_log2": 602.9679148543697,
+     "m": 909.0,
+     "beta": 893.0,
+     "d": 1933.0,
+     "repetitions": 1.0,
+     "tag": "dual"
+    },
+    "dual_hybrid": {
+     "rop_log2": 417.3415655167111,
+     "red_log2": 414.42203891224887,
+     "guess_log2": 417.13704885485055,
+     "beta": 625.0,
+     "p": 3.0,
+     "zeta": 0.0,
+     "t": 250.0,
+     "beta_": 2.0,
+     "N": 2.771338435362864e+114,
+     "m": 1024.0
+    }
+   },
+   "scheme": "Kyber1024",
+   "family": "LWE",
+   "knob": "red_cost_model",
+   "value": "ABFKSW20",
+   "call": "LWE.estimate",
+   "kwargs": {
+    "red_cost_model": "ABFKSW20"
+   },
+   "profile": "lite"
+  },
+  {
+   "run_id": "34279389fe4c",
+   "timestamp": "2026-12-24T17:51:22.233253+00:00",
+   "elapsed_s": 505.86,
+   "error": null,
+   "attacks": {
+    "usvp": {
+     "rop_log2": 541.6457307551666,
+     "red_log2": 541.6457307551666,
+     "delta": 1.0022615813544238,
+     "beta": 874.0,
+     "d": 1867.0,
+     "tag": "usvp"
+    },
+    "bdd": {
+     "rop_log2": 662.4098528686878,
+     "red_log2": 542.4112712540747,
+     "svp_log2": 662.4098528686878,
+     "beta": 875.0,
+     "eta": 871.0,
+     "d": 1890.0,
+     "tag": "bdd"
+    },
+    "bdd_hybrid": {
+     "rop_log2": 642.4093851461997,
+     "red_log2": 639.6433210130898,
+     "svp_log2": 642.1799945540239,
+     "beta": 875.0,
+     "eta": 733.0,
+     "zeta": 72.0,
+     "|S|": 41185.0,
+     "d": 1850.0,
+     "prob": 2.422100120276811e-29,
+     "repetitions": 1.9013128926568843e+29,
+     "tag": "hybrid"
+    },
+    "bdd_mitm_hybrid": {
+     "rop_log2": 564.8191814949896,
+     "red_log2": 563.50260156034,
+     "svp_log2": 564.0786394143865,
+     "beta": 781.0,
+     "eta": 2.0,
+     "zeta": 422.0,
+     "|S|": 1.9845661156219576e+272,
+     "d": 1410.0,
+     "prob": 2.022675987013828e-27,
+     "repetitions": 2.2767710773028557e+27,
+     "tag": "hybrid"
+    },
+    "dual": {
+     "rop_log2": 568.926929156632,
+     "mem_log2": 534.5528773550909,
+     "m": 923.0,
+     "beta": 910.0,
+     "d": 1947.0,
+     "repetitions": 1.0,
+     "tag": "dual"
+    },
+    "dual_hybrid": {
+     "rop_log2": 384.7861004171557,
+     "red_log2": 384.6991972513135,
+     "guess_log2": 380.6896531145717,
+     "beta": 657.0,
+     "p": 3.0,
+     "zeta": 10.0,
+     "t": 210.0,
+     "beta_": 2.0,
+     "N": 2.277111788723152e+104,
+     "m": 1024.0
+    }
+   },
+   "scheme": "Kyber1024",
+   "family": "LWE",
+   "knob": "red_cost_model",
+   "value": "ABLR21",
+   "call": "LWE.estimate",
+   "kwargs": {
+    "red_cost_model": "ABLR21"
+   },
+   "profile": "lite"
+  },
+  {
+   "run_id": "3bbcd14d6435",
+   "timestamp": "2026-12-24T17:51:57.405003+00:00",
+   "elapsed_s": 251.67,
+   "error": null,
+   "attacks": {
+    "usvp": {
+     "rop_log2": 255.20799999999997,
+     "red_log2": 255.20799999999997,
+     "delta": 1.0022615813544238,
+     "beta": 874.0,
+     "d": 1867.0,
+     "tag": "usvp"
+    },
+    "bdd": {
+     "rop_log2": 256.06937498722874,
+     "red_log2": 255.20799999999997,
+     "svp_log2": 254.916,
+     "beta": 874.0,
+     "eta": 872.0,
+     "d": 1886.0,
+     "tag": "bdd"
+    },
+    "bdd_hybrid": {
+     "rop_log2": 256.06937498722874,
+     "red_log2": 255.20799999999997,
+     "svp_log2": 254.916,
+     "beta": 874.0,
+     "eta": 872.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1918.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "hybrid"
+    },
+    "bdd_mitm_hybrid": {
+     "rop_log2": 495.90701088150524,
+     "red_log2": 419.75657827855014,
+     "svp_log2": 495.90701088150524,
+     "beta": 875.0,
+     "eta": 2.0,
+     "zeta": 307.0,
+     "|S|": 7.087195502562734e+186,
+     "d": 1606.0,
+     "prob": 1.648498807781279e-49,
+     "repetitions": 2.793553846839724e+49,
+     "tag": "hybrid"
+    },
+    "dual": {
+     "rop_log2": 263.96799999999996,
+     "mem_log2": 197.40157045020482,
+     "m": 918.0,
+     "beta": 904.0,
+     "d": 1942.0,
+     "repetitions": 1.0,
+     "tag": "dual"
+    },
+    "dual_hybrid": {
+     "rop_log2": 241.75563141280614,
+     "red_log2": 241.19199999999998,
+     "guess_log2": 240.12703658522986,
+     "beta": 826.0,
+     "p": 4.0,
+     "zeta": 0.0,
+     "t": 110.0,
+     "beta_": 826.0,
+     "N": 3.836127691964656e+51,
+     "m": 1024.0
+    }
+   },
+   "scheme": "Kyber1024",
+   "family": "LWE",
+   "knob": "red_cost_model",
+   "value": "ADPS16-classical",
+   "call": "LWE.estimate",
+   "kwargs": {
+    "red_cost_model": "ADPS16-classical"
+   },
+   "profile": "lite"
+  },
+  {
+   "run_id": "851bbe8e0cc9",
+   "timestamp": "2026-12-24T17:55:37.723987+00:00",
+   "elapsed_s": 227.53,
+   "error": null,
+   "attacks": {
+    "usvp": {
+     "rop_log2": 231.61,
+     "red_log2": 231.61,
+     "delta": 1.0022615813544238,
+     "beta": 874.0,
+     "d": 1867.0,
+     "tag": "usvp"
+    },
+    "bdd": {
+     "rop_log2": 232.48357599799414,
+     "red_log2": 231.61,
+     "svp_log2": 231.345,
+     "beta": 874.0,
+     "eta": 872.0,
+     "d": 1886.0,
+     "tag": "bdd"
+    },
+    "bdd_hybrid": {
+     "rop_log2": 232.48357599799414,
+     "red_log2": 231.61,
+     "svp_log2": 231.345,
+     "beta": 874.0,
+     "eta": 872.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1918.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "hybrid"
+    },
+    "bdd_mitm_hybrid": {
+     "rop_log2": 495.90701088150524,
+     "red_log2": 396.1315782785502,
+     "svp_log2": 495.90701088150524,
+     "beta": 875.0,
+     "eta": 2.0,
+     "zeta": 307.0,
+     "|S|": 7.087195502562734e+186,
+     "d": 1606.0,
+     "prob": 1.648498807781279e-49,
+     "repetitions": 2.793553846839724e+49,
+     "tag": "hybrid"
+    },
+    "dual": {
+     "rop_log2": 239.56,
+     "mem_log2": 197.40157045020482,
+     "m": 918.0,
+     "beta": 904.0,
+     "d": 1942.0,
+     "repetitions": 1.0,
+     "tag": "dual"
+    },
+    "dual_hybrid": {
+     "rop_log2": 221.41616167550373,
+     "red_log2": 220.745,
+     "guess_log2": 219.98953306149397,
+     "beta": 833.0,
+     "p": 4.0,
+     "zeta": 0.0,
+     "t": 100.0,
+     "beta_": 833.0,
+     "N": 1.0027199261060991e+52,
+     "m": 1024.0
+    }
+   },
+   "scheme": "Kyber1024",
+   "family": "LWE",
+   "knob": "red_cost_model",
+   "value": "ADPS16-quantum",
+   "call": "LWE.estimate",
+   "kwargs": {
+    "red_cost_model": "ADPS16-quantum"
+   },
+   "profile": "lite"
+  },
+  {
+   "run_id": "27b330123963",
+   "timestamp": "2026-12-24T17:54:46.679867+00:00",
+   "elapsed_s": 147.62,
+   "error": null,
+   "attacks": {
+    "usvp": {
+     "rop_log2": 282.8653442429019,
+     "red_log2": 282.8653442429019,
+     "delta": 1.0022615813544238,
+     "beta": 874.0,
+     "d": 1867.0,
+     "tag": "usvp"
+    },
+    "bdd": {
+     "rop_log2": 278.47869678032987,
+     "red_log2": 277.52557414316396,
+     "svp_log2": 277.43024493270866,
+     "beta": 855.0,
+     "eta": 889.0,
+     "d": 1867.0,
+     "tag": "bdd"
+    },
+    "bdd_hybrid": {
+     "rop_log2": 278.50424102717096,
+     "red_log2": 277.57462629540044,
+     "svp_log2": 277.43024493270866,
+     "beta": 855.0,
+     "eta": 889.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1902.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "hybrid"
+    },
+    "bdd_mitm_hybrid": {
+     "rop_log2": 496.05651587425774,
+     "red_log2": 440.16713081994095,
+     "svp_log2": 496.05651587425774,
+     "beta": 875.0,
+     "eta": 2.0,
+     "zeta": 313.0,
+     "|S|": 1.073848065236093e+191,
+     "d": 1599.0,
+     "prob": 1.8135235877392423e-47,
+     "repetitions": 2.5393494835812667e+47,
+     "tag": "hybrid"
+    },
+    "dual": {
+     "rop_log2": 294.2293394875958,
+     "mem_log2": 185.68877552637963,
+     "m": 926.0,
+     "beta": 914.0,
+     "d": 1950.0,
+     "repetitions": 1.0,
+     "tag": "dual"
+    }
+   },
+   "scheme": "Kyber1024",
+   "family": "LWE",
+   "knob": "red_cost_model",
+   "value": "Kyber",
+   "call": "LWE.estimate",
+   "kwargs": {
+    "red_cost_model": "Kyber"
+   },
+   "profile": "lite"
+  },
+  {
+   "run_id": "dc7b7a88fdff",
+   "timestamp": "2026-12-24T17:58:24.110941+00:00",
+   "elapsed_s": 365.06,
+   "error": null,
+   "attacks": {
+    "usvp": {
+     "rop_log2": 282.8653442429019,
+     "red_log2": 282.8653442429019,
+     "delta": 1.0022615813544238,
+     "beta": 874.0,
+     "d": 1867.0,
+     "tag": "usvp"
+    },
+    "bdd": {
+     "rop_log2": 278.47869678032987,
+     "red_log2": 277.52557414316396,
+     "svp_log2": 277.43024493270866,
+     "beta": 855.0,
+     "eta": 889.0,
+     "d": 1867.0,
+     "tag": "bdd"
+    },
+    "bdd_hybrid": {
+     "rop_log2": 278.50424102717096,
+     "red_log2": 277.57462629540044,
+     "svp_log2": 277.43024493270866,
+     "beta": 855.0,
+     "eta": 889.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1902.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "hybrid"
+    },
+    "bdd_mitm_hybrid": {
+     "rop_log2": 496.05651587425774,
+     "red_log2": 440.16713081994095,
+     "svp_log2": 496.05651587425774,
+     "beta": 875.0,
+     "eta": 2.0,
+     "zeta": 313.0,
+     "|S|": 1.073848065236093e+191,
+     "d": 1599.0,
+     "prob": 1.8135235877392423e-47,
+     "repetitions": 2.5393494835812667e+47,
+     "tag": "hybrid"
+    },
+    "dual": {
+     "rop_log2": 296.3108949406052,
+     "mem_log2": 195.10065902521913,
+     "m": 930.0,
+     "beta": 918.0,
+     "d": 1954.0,
+     "repetitions": 1.0,
+     "tag": "dual"
+    },
+    "dual_hybrid": {
+     "rop_log2": 268.58189156548997,
+     "red_log2": 268.19175709468493,
+     "guess_log2": 266.5044945116625,
+     "beta": 818.0,
+     "p": 4.0,
+     "zeta": 20.0,
+     "t": 100.0,
+     "beta_": 799.0,
+     "N": 5.823787089221762e+49,
+     "m": 1024.0
+    }
+   },
+   "scheme": "Kyber1024",
+   "family": "LWE",
+   "knob": "red_cost_model",
+   "value": "GJ21",
+   "call": "LWE.estimate",
+   "kwargs": {
+    "red_cost_model": "GJ21"
+   },
+   "profile": "lite"
+  },
+  {
+   "run_id": "41cbabe13db6",
+   "timestamp": "2026-12-24T18:00:47.503366+00:00",
+   "elapsed_s": 330.96,
+   "error": null,
+   "attacks": {
+    "usvp": {
+     "rop_log2": 275.1043604571838,
+     "red_log2": 275.1043604571838,
+     "delta": 1.0022615813544238,
+     "beta": 874.0,
+     "d": 1867.0,
+     "tag": "usvp"
+    },
+    "bdd": {
+     "rop_log2": 270.7236234535225,
+     "red_log2": 269.81250615735127,
+     "svp_log2": 269.6289031804387,
+     "beta": 855.0,
+     "eta": 889.0,
+     "d": 1867.0,
+     "tag": "bdd"
+    },
+    "bdd_hybrid": {
+     "rop_log2": 270.7499155411828,
+     "red_log2": 269.86155830958774,
+     "svp_log2": 269.6289031804387,
+     "beta": 855.0,
+     "eta": 889.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1902.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "hybrid"
+    },
+    "bdd_mitm_hybrid": {
+     "rop_log2": 495.90701088150524,
+     "red_log2": 439.1990054337402,
+     "svp_log2": 495.90701088150524,
+     "beta": 875.0,
+     "eta": 2.0,
+     "zeta": 307.0,
+     "|S|": 7.087195502562734e+186,
+     "d": 1606.0,
+     "prob": 1.648498807781279e-49,
+     "repetitions": 2.793553846839724e+49,
+     "tag": "hybrid"
+    },
+    "dual": {
+     "rop_log2": 288.5257109881612,
+     "mem_log2": 195.3096869825351,
+     "m": 930.0,
+     "beta": 918.0,
+     "d": 1954.0,
+     "repetitions": 1.0,
+     "tag": "dual"
+    },
+    "dual_hybrid": {
+     "rop_log2": 261.95426922358916,
+     "red_log2": 261.95399314631237,
+     "guess_log2": 249.60272458298223,
+     "beta": 823.0,
+     "p": 4.0,
+     "zeta": 30.0,
+     "t": 80.0,
+     "beta_": 804.0,
+     "N": 8.931769557858347e+49,
+     "m": 1024.0
+    }
+   },
+   "scheme": "Kyber1024",
+   "family": "LWE",
+   "knob": "red_cost_model",
+   "value": "MATZOV",
+   "call": "LWE.estimate",
+   "kwargs": {
+    "red_cost_model": "MATZOV"
+   },
+   "profile": "lite"
+  },
+  {
+   "run_id": "524f181dd6fd",
+   "timestamp": "2026-12-24T17:59:30.392925+00:00",
+   "elapsed_s": 213.06,
+   "error": null,
+   "attacks": {
+    "usvp": {
+     "rop_log2": 224.618,
+     "red_log2": 224.618,
+     "delta": 1.0022615813544238,
+     "beta": 874.0,
+     "d": 1867.0,
+     "tag": "usvp"
+    },
+    "bdd": {
+     "rop_log2": 225.4952151590158,
+     "red_log2": 224.618,
+     "svp_log2": 224.36100000000002,
+     "beta": 874.0,
+     "eta": 872.0,
+     "d": 1886.0,
+     "tag": "bdd"
+    },
+    "bdd_hybrid": {
+     "rop_log2": 225.4952151590158,
+     "red_log2": 224.618,
+     "svp_log2": 224.36100000000002,
+     "beta": 874.0,
+     "eta": 872.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1918.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "hybrid"
+    },
+    "bdd_mitm_hybrid": {
+     "rop_log2": 495.90701088150524,
+     "red_log2": 389.1315782785502,
+     "svp_log2": 495.90701088150524,
+     "beta": 875.0,
+     "eta": 2.0,
+     "zeta": 307.0,
+     "|S|": 7.087195502562734e+186,
+     "d": 1606.0,
+     "prob": 1.648498807781279e-49,
+     "repetitions": 2.793553846839724e+49,
+     "tag": "hybrid"
+    },
+    "dual": {
+     "rop_log2": 232.32800000000003,
+     "mem_log2": 197.40157045020482,
+     "m": 918.0,
+     "beta": 904.0,
+     "d": 1942.0,
+     "repetitions": 1.0,
+     "tag": "dual"
+    },
+    "dual_hybrid": {
+     "rop_log2": 215.3727204439743,
+     "red_log2": 215.366,
+     "guess_log2": 207.62336741403763,
+     "beta": 838.0,
+     "p": 4.0,
+     "zeta": 10.0,
+     "t": 80.0,
+     "beta_": 838.0,
+     "N": 1.867814099380714e+52,
+     "m": 1024.0
+    }
+   },
+   "scheme": "Kyber1024",
+   "family": "LWE",
+   "knob": "red_cost_model",
+   "value": "ChaLoy21",
+   "call": "LWE.estimate",
+   "kwargs": {
+    "red_cost_model": "ChaLoy21"
+   },
+   "profile": "lite"
+  },
+  {
+   "run_id": "6ef842ecbbe0",
+   "timestamp": "2026-12-24T18:02:44.876818+00:00",
+   "elapsed_s": 238.95,
+   "error": null,
+   "attacks": {
+    "usvp": {
+     "rop_log2": 275.1043604571838,
+     "red_log2": 275.1043604571838,
+     "delta": 1.0022615813544238,
+     "beta": 874.0,
+     "d": 1867.0,
+     "tag": "usvp"
+    },
+    "bdd": {
+     "rop_log2": 270.7236234535225,
+     "red_log2": 269.81250615735127,
+     "svp_log2": 269.6289031804387,
+     "beta": 855.0,
+     "eta": 889.0,
+     "d": 1867.0,
+     "tag": "bdd"
+    },
+    "bdd_hybrid": {
+     "rop_log2": 270.7499155411828,
+     "red_log2": 269.86155830958774,
+     "svp_log2": 269.6289031804387,
+     "beta": 855.0,
+     "eta": 889.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1902.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "hybrid"
+    },
+    "bdd_mitm_hybrid": {
+     "rop_log2": 495.90701088150524,
+     "red_log2": 439.1990054337402,
+     "svp_log2": 495.90701088150524,
+     "beta": 875.0,
+     "eta": 2.0,
+     "zeta": 307.0,
+     "|S|": 7.087195502562734e+186,
+     "d": 1606.0,
+     "prob": 1.648498807781279e-49,
+     "repetitions": 2.793553846839724e+49,
+     "tag": "hybrid"
+    },
+    "dual": {
+     "rop_log2": 288.5257109881612,
+     "mem_log2": 195.3096869825351,
+     "m": 930.0,
+     "beta": 918.0,
+     "d": 1954.0,
+     "repetitions": 1.0,
+     "tag": "dual"
+    },
+    "dual_hybrid": {
+     "rop_log2": 261.95426922358916,
+     "red_log2": 261.95399314631237,
+     "guess_log2": 249.60272458298223,
+     "beta": 823.0,
+     "p": 4.0,
+     "zeta": 30.0,
+     "t": 80.0,
+     "beta_": 804.0,
+     "N": 8.931769557858347e+49,
+     "m": 1024.0
+    }
+   },
+   "scheme": "Kyber1024",
+   "family": "LWE",
+   "knob": "red_shape_model",
+   "value": "GSA",
+   "call": "LWE.estimate",
+   "kwargs": {
+    "red_shape_model": "GSA"
+   },
+   "profile": "lite"
+  },
+  {
+   "run_id": "b9ead9746dc4",
+   "timestamp": "2026-12-24T18:08:56.435897+00:00",
+   "elapsed_s": 549.6,
+   "error": null,
+   "attacks": {
+    "usvp": {
+     "rop_log2": 282.33480511016705,
+     "red_log2": 282.33480511016705,
+     "delta": 1.002212314440504,
+     "beta": 900.0,
+     "d": 1859.0,
+     "tag": "usvp"
+    },
+    "bdd": {
+     "rop_log2": 275.39572122540966,
+     "red_log2": 274.05669150608924,
+     "svp_log2": 274.6700451193931,
+     "beta": 870.0,
+     "eta": 907.0,
+     "d": 1914.0,
+     "tag": "bdd"
+    },
+    "bdd_hybrid": {
+     "rop_log2": 275.3962673650813,
+     "red_log2": 274.0580727364876,
+     "svp_log2": 274.6700451193931,
+     "beta": 870.0,
+     "eta": 907.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1915.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "hybrid"
+    },
+    "bdd_mitm_hybrid": {
+     "rop_log2": 506.9588864589022,
+     "red_log2": 452.0109445350449,
+     "svp_log2": 506.9588864589022,
+     "beta": 901.0,
+     "eta": 2.0,
+     "zeta": 312.0,
+     "|S|": 1.3949302900268411e+190,
+     "d": 1618.0,
+     "prob": 3.496613087642505e-51,
+     "repetitions": 1.317037393202975e+51,
+     "tag": "hybrid"
+    },
+    "dual": {
+     "rop_log2": 288.5257109881612,
+     "mem_log2": 195.3096869825351,
+     "m": 930.0,
+     "beta": 918.0,
+     "d": 1954.0,
+     "repetitions": 1.0,
+     "tag": "dual"
+    },
+    "dual_hybrid": {
+     "rop_log2": 261.95426922358916,
+     "red_log2": 261.95399314631237,
+     "guess_log2": 249.60272458298223,
+     "beta": 823.0,
+     "p": 4.0,
+     "zeta": 30.0,
+     "t": 80.0,
+     "beta_": 804.0,
+     "N": 8.931769557858347e+49,
+     "m": 1024.0
+    }
+   },
+   "scheme": "Kyber1024",
+   "family": "LWE",
+   "knob": "red_shape_model",
+   "value": "CN11",
+   "call": "LWE.estimate",
+   "kwargs": {
+    "red_shape_model": "CN11"
+   },
+   "profile": "lite"
+  },
+  {
+   "run_id": "8bcedc0e1950",
+   "timestamp": "2026-12-24T18:07:03.454139+00:00",
+   "elapsed_s": 352.69,
+   "error": null,
+   "attacks": {
+    "usvp": {
+     "rop_log2": 274.47325626060837,
+     "red_log2": 274.47325626060837,
+     "delta": 1.0022538432413102,
+     "beta": 878.0,
+     "d": 1173.0,
+     "tag": "usvp"
+    },
+    "bdd": {
+     "rop_log2": 268.7796857032004,
+     "red_log2": 267.88272044104167,
+     "svp_log2": 267.6687225437566,
+     "beta": 848.0,
+     "eta": 882.0,
+     "d": 1881.0,
+     "tag": "bdd"
+    },
+    "bdd_hybrid": {
+     "rop_log2": 268.79089205396093,
+     "red_log2": 267.90351890371403,
+     "svp_log2": 267.6687225437566,
+     "beta": 848.0,
+     "eta": 882.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1896.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "hybrid"
+    },
+    "bdd_mitm_hybrid": {
+     "rop_log2": 503.94877479535995,
+     "red_log2": 457.303992378856,
+     "svp_log2": 503.94877479535995,
+     "beta": 879.0,
+     "eta": 2.0,
+     "zeta": 299.0,
+     "|S|": 2.9008802546062198e+181,
+     "d": 1617.0,
+     "prob": 1.2830191353544966e-54,
+     "repetitions": 3.5893230732803434e+54,
+     "tag": "hybrid"
+    },
+    "dual": {
+     "rop_log2": 288.5257109881612,
+     "mem_log2": 195.3096869825351,
+     "m": 930.0,
+     "beta": 918.0,
+     "d": 1954.0,
+     "repetitions": 1.0,
+     "tag": "dual"
+    },
+    "dual_hybrid": {
+     "rop_log2": 261.95426922358916,
+     "red_log2": 261.95399314631237,
+     "guess_log2": 249.60272458298223,
+     "beta": 823.0,
+     "p": 4.0,
+     "zeta": 30.0,
+     "t": 80.0,
+     "beta_": 804.0,
+     "N": 8.931769557858347e+49,
+     "m": 1024.0
+    }
+   },
+   "scheme": "Kyber1024",
+   "family": "LWE",
+   "knob": "red_shape_model",
+   "value": "ZGSA",
+   "call": "LWE.estimate",
+   "kwargs": {
+    "red_shape_model": "ZGSA"
+   },
+   "profile": "lite"
+  },
+  {
+   "run_id": "84532a8f70f0",
+   "timestamp": "2026-12-24T18:08:24.208192+00:00",
+   "elapsed_s": 321.12,
+   "error": null,
+   "attacks": {
+    "usvp": {
+     "rop_log2": 276.2430997061647,
+     "red_log2": 276.2430997061647,
+     "delta": 1.0022538432413102,
+     "beta": 878.0,
+     "d": 1884.0,
+     "tag": "usvp"
+    },
+    "bdd": {
+     "rop_log2": 268.7714120336767,
+     "red_log2": 267.8672753831142,
+     "svp_log2": 267.6687225437566,
+     "beta": 848.0,
+     "eta": 882.0,
+     "d": 1870.0,
+     "tag": "bdd"
+    },
+    "bdd_hybrid": {
+     "rop_log2": 268.79089205396093,
+     "red_log2": 267.90351890371403,
+     "svp_log2": 267.6687225437566,
+     "beta": 848.0,
+     "eta": 882.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1896.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "hybrid"
+    },
+    "bdd_mitm_hybrid": {
+     "rop_log2": 493.73106876034984,
+     "red_log2": 441.6107885479763,
+     "svp_log2": 493.73106876034984,
+     "beta": 879.0,
+     "eta": 2.0,
+     "zeta": 304.0,
+     "|S|": 5.7356562178603485e+184,
+     "d": 1612.0,
+     "prob": 6.751586367629647e-50,
+     "repetitions": 6.820871325985685e+49,
+     "tag": "hybrid"
+    },
+    "dual": {
+     "rop_log2": 288.5257109881612,
+     "mem_log2": 195.3096869825351,
+     "m": 930.0,
+     "beta": 918.0,
+     "d": 1954.0,
+     "repetitions": 1.0,
+     "tag": "dual"
+    },
+    "dual_hybrid": {
+     "rop_log2": 261.95426922358916,
+     "red_log2": 261.95399314631237,
+     "guess_log2": 249.60272458298223,
+     "beta": 823.0,
+     "p": 4.0,
+     "zeta": 30.0,
+     "t": 80.0,
+     "beta_": 804.0,
+     "N": 8.931769557858347e+49,
+     "m": 1024.0
+    }
+   },
+   "scheme": "Kyber1024",
+   "family": "LWE",
+   "knob": "red_shape_model",
+   "value": "LGSA",
+   "call": "LWE.estimate",
+   "kwargs": {
+    "red_shape_model": "LGSA"
+   },
+   "profile": "lite"
+  },
+  {
+   "run_id": "481ea11b043a",
+   "timestamp": "2026-12-24T18:10:26.171345+00:00",
+   "elapsed_s": 185.32,
+   "error": null,
+   "attacks": {
+    "dual_hybrid_matzov": {
+     "rop_log2": 261.95426922358916,
+     "red_log2": 261.95399314631237,
+     "guess_log2": 249.60272458298223,
+     "beta": 823.0,
+     "p": 4.0,
+     "zeta": 30.0,
+     "t": 80.0,
+     "beta_": 804.0,
+     "N": 8.931769557858347e+49,
+     "m": 1024.0
+    }
+   },
+   "scheme": "Kyber1024",
+   "family": "LWE",
+   "knob": "nn_search_cost",
+   "value": "MATZOV(nn='list_decoding-classical')",
+   "call": "LWE.dual_matzov",
+   "kwargs": {
+    "red_cost_model": "MATZOV(nn='list_decoding-classical')"
+   },
+   "profile": "lite"
+  },
+  {
+   "run_id": "9e1d9b6a49e0",
+   "timestamp": "2026-12-24T18:11:13.903670+00:00",
+   "elapsed_s": 144.49,
+   "error": null,
+   "attacks": {
+    "dual_hybrid_matzov": {
+     "rop_log2": 245.53797761185498,
+     "red_log2": 245.20820348308604,
+     "guess_log2": 243.24701378636672,
+     "beta": 826.0,
+     "p": 4.0,
+     "zeta": 10.0,
+     "t": 100.0,
+     "beta_": 812.0,
+     "N": 5.119791803608179e+50,
+     "m": 1024.0
+    }
+   },
+   "scheme": "Kyber1024",
+   "family": "LWE",
+   "knob": "nn_search_cost",
+   "value": "MATZOV(nn='list_decoding-dw')",
+   "call": "LWE.dual_matzov",
+   "kwargs": {
+    "red_cost_model": "MATZOV(nn='list_decoding-dw')"
+   },
+   "profile": "lite"
+  },
+  {
+   "run_id": "483b23018c23",
+   "timestamp": "2026-12-24T18:11:14.389214+00:00",
+   "elapsed_s": 109.62,
+   "error": null,
+   "attacks": {
+    "dual_hybrid_matzov": {
+     "rop_log2": 243.0517792039688,
+     "red_log2": 242.84805529012175,
+     "guess_log2": 240.12703658522986,
+     "beta": 829.0,
+     "p": 4.0,
+     "zeta": 0.0,
+     "t": 110.0,
+     "beta_": 815.0,
+     "N": 4.1766530693017826e+50,
+     "m": 1024.0
+    }
+   },
+   "scheme": "Kyber1024",
+   "family": "LWE",
+   "knob": "nn_search_cost",
+   "value": "MATZOV(nn='list_decoding-t_count')",
+   "call": "LWE.dual_matzov",
+   "kwargs": {
+    "red_cost_model": "MATZOV(nn='list_decoding-t_count')"
+   },
+   "profile": "lite"
+  },
+  {
+   "run_id": "2454e085282d",
+   "timestamp": "2026-12-24T18:16:25.876565+00:00",
+   "elapsed_s": 339.95,
+   "error": null,
+   "attacks": {
+    "dual_hybrid_matzov": {
+     "rop_log2": 343.40938151252914,
+     "red_log2": 342.34581824523434,
+     "guess_log2": 342.4702620470329,
+     "beta": 788.0,
+     "p": 4.0,
+     "zeta": 70.0,
+     "t": 80.0,
+     "beta_": 757.0,
+     "N": 1.5147241261067366e+47,
+     "m": 1024.0
+    }
+   },
+   "scheme": "Kyber1024",
+   "family": "LWE",
+   "knob": "nn_search_cost",
+   "value": "MATZOV(nn='all_pairs-classical')",
+   "call": "LWE.dual_matzov",
+   "kwargs": {
+    "red_cost_model": "MATZOV(nn='all_pairs-classical')"
+   },
+   "profile": "lite"
+  },
+  {
+   "run_id": "337c7f2d8a6a",
+   "timestamp": "2026-12-24T18:11:41.494021+00:00",
+   "elapsed_s": 5.14,
+   "error": null,
+   "attacks": {
+    "dual_hybrid_ejk20": {
+     "rop_log2": 277.51642536440755,
+     "mem_log2": 272.5843226408913,
+     "m": 900.0,
+     "beta": 879.0,
+     "d": 1883.0,
+     "repetitions": 1.0,
+     "zeta": 41.0,
+     "tag": "dual_hybrid"
+    }
+   },
+   "scheme": "Kyber1024",
+   "family": "LWE",
+   "knob": "opt_step",
+   "value": "4",
+   "call": "LWE.dual_hybrid_ejk20",
+   "kwargs": {
+    "opt_step": 4
+   },
+   "profile": "lite"
+  },
+  {
+   "run_id": "9409fe931c2e",
+   "timestamp": "2026-12-24T18:11:43.653043+00:00",
+   "elapsed_s": 6.67,
+   "error": null,
+   "attacks": {
+    "dual_hybrid_ejk20": {
+     "rop_log2": 277.51642536440755,
+     "mem_log2": 272.5843226408913,
+     "m": 900.0,
+     "beta": 879.0,
+     "d": 1883.0,
+     "repetitions": 1.0,
+     "zeta": 41.0,
+     "tag": "dual_hybrid"
+    }
+   },
+   "scheme": "Kyber1024",
+   "family": "LWE",
+   "knob": "opt_step",
+   "value": "16",
+   "call": "LWE.dual_hybrid_ejk20",
+   "kwargs": {
+    "opt_step": 16
+   },
+   "profile": "lite"
+  },
+  {
+   "run_id": "2dc28aab79eb",
+   "timestamp": "2026-12-24T18:12:09.704399+00:00",
+   "elapsed_s": 4.2,
+   "error": null,
+   "attacks": {
+    "dual_hybrid_ejk20": {
+     "rop_log2": 277.45494640130494,
+     "mem_log2": 274.1432805403225,
+     "m": 899.0,
+     "beta": 878.0,
+     "d": 1881.0,
+     "repetitions": 1.0,
+     "zeta": 42.0,
+     "tag": "dual_hybrid"
+    }
+   },
+   "scheme": "Kyber1024",
+   "family": "LWE",
+   "knob": "success_probability",
+   "value": "0.51",
+   "call": "LWE.dual_hybrid_ejk20",
+   "kwargs": {
+    "success_probability": 0.51
+   },
+   "profile": "lite"
+  },
+  {
+   "run_id": "4d8e25c11baf",
+   "timestamp": "2026-12-24T18:12:05.895279+00:00",
+   "elapsed_s": 0.32,
+   "error": null,
+   "attacks": {
+    "dual": {
+     "rop_log2": 286.95171387115545,
+     "mem_log2": 194.26455092584635,
+     "m": 925.0,
+     "beta": 912.0,
+     "d": 1949.0,
+     "repetitions": 1.0,
+     "tag": "dual"
+    }
+   },
+   "scheme": "Kyber1024",
+   "family": "LWE",
+   "knob": "success_probability",
+   "value": "0.51",
+   "call": "LWE.dual",
+   "kwargs": {
+    "success_probability": 0.51
+   },
+   "profile": "lite"
+  },
+  {
+   "run_id": "53182850276c",
+   "timestamp": "2026-12-24T18:12:39.303504+00:00",
+   "elapsed_s": 10.81,
+   "error": null,
+   "attacks": {
+    "dual_hybrid_ejk20": {
+     "rop_log2": 277.51642536440755,
+     "mem_log2": 272.5843226408913,
+     "m": 900.0,
+     "beta": 879.0,
+     "d": 1883.0,
+     "repetitions": 1.0,
+     "zeta": 41.0,
+     "tag": "dual_hybrid"
+    }
+   },
+   "scheme": "Kyber1024",
+   "family": "LWE",
+   "knob": "success_probability",
+   "value": "0.99",
+   "call": "LWE.dual_hybrid_ejk20",
+   "kwargs": {
+    "success_probability": 0.99
+   },
+   "profile": "lite"
+  },
+  {
+   "run_id": "d02bbea900a0",
+   "timestamp": "2026-12-24T18:12:30.200276+00:00",
+   "elapsed_s": 1.51,
+   "error": null,
+   "attacks": {
+    "dual": {
+     "rop_log2": 288.5257109881612,
+     "mem_log2": 195.3096869825351,
+     "m": 930.0,
+     "beta": 918.0,
+     "d": 1954.0,
+     "repetitions": 1.0,
+     "tag": "dual"
+    }
+   },
+   "scheme": "Kyber1024",
+   "family": "LWE",
+   "knob": "success_probability",
+   "value": "0.99",
+   "call": "LWE.dual",
+   "kwargs": {
+    "success_probability": 0.99
+   },
+   "profile": "lite"
+  },
+  {
+   "run_id": "effdd39d0b77",
+   "timestamp": "2026-12-24T18:12:56.192081+00:00",
+   "elapsed_s": 5.69,
+   "error": null,
+   "attacks": {
+    "dual_hybrid_ejk20": {
+     "rop_log2": 277.51642536440755,
+     "mem_log2": 272.5843226408913,
+     "m": 900.0,
+     "beta": 879.0,
+     "d": 1883.0,
+     "repetitions": 1.0,
+     "zeta": 41.0,
+     "tag": "dual_hybrid"
+    }
+   },
+   "scheme": "Kyber1024",
+   "family": "LWE",
+   "knob": "mitm_optimization",
+   "value": "False",
+   "call": "LWE.dual_hybrid_ejk20",
+   "kwargs": {
+    "mitm_optimization": false
+   },
+   "profile": "lite"
+  },
+  {
+   "run_id": "061b3e6c7204",
+   "timestamp": "2026-12-24T18:12:53.603218+00:00",
+   "elapsed_s": 2.07,
+   "error": "RuntimeError: \u03b2 = 47 > d = 26",
+   "attacks": {},
+   "scheme": "Kyber1024",
+   "family": "LWE",
+   "knob": "mitm_optimization",
+   "value": "analytical",
+   "call": "LWE.dual_hybrid_ejk20",
+   "kwargs": {
+    "mitm_optimization": "analytical"
+   },
+   "profile": "lite"
+  },
+  {
+   "run_id": "9f552b3e31d7",
+   "timestamp": "2026-12-24T18:13:28.140037+00:00",
+   "elapsed_s": 13.94,
+   "error": "RuntimeError: \u03b2 = 47 > d = 26",
+   "attacks": {},
+   "scheme": "Kyber1024",
+   "family": "LWE",
+   "knob": "mitm_optimization",
+   "value": "numerical",
+   "call": "LWE.dual_hybrid_ejk20",
+   "kwargs": {
+    "mitm_optimization": "numerical"
+   },
+   "profile": "lite"
+  },
+  {
+   "run_id": "33adf3ecf5fb",
+   "timestamp": "2026-12-24T18:13:21.132356+00:00",
+   "elapsed_s": 6.92,
+   "error": null,
+   "attacks": {
+    "dual_hybrid_ejk20": {
+     "rop_log2": 277.51642536440755,
+     "mem_log2": 272.5843226408913,
+     "m": 900.0,
+     "beta": 879.0,
+     "d": 1883.0,
+     "repetitions": 1.0,
+     "zeta": 41.0,
+     "tag": "dual_hybrid"
+    }
+   },
+   "scheme": "Kyber1024",
+   "family": "LWE",
+   "knob": "fft",
+   "value": "False",
+   "call": "LWE.dual_hybrid_ejk20",
+   "kwargs": {
+    "fft": false
+   },
+   "profile": "lite"
+  },
+  {
+   "run_id": "af24ca94967f",
+   "timestamp": "2026-12-24T18:15:35.203050+00:00",
+   "elapsed_s": 108.46,
+   "error": null,
+   "attacks": {
+    "dual_hybrid_ejk20": {
+     "rop_log2": 273.81726768503654,
+     "mem_log2": 184.64189058444654,
+     "m": 889.0,
+     "t": 165.0,
+     "beta": 865.0,
+     "d": 1872.0,
+     "repetitions": 1.0,
+     "zeta": 41.0,
+     "tag": "dual_hybrid"
+    }
+   },
+   "scheme": "Kyber1024",
+   "family": "LWE",
+   "knob": "fft",
+   "value": "True",
+   "call": "LWE.dual_hybrid_ejk20",
+   "kwargs": {
+    "fft": true
+   },
+   "profile": "lite"
+  },
+  {
+   "run_id": "108a1fc48ab4",
+   "timestamp": "2026-12-24T18:13:50.463695+00:00",
+   "elapsed_s": 0.57,
+   "error": null,
+   "attacks": {
+    "primal_usvp": {
+     "rop_log2": 275.1043604571838,
+     "red_log2": 275.1043604571838,
+     "delta": 1.0022615813544238,
+     "beta": 874.0,
+     "d": 1867.0,
+     "tag": "usvp"
+    }
+   },
+   "scheme": "Kyber1024",
+   "family": "LWE",
+   "knob": "optimize_d",
+   "value": "True",
+   "call": "LWE.primal_usvp",
+   "kwargs": {
+    "optimize_d": true
+   },
+   "profile": "lite"
+  },
+  {
+   "run_id": "7140b8beb13a",
+   "timestamp": "2026-12-24T18:14:22.053287+00:00",
+   "elapsed_s": 0.5,
+   "error": null,
+   "attacks": {
+    "primal_usvp": {
+     "rop_log2": 275.1043604571838,
+     "red_log2": 275.1043604571838,
+     "delta": 1.0022615813544238,
+     "beta": 874.0,
+     "d": 1867.0,
+     "tag": "usvp"
+    }
+   },
+   "scheme": "Kyber1024",
+   "family": "LWE",
+   "knob": "optimize_d",
+   "value": "False",
+   "call": "LWE.primal_usvp",
+   "kwargs": {
+    "optimize_d": false
+   },
+   "profile": "lite"
+  },
+  {
+   "run_id": "4a7f44664019",
+   "timestamp": "2026-12-24T18:19:34.685072+00:00",
+   "elapsed_s": 297.7,
+   "error": null,
+   "attacks": {
+    "usvp": {
+     "rop_log2": 275.1043604571838,
+     "red_log2": 275.1043604571838,
+     "delta": 1.0022615813544238,
+     "beta": 874.0,
+     "d": 1867.0,
+     "tag": "usvp"
+    },
+    "bdd": {
+     "rop_log2": 270.7236234535225,
+     "red_log2": 269.81250615735127,
+     "svp_log2": 269.6289031804387,
+     "beta": 855.0,
+     "eta": 889.0,
+     "d": 1867.0,
+     "tag": "bdd"
+    },
+    "bdd_hybrid": {
+     "rop_log2": 270.7499155411828,
+     "red_log2": 269.86155830958774,
+     "svp_log2": 269.6289031804387,
+     "beta": 855.0,
+     "eta": 889.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1902.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "hybrid"
+    },
+    "bdd_mitm_hybrid": {
+     "rop_log2": 495.90701088150524,
+     "red_log2": 439.1990054337402,
+     "svp_log2": 495.90701088150524,
+     "beta": 875.0,
+     "eta": 2.0,
+     "zeta": 307.0,
+     "|S|": 7.087195502562734e+186,
+     "d": 1606.0,
+     "prob": 1.648498807781279e-49,
+     "repetitions": 2.793553846839724e+49,
+     "tag": "hybrid"
+    },
+    "dual": {
+     "rop_log2": 288.5257109881612,
+     "mem_log2": 195.3096869825351,
+     "m": 930.0,
+     "beta": 918.0,
+     "d": 1954.0,
+     "repetitions": 1.0,
+     "tag": "dual"
+    },
+    "dual_hybrid": {
+     "rop_log2": 261.95426922358916,
+     "red_log2": 261.95399314631237,
+     "guess_log2": 249.60272458298223,
+     "beta": 823.0,
+     "p": 4.0,
+     "zeta": 30.0,
+     "t": 80.0,
+     "beta_": 804.0,
+     "N": 8.931769557858347e+49,
+     "m": 1024.0
+    }
+   },
+   "scheme": "Kyber1024",
+   "family": "LWE",
+   "knob": "conf.max_beta",
+   "value": "1024",
+   "call": "LWE.estimate",
+   "kwargs": {
+    "conf_max_beta": 1024
+   },
+   "profile": "lite"
+  },
+  {
+   "run_id": "3d06b07545fb",
+   "timestamp": "2026-12-24T18:20:49.793781+00:00",
+   "elapsed_s": 267.63,
+   "error": null,
+   "attacks": {
+    "usvp": {
+     "rop_log2": 275.1043604571838,
+     "red_log2": 275.1043604571838,
+     "delta": 1.0022615813544238,
+     "beta": 874.0,
+     "d": 1867.0,
+     "tag": "usvp"
+    },
+    "bdd": {
+     "rop_log2": 270.7236234535225,
+     "red_log2": 269.81250615735127,
+     "svp_log2": 269.6289031804387,
+     "beta": 855.0,
+     "eta": 889.0,
+     "d": 1867.0,
+     "tag": "bdd"
+    },
+    "bdd_hybrid": {
+     "rop_log2": 270.7499155411828,
+     "red_log2": 269.86155830958774,
+     "svp_log2": 269.6289031804387,
+     "beta": 855.0,
+     "eta": 889.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1902.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "hybrid"
+    },
+    "bdd_mitm_hybrid": {
+     "rop_log2": 495.90701088150524,
+     "red_log2": 439.1990054337402,
+     "svp_log2": 495.90701088150524,
+     "beta": 875.0,
+     "eta": 2.0,
+     "zeta": 307.0,
+     "|S|": 7.087195502562734e+186,
+     "d": 1606.0,
+     "prob": 1.648498807781279e-49,
+     "repetitions": 2.793553846839724e+49,
+     "tag": "hybrid"
+    },
+    "dual": {
+     "rop_log2": 288.5257109881612,
+     "mem_log2": 195.3096869825351,
+     "m": 930.0,
+     "beta": 918.0,
+     "d": 1954.0,
+     "repetitions": 1.0,
+     "tag": "dual"
+    },
+    "dual_hybrid": {
+     "rop_log2": 261.95426922358916,
+     "red_log2": 261.95399314631237,
+     "guess_log2": 249.60272458298223,
+     "beta": 823.0,
+     "p": 4.0,
+     "zeta": 30.0,
+     "t": 80.0,
+     "beta_": 804.0,
+     "N": 8.931769557858347e+49,
+     "m": 1024.0
+    }
+   },
+   "scheme": "Kyber1024",
+   "family": "LWE",
+   "knob": "conf.max_beta",
+   "value": "1754",
+   "call": "LWE.estimate",
+   "kwargs": {
+    "conf_max_beta": 1754
+   },
+   "profile": "lite"
+  },
+  {
+   "run_id": "a528b8ac8b93",
+   "timestamp": "2026-12-24T18:21:09.867899+00:00",
+   "elapsed_s": 255.0,
+   "error": null,
+   "attacks": {
+    "usvp": {
+     "rop_log2": 275.1043604571838,
+     "red_log2": 275.1043604571838,
+     "delta": 1.0022615813544238,
+     "beta": 874.0,
+     "d": 1867.0,
+     "tag": "usvp"
+    },
+    "bdd": {
+     "rop_log2": 270.7236234535225,
+     "red_log2": 269.81250615735127,
+     "svp_log2": 269.6289031804387,
+     "beta": 855.0,
+     "eta": 889.0,
+     "d": 1867.0,
+     "tag": "bdd"
+    },
+    "bdd_hybrid": {
+     "rop_log2": 270.7499155411828,
+     "red_log2": 269.86155830958774,
+     "svp_log2": 269.6289031804387,
+     "beta": 855.0,
+     "eta": 889.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1902.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "hybrid"
+    },
+    "bdd_mitm_hybrid": {
+     "rop_log2": 495.90701088150524,
+     "red_log2": 439.1990054337402,
+     "svp_log2": 495.90701088150524,
+     "beta": 875.0,
+     "eta": 2.0,
+     "zeta": 307.0,
+     "|S|": 7.087195502562734e+186,
+     "d": 1606.0,
+     "prob": 1.648498807781279e-49,
+     "repetitions": 2.793553846839724e+49,
+     "tag": "hybrid"
+    },
+    "dual": {
+     "rop_log2": 288.5257109881612,
+     "mem_log2": 195.3096869825351,
+     "m": 930.0,
+     "beta": 918.0,
+     "d": 1954.0,
+     "repetitions": 1.0,
+     "tag": "dual"
+    },
+    "dual_hybrid": {
+     "rop_log2": 261.95426922358916,
+     "red_log2": 261.95399314631237,
+     "guess_log2": 249.60272458298223,
+     "beta": 823.0,
+     "p": 4.0,
+     "zeta": 30.0,
+     "t": 80.0,
+     "beta_": 804.0,
+     "N": 8.931769557858347e+49,
+     "m": 1024.0
+    }
+   },
+   "scheme": "Kyber1024",
+   "family": "LWE",
+   "knob": "determinism",
+   "value": "repeat#1",
+   "call": "LWE.estimate",
+   "kwargs": {},
+   "profile": "lite"
+  },
+  {
+   "run_id": "3fdaf0d140ca",
+   "timestamp": "2026-12-24T18:22:22.295654+00:00",
+   "elapsed_s": 146.33,
+   "error": null,
+   "attacks": {
+    "usvp": {
+     "rop_log2": 275.1043604571838,
+     "red_log2": 275.1043604571838,
+     "delta": 1.0022615813544238,
+     "beta": 874.0,
+     "d": 1867.0,
+     "tag": "usvp"
+    },
+    "bdd": {
+     "rop_log2": 270.7236234535225,
+     "red_log2": 269.81250615735127,
+     "svp_log2": 269.6289031804387,
+     "beta": 855.0,
+     "eta": 889.0,
+     "d": 1867.0,
+     "tag": "bdd"
+    },
+    "bdd_hybrid": {
+     "rop_log2": 270.7499155411828,
+     "red_log2": 269.86155830958774,
+     "svp_log2": 269.6289031804387,
+     "beta": 855.0,
+     "eta": 889.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1902.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "hybrid"
+    },
+    "bdd_mitm_hybrid": {
+     "rop_log2": 495.90701088150524,
+     "red_log2": 439.1990054337402,
+     "svp_log2": 495.90701088150524,
+     "beta": 875.0,
+     "eta": 2.0,
+     "zeta": 307.0,
+     "|S|": 7.087195502562734e+186,
+     "d": 1606.0,
+     "prob": 1.648498807781279e-49,
+     "repetitions": 2.793553846839724e+49,
+     "tag": "hybrid"
+    },
+    "dual": {
+     "rop_log2": 288.5257109881612,
+     "mem_log2": 195.3096869825351,
+     "m": 930.0,
+     "beta": 918.0,
+     "d": 1954.0,
+     "repetitions": 1.0,
+     "tag": "dual"
+    },
+    "dual_hybrid": {
+     "rop_log2": 261.95426922358916,
+     "red_log2": 261.95399314631237,
+     "guess_log2": 249.60272458298223,
+     "beta": 823.0,
+     "p": 4.0,
+     "zeta": 30.0,
+     "t": 80.0,
+     "beta_": 804.0,
+     "N": 8.931769557858347e+49,
+     "m": 1024.0
+    }
+   },
+   "scheme": "Kyber1024",
+   "family": "LWE",
+   "knob": "determinism",
+   "value": "repeat#2",
+   "call": "LWE.estimate",
+   "kwargs": {},
+   "profile": "lite"
+  }
+ ]
+}

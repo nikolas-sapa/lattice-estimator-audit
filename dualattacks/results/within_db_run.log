@@ -1,0 +1,248 @@
+[1/5] /Users/nikolassapalidis/crypto-deep-research/dualattacks/results/dbs/db_n40_a0.005_binary_s2000.npz var_within=58036 (39s)
+[2/5] /Users/nikolassapalidis/crypto-deep-research/dualattacks/results/dbs/db_n40_a0.005_binary_s2001.npz var_within=56627 (36s)
+[3/5] /Users/nikolassapalidis/crypto-deep-research/dualattacks/results/dbs/db_n40_a0.005_binary_s2002.npz var_within=40177 (34s)
+[4/5] /Users/nikolassapalidis/crypto-deep-research/dualattacks/results/dbs/db_n40_a0.005_binary_s2003.npz var_within=64507 (34s)
+[5/5] /Users/nikolassapalidis/crypto-deep-research/dualattacks/results/dbs/db_n40_a0.005_binary_s2004.npz var_within=53190 (36s)
+wrote dualattacks/results/within_db_strong.json
+[1/5] /Users/nikolassapalidis/crypto-deep-research/dualattacks/results/dbs/db_n40_a0.01_binary_s2000.npz var_within=5495 (67s)
+[2/5] /Users/nikolassapalidis/crypto-deep-research/dualattacks/results/dbs/db_n40_a0.01_binary_s2001.npz var_within=5544 (72s)
+[3/5] /Users/nikolassapalidis/crypto-deep-research/dualattacks/results/dbs/db_n40_a0.01_binary_s2002.npz var_within=5342 (82s)
+[4/5] /Users/nikolassapalidis/crypto-deep-research/dualattacks/results/dbs/db_n40_a0.01_binary_s2003.npz var_within=6091 (165s)
+[5/5] /Users/nikolassapalidis/crypto-deep-research/dualattacks/results/dbs/db_n40_a0.01_binary_s2004.npz var_within=4616 (164s)
+wrote dualattacks/results/within_db_weak.json
+Traceback (most recent call last):
+  File "<frozen runpy>", line 201, in _run_module_as_main
+  File "<frozen runpy>", line 87, in _run_code
+  File "/Users/nikolassapalidis/crypto-deep-research/dualattacks/run_repetition.py", line 218, in <module>
+    main()
+    ~~~~^^
+  File "/Users/nikolassapalidis/crypto-deep-research/dualattacks/run_repetition.py", line 186, in main
+    r = process_db(p, n, alpha, dist, n_reps=args.n_reps,
+                   n_h0=args.n_h0, base_seed=i)
+  File "/Users/nikolassapalidis/crypto-deep-research/dualattacks/run_repetition.py", line 96, in process_db
+    sub_h0 = C0[idx].sum(axis=0)  # (n_h0,)
+             ~~^^^^^
+IndexError: index 6335 is out of bounds for axis 0 with size 4000
+  db 0: m=128 done
+  db 0: m=512 done
+  db 0: m=2048 done
+  db 0: m=128 done
+  db 0: m=512 done
+  db 0: m=2048 done
+  db 0: m=128 done
+  db 0: m=512 done
+  db 0: m=2048 done
+  db 0: m=10080 done
+[1/5] /Users/nikolassapalidis/crypto-deep-research/dualattacks/results/dbs/db_n40_a0.005_binary_s2000.npz (182s)
+  db 1: m=128 done
+  db 1: m=512 done
+  db 1: m=2048 done
+  db 1: m=10080 done
+[2/5] /Users/nikolassapalidis/crypto-deep-research/dualattacks/results/dbs/db_n40_a0.005_binary_s2001.npz (142s)
+  db 2: m=128 done
+  db 2: m=512 done
+  db 2: m=2048 done
+  db 2: m=10080 done
+[3/5] /Users/nikolassapalidis/crypto-deep-research/dualattacks/results/dbs/db_n40_a0.005_binary_s2002.npz (166s)
+  db 3: m=128 done
+  db 3: m=512 done
+  db 3: m=2048 done
+  db 3: m=10080 done
+[4/5] /Users/nikolassapalidis/crypto-deep-research/dualattacks/results/dbs/db_n40_a0.005_binary_s2003.npz (138s)
+  db 4: m=128 done
+  db 4: m=512 done
+  db 4: m=2048 done
+  db 4: m=10080 done
+[5/5] /Users/nikolassapalidis/crypto-deep-research/dualattacks/results/dbs/db_n40_a0.005_binary_s2004.npz (156s)
+wrote dualattacks/results/repetition_strong.json
+{
+ "128": {
+  "1": {
+   "p_hat": 0.625,
+   "p_M1": 0.630815,
+   "p_M3": 0.62417,
+   "p_M4": 0.62418
+  },
+  "16": {
+   "p_hat": 0.133,
+   "p_M1": 0.12734,
+   "p_M3": 0.12266,
+   "p_M4": 0.12267
+  },
+  "256": {
+   "p_hat": 0.019,
+   "p_M1": 0.01338,
+   "p_M3": 0.012495,
+   "p_M4": 0.01251
+  }
+ },
+ "512": {
+  "1": {
+   "p_hat": 0.732,
+   "p_M1": 0.74736,
+   "p_M3": 0.707515,
+   "p_M4": 0.707775
+  },
+  "16": {
+   "p_hat": 0.274,
+   "p_M1": 0.236175,
+   "p_M3": 0.192015,
+   "p_M4": 0.192295
+  },
+  "256": {
+   "p_hat": 0.075,
+   "p_M1": 0.03882,
+   "p_M3": 0.026875,
+   "p_M4": 0.026945
+  }
+ },
+ "2048": {
+  "1": {
+   "p_hat": 0.833,
+   "p_M1": 0.909125,
+   "p_M3": 0.779825,
+   "p_M4": 0.78059
+  },
+  "16": {
+   "p_hat": 0.498,
+   "p_M1": 0.54568,
+   "p_M3": 0.279245,
+   "p_M4": 0.280395
+  },
+  "256": {
+   "p_hat": 0.264,
+   "p_M1": 0.18936,
+   "p_M3": 0.05207,
+   "p_M4": 0.05247
+  }
+ },
+ "10080": {
+  "1": {
+   "p_hat": 0.939,
+   "p_M1": 0.998465,
+   "p_M3": 0.81648,
+   "p_M4": 0.817605
+  },
+  "16": {
+   "p_hat": 0.779,
+   "p_M1": 0.981615,
+   "p_M3": 0.337605,
+   "p_M4": 0.3399
+  },
+  "256": {
+   "p_hat": 0.609,
+   "p_M1": 0.896205,
+   "p_M3": 0.073225,
+   "p_M4": 0.07411
+  }
+ }
+}
+  db 0: m=128 done
+  db 0: m=512 done
+  db 0: m=2048 done
+  db 0: m=10080 done
+[1/5] /Users/nikolassapalidis/crypto-deep-research/dualattacks/results/dbs/db_n40_a0.01_binary_s2000.npz (150s)
+  db 1: m=128 done
+  db 1: m=512 done
+  db 1: m=2048 done
+  db 1: m=10080 done
+[2/5] /Users/nikolassapalidis/crypto-deep-research/dualattacks/results/dbs/db_n40_a0.01_binary_s2001.npz (174s)
+  db 2: m=128 done
+  db 2: m=512 done
+  db 2: m=2048 done
+  db 2: m=10080 done
+[3/5] /Users/nikolassapalidis/crypto-deep-research/dualattacks/results/dbs/db_n40_a0.01_binary_s2002.npz (158s)
+  db 3: m=128 done
+  db 3: m=512 done
+  db 3: m=2048 done
+  db 3: m=10080 done
+[4/5] /Users/nikolassapalidis/crypto-deep-research/dualattacks/results/dbs/db_n40_a0.01_binary_s2003.npz (152s)
+  db 4: m=128 done
+  db 4: m=512 done
+  db 4: m=2048 done
+  db 4: m=10080 done
+[5/5] /Users/nikolassapalidis/crypto-deep-research/dualattacks/results/dbs/db_n40_a0.01_binary_s2004.npz (120s)
+wrote dualattacks/results/repetition_weak.json
+{
+ "128": {
+  "1": {
+   "p_hat": 0.503,
+   "p_M1": 0.500835,
+   "p_M3": 0.500835,
+   "p_M4": 0.500835
+  },
+  "16": {
+   "p_hat": 0.062,
+   "p_M1": 0.05884,
+   "p_M3": 0.05884,
+   "p_M4": 0.05884
+  },
+  "256": {
+   "p_hat": 0.004,
+   "p_M1": 0.003815,
+   "p_M3": 0.003815,
+   "p_M4": 0.003815
+  }
+ },
+ "512": {
+  "1": {
+   "p_hat": 0.502,
+   "p_M1": 0.500835,
+   "p_M3": 0.500835,
+   "p_M4": 0.500835
+  },
+  "16": {
+   "p_hat": 0.059,
+   "p_M1": 0.058845,
+   "p_M3": 0.058845,
+   "p_M4": 0.058845
+  },
+  "256": {
+   "p_hat": 0.003,
+   "p_M1": 0.003815,
+   "p_M3": 0.003815,
+   "p_M4": 0.003815
+  }
+ },
+ "2048": {
+  "1": {
+   "p_hat": 0.504,
+   "p_M1": 0.500835,
+   "p_M3": 0.500835,
+   "p_M4": 0.500835
+  },
+  "16": {
+   "p_hat": 0.061,
+   "p_M1": 0.058845,
+   "p_M3": 0.058845,
+   "p_M4": 0.058845
+  },
+  "256": {
+   "p_hat": 0.004,
+   "p_M1": 0.003815,
+   "p_M3": 0.003815,
+   "p_M4": 0.003815
+  }
+ },
+ "10080": {
+  "1": {
+   "p_hat": 0.487,
+   "p_M1": 0.50086,
+   "p_M3": 0.50086,
+   "p_M4": 0.50086
+  },
+  "16": {
+   "p_hat": 0.057,
+   "p_M1": 0.05885,
+   "p_M3": 0.05885,
+   "p_M4": 0.05885
+  },
+  "256": {
+   "p_hat": 0.006,
+   "p_M1": 0.003815,
+   "p_M3": 0.003815,
+   "p_M4": 0.003815
+  }
+ }
+}
+REPETITION_ALL_DONE

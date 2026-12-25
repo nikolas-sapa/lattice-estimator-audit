@@ -1,0 +1,410 @@
+done n=40 alpha=0.005 dist=binary (264.7s)
+done n=40 alpha=0.005 dist=cbd (276.3s)
+done n=40 alpha=0.01 dist=binary (360.6s)
+done n=40 alpha=0.01 dist=cbd (177.1s)
+done n=50 alpha=0.005 dist=binary (475.8s)
+done n=50 alpha=0.005 dist=cbd (365.2s)
+done n=50 alpha=0.01 dist=binary (713.1s)
+done n=50 alpha=0.01 dist=cbd (540.7s)
+done n=60 alpha=0.005 dist=binary (1105.8s)
+done n=60 alpha=0.005 dist=cbd (1376.6s)
+done n=60 alpha=0.01 dist=binary (1332.9s)
+done n=60 alpha=0.01 dist=cbd (1102.5s)
+libc++abi: terminating due to uncaught exception of type std::runtime_error: infinite loop in babai
+Traceback (most recent call last):
+  File "<frozen runpy>", line 201, in _run_module_as_main
+  File "<frozen runpy>", line 87, in _run_code
+  File "/Users/nikolassapalidis/crypto-deep-research/dualattacks/run_grid.py", line 137, in <module>
+    main()
+    ~~~~^^
+  File "/Users/nikolassapalidis/crypto-deep-research/dualattacks/run_grid.py", line 127, in main
+    rec = run_point(n, alpha, dist, n_seeds=args.seeds)
+  File "/Users/nikolassapalidis/crypto-deep-research/dualattacks/run_grid.py", line 55, in run_point
+    Br = reduce_basis(B, block_size=20)
+  File "/Users/nikolassapalidis/crypto-deep-research/dualattacks/reduction.py", line 170, in reduce_basis
+    BKZ.reduction(M, BKZ.Param(block_size=block_size,
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                               strategies=BKZ.DEFAULT_STRATEGY,
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                               flags=BKZ.AUTO_ABORT))
+                               ^^^^^^^^^^^^^^^^^^^^^^
+  File "src/fpylll/fplll/bkz.pyx", line 1178, in fpylll.fplll.bkz.bkz_reduction
+RuntimeError: Aborted
+skip n=40 alpha=0.005 dist=binary (exists)
+skip n=40 alpha=0.005 dist=cbd (exists)
+skip n=40 alpha=0.01 dist=binary (exists)
+skip n=40 alpha=0.01 dist=cbd (exists)
+skip n=50 alpha=0.005 dist=binary (exists)
+skip n=50 alpha=0.005 dist=cbd (exists)
+skip n=50 alpha=0.01 dist=binary (exists)
+skip n=50 alpha=0.01 dist=cbd (exists)
+skip n=60 alpha=0.005 dist=binary (exists)
+skip n=60 alpha=0.005 dist=cbd (exists)
+skip n=60 alpha=0.01 dist=binary (exists)
+skip n=60 alpha=0.01 dist=cbd (exists)
+fplll: Missing precision for BKZ with floating point type mpfr
+Traceback (most recent call last):
+  File "/Users/nikolassapalidis/crypto-deep-research/dualattacks/reduction.py", line 171, in reduce_basis
+    BKZ.reduction(M, BKZ.Param(block_size=block_size,
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                               strategies=BKZ.DEFAULT_STRATEGY,
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                               flags=BKZ.AUTO_ABORT),
+                               ^^^^^^^^^^^^^^^^^^^^^^
+                  float_type="mpfr")
+                  ^^^^^^^^^^^^^^^^^^
+  File "src/fpylll/fplll/bkz.pyx", line 1178, in fpylll.fplll.bkz.bkz_reduction
+RuntimeError: Aborted
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 201, in _run_module_as_main
+  File "<frozen runpy>", line 87, in _run_code
+  File "/Users/nikolassapalidis/crypto-deep-research/dualattacks/run_grid.py", line 142, in <module>
+    main()
+    ~~~~^^
+  File "/Users/nikolassapalidis/crypto-deep-research/dualattacks/run_grid.py", line 133, in main
+    rec = run_point(n, alpha, dist, n_seeds=args.seeds)
+  File "/Users/nikolassapalidis/crypto-deep-research/dualattacks/run_grid.py", line 55, in run_point
+    Br = reduce_basis(B, block_size=20)
+  File "/Users/nikolassapalidis/crypto-deep-research/dualattacks/reduction.py", line 179, in reduce_basis
+    BKZ.reduction(M, BKZ.Param(block_size=block_size,
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                               strategies=BKZ.DEFAULT_STRATEGY,
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                               flags=BKZ.AUTO_ABORT),
+                               ^^^^^^^^^^^^^^^^^^^^^^
+                  float_type="dd", precision=212)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/fpylll/fplll/bkz.pyx", line 1163, in fpylll.fplll.bkz.bkz_reduction
+  File "src/fpylll/util.pyx", line 57, in fpylll.util.check_float_type
+ValueError: Float type 'dd' unknown.
+skip n=40 alpha=0.005 dist=binary (exists)
+skip n=40 alpha=0.005 dist=cbd (exists)
+skip n=40 alpha=0.01 dist=binary (exists)
+skip n=40 alpha=0.01 dist=cbd (exists)
+skip n=50 alpha=0.005 dist=binary (exists)
+skip n=50 alpha=0.005 dist=cbd (exists)
+skip n=50 alpha=0.01 dist=binary (exists)
+skip n=50 alpha=0.01 dist=cbd (exists)
+skip n=60 alpha=0.005 dist=binary (exists)
+skip n=60 alpha=0.005 dist=cbd (exists)
+skip n=60 alpha=0.01 dist=binary (exists)
+skip n=60 alpha=0.01 dist=cbd (exists)
+libc++abi: terminating due to uncaught exception of type std::runtime_error: infinite loop in babai
+skip n=40 alpha=0.005 dist=binary (exists)
+skip n=40 alpha=0.005 dist=cbd (exists)
+skip n=40 alpha=0.01 dist=binary (exists)
+skip n=40 alpha=0.01 dist=cbd (exists)
+skip n=50 alpha=0.005 dist=binary (exists)
+skip n=50 alpha=0.005 dist=cbd (exists)
+skip n=50 alpha=0.01 dist=binary (exists)
+skip n=50 alpha=0.01 dist=cbd (exists)
+skip n=60 alpha=0.005 dist=binary (exists)
+skip n=60 alpha=0.005 dist=cbd (exists)
+skip n=60 alpha=0.01 dist=binary (exists)
+skip n=60 alpha=0.01 dist=cbd (exists)
+libc++abi: terminating due to uncaught exception of type std::runtime_error: infinite loop in babai
+done n=70 alpha=0.005 dist=binary (1500.2s)
+  FAIL seed 1016: exit 1: RuntimeError: Aborted
+libc++abi: terminating due to uncaught exception of type std::runtime_error: infinite loop in babai
+done n=70 alpha=0.005 dist=binary (1085.2s, 19/20 ok)
+skip n=40 alpha=0.005 dist=binary (exists)
+skip n=40 alpha=0.005 dist=cbd (exists)
+skip n=40 alpha=0.01 dist=binary (exists)
+skip n=40 alpha=0.01 dist=cbd (exists)
+skip n=50 alpha=0.005 dist=binary (exists)
+skip n=50 alpha=0.005 dist=cbd (exists)
+skip n=50 alpha=0.01 dist=binary (exists)
+skip n=50 alpha=0.01 dist=cbd (exists)
+skip n=60 alpha=0.005 dist=binary (exists)
+skip n=60 alpha=0.005 dist=cbd (exists)
+skip n=60 alpha=0.01 dist=binary (exists)
+skip n=60 alpha=0.01 dist=cbd (exists)
+skip n=70 alpha=0.005 dist=binary (exists)
+  FAIL seed 1005: exit 1: RuntimeError: Aborted
+  FAIL seed 1016: exit 1: RuntimeError: Aborted
+done n=70 alpha=0.005 dist=cbd (354.2s, 18/20 ok)
+  FAIL seed 1005: exit 1: RuntimeError: Aborted
+  FAIL seed 1016: exit 1: RuntimeError: Aborted
+done n=70 alpha=0.01 dist=binary (723.3s, 18/20 ok)
+  FAIL seed 1005: exit 1: RuntimeError: Aborted
+  FAIL seed 1016: exit 1: RuntimeError: Aborted
+done n=70 alpha=0.01 dist=cbd (590.3s, 18/20 ok)
+  FAIL seed 1000: exit 1: RuntimeError: Aborted
+  FAIL seed 1001: exit 1: RuntimeError: Aborted
+  FAIL seed 1002: exit 1: RuntimeError: Aborted
+  FAIL seed 1003: exit 1: RuntimeError: Aborted
+  FAIL seed 1004: exit 1: RuntimeError: Aborted
+  FAIL seed 1005: exit 1: RuntimeError: Aborted
+  FAIL seed 1006: exit 1: RuntimeError: Aborted
+  FAIL seed 1007: exit 1: RuntimeError: Aborted
+  FAIL seed 1008: exit 1: RuntimeError: Aborted
+  FAIL seed 1009: exit 1: RuntimeError: Aborted
+  FAIL seed 1010: exit 1: RuntimeError: Aborted
+  FAIL seed 1013: exit 1: RuntimeError: Aborted
+  FAIL seed 1014: exit 1: RuntimeError: Aborted
+  FAIL seed 1016: exit 1: RuntimeError: Aborted
+  FAIL seed 1017: exit 1: RuntimeError: Aborted
+  FAIL seed 1018: exit 1: RuntimeError: Aborted
+  FAIL seed 1019: exit 1: RuntimeError: Aborted
+done n=80 alpha=0.005 dist=binary (244.4s, 3/20 ok)
+  FAIL seed 1000: exit 1: RuntimeError: Aborted
+  FAIL seed 1001: exit 1: RuntimeError: Aborted
+  FAIL seed 1002: exit 1: RuntimeError: Aborted
+  FAIL seed 1003: exit 1: RuntimeError: Aborted
+  FAIL seed 1004: exit 1: RuntimeError: Aborted
+  FAIL seed 1005: exit 1: RuntimeError: Aborted
+  FAIL seed 1006: exit 1: RuntimeError: Aborted
+  FAIL seed 1007: exit 1: RuntimeError: Aborted
+  FAIL seed 1008: exit 1: RuntimeError: Aborted
+  FAIL seed 1009: exit 1: RuntimeError: Aborted
+  FAIL seed 1010: exit 1: RuntimeError: Aborted
+  FAIL seed 1013: exit 1: RuntimeError: Aborted
+  FAIL seed 1014: exit 1: RuntimeError: Aborted
+  FAIL seed 1016: exit 1: RuntimeError: Aborted
+  FAIL seed 1017: exit 1: RuntimeError: Aborted
+  FAIL seed 1018: exit 1: RuntimeError: Aborted
+  FAIL seed 1019: exit 1: RuntimeError: Aborted
+done n=80 alpha=0.005 dist=cbd (246.6s, 3/20 ok)
+  FAIL seed 1000: exit 1: RuntimeError: Aborted
+  FAIL seed 1001: exit 1: RuntimeError: Aborted
+  FAIL seed 1002: exit 1: RuntimeError: Aborted
+  FAIL seed 1003: exit 1: RuntimeError: Aborted
+  FAIL seed 1004: exit 1: RuntimeError: Aborted
+  FAIL seed 1005: exit 1: RuntimeError: Aborted
+  FAIL seed 1006: exit 1: RuntimeError: Aborted
+  FAIL seed 1007: exit 1: RuntimeError: Aborted
+  FAIL seed 1008: exit 1: RuntimeError: Aborted
+  FAIL seed 1009: exit 1: RuntimeError: Aborted
+  FAIL seed 1010: exit 1: RuntimeError: Aborted
+  FAIL seed 1013: exit 1: RuntimeError: Aborted
+  FAIL seed 1014: exit 1: RuntimeError: Aborted
+  FAIL seed 1016: exit 1: RuntimeError: Aborted
+  FAIL seed 1017: exit 1: RuntimeError: Aborted
+  FAIL seed 1018: exit 1: RuntimeError: Aborted
+  FAIL seed 1019: exit 1: RuntimeError: Aborted
+done n=80 alpha=0.01 dist=binary (287.2s, 3/20 ok)
+  FAIL seed 1000: exit 1: RuntimeError: Aborted
+  FAIL seed 1001: exit 1: RuntimeError: Aborted
+  FAIL seed 1002: exit 1: RuntimeError: Aborted
+  FAIL seed 1003: exit 1: RuntimeError: Aborted
+  FAIL seed 1004: exit 1: RuntimeError: Aborted
+  FAIL seed 1005: exit 1: RuntimeError: Aborted
+  FAIL seed 1006: exit 1: RuntimeError: Aborted
+  FAIL seed 1007: exit 1: RuntimeError: Aborted
+  FAIL seed 1008: exit 1: RuntimeError: Aborted
+  FAIL seed 1009: exit 1: RuntimeError: Aborted
+  FAIL seed 1010: exit 1: RuntimeError: Aborted
+  FAIL seed 1013: exit 1: RuntimeError: Aborted
+  FAIL seed 1014: exit 1: RuntimeError: Aborted
+  FAIL seed 1016: exit 1: RuntimeError: Aborted
+  FAIL seed 1017: exit 1: RuntimeError: Aborted
+  FAIL seed 1018: exit 1: RuntimeError: Aborted
+  FAIL seed 1019: exit 1: RuntimeError: Aborted
+done n=80 alpha=0.01 dist=cbd (348.8s, 3/20 ok)
+/Users/nikolassapalidis/crypto-deep-research/dualattacks/results/grid_n40_a0.005_bin.json
+/Users/nikolassapalidis/crypto-deep-research/dualattacks/results/grid_n40_a0.005_cbd.json
+/Users/nikolassapalidis/crypto-deep-research/dualattacks/results/grid_n40_a0.01_bin.json
+/Users/nikolassapalidis/crypto-deep-research/dualattacks/results/grid_n40_a0.01_cbd.json
+/Users/nikolassapalidis/crypto-deep-research/dualattacks/results/grid_n50_a0.005_bin.json
+/Users/nikolassapalidis/crypto-deep-research/dualattacks/results/grid_n50_a0.005_cbd.json
+/Users/nikolassapalidis/crypto-deep-research/dualattacks/results/grid_n50_a0.01_bin.json
+/Users/nikolassapalidis/crypto-deep-research/dualattacks/results/grid_n50_a0.01_cbd.json
+/Users/nikolassapalidis/crypto-deep-research/dualattacks/results/grid_n60_a0.005_bin.json
+/Users/nikolassapalidis/crypto-deep-research/dualattacks/results/grid_n60_a0.005_cbd.json
+/Users/nikolassapalidis/crypto-deep-research/dualattacks/results/grid_n60_a0.01_bin.json
+/Users/nikolassapalidis/crypto-deep-research/dualattacks/results/grid_n60_a0.01_cbd.json
+/Users/nikolassapalidis/crypto-deep-research/dualattacks/results/grid_n70_a0.005_bin.json
+  STILL FAILING seed 1016: exit 1: RuntimeError: Aborted
+/Users/nikolassapalidis/crypto-deep-research/dualattacks/results/grid_n70_a0.005_cbd.json
+  STILL FAILING seed 1005: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1016: exit 1: RuntimeError: Aborted
+/Users/nikolassapalidis/crypto-deep-research/dualattacks/results/grid_n70_a0.01_bin.json
+  STILL FAILING seed 1005: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1016: exit 1: RuntimeError: Aborted
+/Users/nikolassapalidis/crypto-deep-research/dualattacks/results/grid_n70_a0.01_cbd.json
+  STILL FAILING seed 1005: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1016: exit 1: RuntimeError: Aborted
+/Users/nikolassapalidis/crypto-deep-research/dualattacks/results/grid_n80_a0.005_bin.json
+  STILL FAILING seed 1000: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1001: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1002: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1003: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1004: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1005: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1006: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1007: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1008: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1009: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1010: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1013: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1014: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1016: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1017: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1018: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1019: exit 1: RuntimeError: Aborted
+/Users/nikolassapalidis/crypto-deep-research/dualattacks/results/grid_n80_a0.005_cbd.json
+  STILL FAILING seed 1000: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1001: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1002: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1003: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1004: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1005: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1006: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1007: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1008: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1009: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1010: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1013: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1014: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1016: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1017: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1018: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1019: exit 1: RuntimeError: Aborted
+/Users/nikolassapalidis/crypto-deep-research/dualattacks/results/grid_n80_a0.01_bin.json
+  STILL FAILING seed 1000: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1001: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1002: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1003: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1004: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1005: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1006: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1007: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1008: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1009: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1010: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1013: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1014: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1016: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1017: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1018: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1019: exit 1: RuntimeError: Aborted
+/Users/nikolassapalidis/crypto-deep-research/dualattacks/results/grid_n80_a0.01_cbd.json
+  STILL FAILING seed 1000: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1001: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1002: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1003: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1004: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1005: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1006: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1007: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1008: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1009: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1010: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1013: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1014: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1016: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1017: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1018: exit 1: RuntimeError: Aborted
+  STILL FAILING seed 1019: exit 1: RuntimeError: Aborted
+/Users/nikolassapalidis/crypto-deep-research/dualattacks/results/grid_n40_a0.005_bin.json
+/Users/nikolassapalidis/crypto-deep-research/dualattacks/results/grid_n40_a0.005_cbd.json
+/Users/nikolassapalidis/crypto-deep-research/dualattacks/results/grid_n40_a0.01_bin.json
+/Users/nikolassapalidis/crypto-deep-research/dualattacks/results/grid_n40_a0.01_cbd.json
+/Users/nikolassapalidis/crypto-deep-research/dualattacks/results/grid_n50_a0.005_bin.json
+/Users/nikolassapalidis/crypto-deep-research/dualattacks/results/grid_n50_a0.005_cbd.json
+/Users/nikolassapalidis/crypto-deep-research/dualattacks/results/grid_n50_a0.01_bin.json
+/Users/nikolassapalidis/crypto-deep-research/dualattacks/results/grid_n50_a0.01_cbd.json
+/Users/nikolassapalidis/crypto-deep-research/dualattacks/results/grid_n60_a0.005_bin.json
+/Users/nikolassapalidis/crypto-deep-research/dualattacks/results/grid_n60_a0.005_cbd.json
+/Users/nikolassapalidis/crypto-deep-research/dualattacks/results/grid_n60_a0.01_bin.json
+/Users/nikolassapalidis/crypto-deep-research/dualattacks/results/grid_n60_a0.01_cbd.json
+/Users/nikolassapalidis/crypto-deep-research/dualattacks/results/grid_n70_a0.005_bin.json
+/Users/nikolassapalidis/crypto-deep-research/dualattacks/results/grid_n40_a0.005_bin.json
+/Users/nikolassapalidis/crypto-deep-research/dualattacks/results/grid_n40_a0.005_cbd.json
+/Users/nikolassapalidis/crypto-deep-research/dualattacks/results/grid_n40_a0.01_bin.json
+/Users/nikolassapalidis/crypto-deep-research/dualattacks/results/grid_n40_a0.01_cbd.json
+/Users/nikolassapalidis/crypto-deep-research/dualattacks/results/grid_n50_a0.005_bin.json
+/Users/nikolassapalidis/crypto-deep-research/dualattacks/results/grid_n50_a0.005_cbd.json
+/Users/nikolassapalidis/crypto-deep-research/dualattacks/results/grid_n50_a0.01_bin.json
+/Users/nikolassapalidis/crypto-deep-research/dualattacks/results/grid_n50_a0.01_cbd.json
+/Users/nikolassapalidis/crypto-deep-research/dualattacks/results/grid_n60_a0.005_bin.json
+/Users/nikolassapalidis/crypto-deep-research/dualattacks/results/grid_n60_a0.005_cbd.json
+/Users/nikolassapalidis/crypto-deep-research/dualattacks/results/grid_n60_a0.01_bin.json
+/Users/nikolassapalidis/crypto-deep-research/dualattacks/results/grid_n60_a0.01_cbd.json
+/Users/nikolassapalidis/crypto-deep-research/dualattacks/results/grid_n70_a0.005_bin.json
+  recovered seed 1016 for n=70 a=0.005 binary
+/Users/nikolassapalidis/crypto-deep-research/dualattacks/results/grid_n70_a0.005_cbd.json
+  recovered seed 1005 for n=70 a=0.005 cbd
+  recovered seed 1016 for n=70 a=0.005 cbd
+/Users/nikolassapalidis/crypto-deep-research/dualattacks/results/grid_n70_a0.01_bin.json
+  recovered seed 1005 for n=70 a=0.01 binary
+  recovered seed 1016 for n=70 a=0.01 binary
+/Users/nikolassapalidis/crypto-deep-research/dualattacks/results/grid_n70_a0.01_cbd.json
+  recovered seed 1005 for n=70 a=0.01 cbd
+  recovered seed 1016 for n=70 a=0.01 cbd
+/Users/nikolassapalidis/crypto-deep-research/dualattacks/results/grid_n80_a0.005_bin.json
+  recovered seed 1000 for n=80 a=0.005 binary
+  recovered seed 1001 for n=80 a=0.005 binary
+  recovered seed 1002 for n=80 a=0.005 binary
+  recovered seed 1003 for n=80 a=0.005 binary
+  recovered seed 1004 for n=80 a=0.005 binary
+  recovered seed 1005 for n=80 a=0.005 binary
+  recovered seed 1006 for n=80 a=0.005 binary
+  recovered seed 1007 for n=80 a=0.005 binary
+  recovered seed 1008 for n=80 a=0.005 binary
+  recovered seed 1009 for n=80 a=0.005 binary
+  recovered seed 1010 for n=80 a=0.005 binary
+  recovered seed 1013 for n=80 a=0.005 binary
+  recovered seed 1014 for n=80 a=0.005 binary
+  recovered seed 1016 for n=80 a=0.005 binary
+  recovered seed 1017 for n=80 a=0.005 binary
+  recovered seed 1018 for n=80 a=0.005 binary
+  recovered seed 1019 for n=80 a=0.005 binary
+/Users/nikolassapalidis/crypto-deep-research/dualattacks/results/grid_n80_a0.005_cbd.json
+  recovered seed 1000 for n=80 a=0.005 cbd
+  recovered seed 1001 for n=80 a=0.005 cbd
+  recovered seed 1002 for n=80 a=0.005 cbd
+  recovered seed 1003 for n=80 a=0.005 cbd
+  recovered seed 1004 for n=80 a=0.005 cbd
+  recovered seed 1005 for n=80 a=0.005 cbd
+  recovered seed 1006 for n=80 a=0.005 cbd
+  recovered seed 1007 for n=80 a=0.005 cbd
+  recovered seed 1008 for n=80 a=0.005 cbd
+  recovered seed 1009 for n=80 a=0.005 cbd
+  recovered seed 1010 for n=80 a=0.005 cbd
+  recovered seed 1013 for n=80 a=0.005 cbd
+n=80 a=0.005 cbd: 17 missing seeds
+  STILL FAILING seed 1002: exit 1: fpylll.util.ReductionError: b'infinite loop in babai'
+  STILL FAILING seed 1006: exit 1: fpylll.util.ReductionError: b'infinite loop in babai'
+  STILL FAILING seed 1007: exit 1: fpylll.util.ReductionError: b'infinite loop in babai'
+  STILL FAILING seed 1008: exit 1: fpylll.util.ReductionError: b'infinite loop in babai'
+  STILL FAILING seed 1010: exit 1: fpylll.util.ReductionError: b'infinite loop in babai'
+  recovered 12/17
+n=80 a=0.01 binary: 17 missing seeds
+  STILL FAILING seed 1002: exit 1: fpylll.util.ReductionError: b'infinite loop in babai'
+  STILL FAILING seed 1006: exit 1: fpylll.util.ReductionError: b'infinite loop in babai'
+  STILL FAILING seed 1007: exit 1: fpylll.util.ReductionError: b'infinite loop in babai'
+  STILL FAILING seed 1008: exit 1: fpylll.util.ReductionError: b'infinite loop in babai'
+  STILL FAILING seed 1010: exit 1: fpylll.util.ReductionError: b'infinite loop in babai'
+  recovered 12/17
+n=80 a=0.01 cbd: 17 missing seeds
+  STILL FAILING seed 1002: exit 1: fpylll.util.ReductionError: b'infinite loop in babai'
+  STILL FAILING seed 1006: exit 1: fpylll.util.ReductionError: b'infinite loop in babai'
+  STILL FAILING seed 1007: exit 1: fpylll.util.ReductionError: b'infinite loop in babai'
+  STILL FAILING seed 1008: exit 1: fpylll.util.ReductionError: b'infinite loop in babai'
+  STILL FAILING seed 1010: exit 1: fpylll.util.ReductionError: b'infinite loop in babai'
+  recovered 12/17
+n=80 a=0.005 cbd: 5 missing seeds
+  STILL FAILING seed 1002: exit 1: fpylll.util.ReductionError: b'infinite loop in babai'
+  STILL FAILING seed 1006: exit 1: fpylll.util.ReductionError: b'infinite loop in babai'
+  STILL FAILING seed 1007: exit 1: fpylll.util.ReductionError: b'infinite loop in babai'
+  STILL FAILING seed 1008: exit 1: fpylll.util.ReductionError: b'infinite loop in babai'
+  STILL FAILING seed 1010: exit 1: fpylll.util.ReductionError: b'infinite loop in babai'
+  recovered 0/5
+n=80 a=0.01 binary: 5 missing seeds
+  STILL FAILING seed 1002: exit 1: fpylll.util.ReductionError: b'infinite loop in babai'
+  STILL FAILING seed 1006: exit 1: fpylll.util.ReductionError: b'infinite loop in babai'
+  STILL FAILING seed 1007: exit 1: fpylll.util.ReductionError: b'infinite loop in babai'
+  STILL FAILING seed 1008: exit 1: fpylll.util.ReductionError: b'infinite loop in babai'
+  STILL FAILING seed 1010: exit 1: fpylll.util.ReductionError: b'infinite loop in babai'
+  recovered 0/5
+n=80 a=0.01 cbd: 5 missing seeds
+  STILL FAILING seed 1002: exit 1: fpylll.util.ReductionError: b'infinite loop in babai'
+  STILL FAILING seed 1006: exit 1: fpylll.util.ReductionError: b'infinite loop in babai'
+  STILL FAILING seed 1007: exit 1: fpylll.util.ReductionError: b'infinite loop in babai'
+  STILL FAILING seed 1008: exit 1: fpylll.util.ReductionError: b'infinite loop in babai'
+  STILL FAILING seed 1010: exit 1: fpylll.util.ReductionError: b'infinite loop in babai'
+  recovered 0/5

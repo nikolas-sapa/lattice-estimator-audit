@@ -1,0 +1,2600 @@
+{
+ "meta": {
+  "scheme": "Frodo640",
+  "family": "LWE",
+  "provenance": "estimator/schemes.py (FrodoKEM spec)",
+  "profile": "fast",
+  "harness_version": "0.1.0",
+  "n_runs": 60,
+  "n_errors": 7,
+  "wall_time_s": 2945.4,
+  "timestamp": "2026-12-24T19:49:48.451857+00:00",
+  "environment": {
+   "machine": "Sapa-Laptop.local",
+   "platform": "macOS-27.0.1-arm64-arm-64bit",
+   "python": "3.11.18",
+   "sage": "10.7",
+   "estimator_head": "6876cd014402e136663b93143283fae37c455ff7",
+   "estimator_path": "/Users/nikolassapalidis/crypto-deep-research/estimator"
+  },
+  "nist_category": null
+ },
+ "runs": [
+  {
+   "run_id": "fc04e086adbe",
+   "timestamp": "2026-12-24T19:05:17.939039+00:00",
+   "elapsed_s": 262.67,
+   "error": null,
+   "attacks": {
+    "usvp": {
+     "rop_log2": 353.06213948438074,
+     "red_log2": 353.06213948438074,
+     "delta": 1.0034734574827184,
+     "beta": 486.0,
+     "d": 1285.0,
+     "tag": "usvp"
+    },
+    "bdd": {
+     "rop_log2": 347.43124418578805,
+     "red_log2": 346.62666860472194,
+     "svp_log2": 346.2051376277662,
+     "beta": 479.0,
+     "eta": 492.0,
+     "d": 1292.0,
+     "tag": "bdd"
+    },
+    "bdd_hybrid": {
+     "rop_log2": 347.43379915702116,
+     "red_log2": 346.6311282529127,
+     "svp_log2": 346.2051376277662,
+     "beta": 479.0,
+     "eta": 492.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1296.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "hybrid"
+    },
+    "bdd_mitm_hybrid": {
+     "rop_log2": 536.8801753990126,
+     "red_log2": 536.8801753990126,
+     "svp_log2": 203.5627329105055,
+     "beta": 487.0,
+     "eta": 2.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1296.0,
+     "prob": 4.073494010094609e-55,
+     "repetitions": 1.1305209175650987e+55,
+     "tag": "hybrid"
+    },
+    "dual": {
+     "rop_log2": 364.70587358001336,
+     "mem_log2": 333.55287735509097,
+     "m": 656.0,
+     "beta": 498.0,
+     "d": 1296.0,
+     "repetitions": 1.0,
+     "tag": "dual"
+    },
+    "dual_hybrid": {
+     "rop_log2": 261.5334541359823,
+     "red_log2": 261.50190084384667,
+     "guess_log2": 256.0028742191287,
+     "beta": 383.0,
+     "p": 10.0,
+     "zeta": 0.0,
+     "t": 70.0,
+     "beta_": 2.0,
+     "N": 6.443066504759331e+68,
+     "m": 640.0
+    }
+   },
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "red_cost_model",
+   "value": "CheNgu12",
+   "call": "LWE.estimate",
+   "kwargs": {
+    "red_cost_model": "CheNgu12"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "367a21b7c12c",
+   "timestamp": "2026-12-24T19:04:21.465901+00:00",
+   "elapsed_s": 205.83,
+   "error": null,
+   "attacks": {
+    "usvp": {
+     "rop_log2": 171.63955264408122,
+     "red_log2": 171.63955264408122,
+     "delta": 1.0034734574827184,
+     "beta": 486.0,
+     "d": 1285.0,
+     "tag": "usvp"
+    },
+    "bdd": {
+     "rop_log2": 166.41921115638365,
+     "red_log2": 165.51203654836166,
+     "svp_log2": 165.32,
+     "beta": 465.0,
+     "eta": 509.0,
+     "d": 1289.0,
+     "tag": "bdd"
+    },
+    "bdd_hybrid": {
+     "rop_log2": 166.4233827774358,
+     "red_log2": 165.51985000288462,
+     "svp_log2": 165.32,
+     "beta": 465.0,
+     "eta": 509.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1296.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "hybrid"
+    },
+    "bdd_mitm_hybrid": {
+     "rop_log2": 354.82688290762087,
+     "red_log2": 354.82688290762087,
+     "svp_log2": 203.5627329105055,
+     "beta": 487.0,
+     "eta": 2.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1296.0,
+     "prob": 4.073494010094609e-55,
+     "repetitions": 1.1305209175650987e+55,
+     "tag": "hybrid"
+    },
+    "dual": {
+     "rop_log2": 177.1998500028846,
+     "mem_log2": 113.76871830033174,
+     "m": 656.0,
+     "beta": 505.0,
+     "d": 1296.0,
+     "repetitions": 1.0,
+     "tag": "dual"
+    },
+    "dual_hybrid": {
+     "rop_log2": 167.91314907170397,
+     "red_log2": 167.79212440527422,
+     "guess_log2": 164.27766638475396,
+     "beta": 473.0,
+     "p": 11.0,
+     "zeta": 10.0,
+     "t": 30.0,
+     "beta_": 473.0,
+     "N": 2.1214390129192403e+29,
+     "m": 640.0
+    }
+   },
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "red_cost_model",
+   "value": "BDGL16",
+   "call": "LWE.estimate",
+   "kwargs": {
+    "red_cost_model": "BDGL16"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "bde6e538e6da",
+   "timestamp": "2026-12-24T19:04:18.054046+00:00",
+   "elapsed_s": 201.77,
+   "error": null,
+   "attacks": {
+    "usvp": {
+     "rop_log2": 158.51755264408126,
+     "red_log2": 158.51755264408126,
+     "delta": 1.0034734574827184,
+     "beta": 486.0,
+     "d": 1285.0,
+     "tag": "usvp"
+    },
+    "bdd": {
+     "rop_log2": 153.25851197177747,
+     "red_log2": 152.16650655981027,
+     "svp_log2": 152.345,
+     "beta": 462.0,
+     "eta": 512.0,
+     "d": 1293.0,
+     "tag": "bdd"
+    },
+    "bdd_hybrid": {
+     "rop_log2": 153.2600813753763,
+     "red_log2": 152.16985000288463,
+     "svp_log2": 152.345,
+     "beta": 462.0,
+     "eta": 512.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1296.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "hybrid"
+    },
+    "bdd_mitm_hybrid": {
+     "rop_log2": 341.67788290762087,
+     "red_log2": 341.67788290762087,
+     "svp_log2": 203.5627329105055,
+     "beta": 487.0,
+     "eta": 2.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1296.0,
+     "prob": 4.073494010094609e-55,
+     "repetitions": 1.1305209175650987e+55,
+     "tag": "hybrid"
+    },
+    "dual": {
+     "rop_log2": 163.56485000288464,
+     "mem_log2": 113.76871830033174,
+     "m": 656.0,
+     "beta": 505.0,
+     "d": 1296.0,
+     "repetitions": 1.0,
+     "tag": "dual"
+    },
+    "dual_hybrid": {
+     "rop_log2": 156.12126121257646,
+     "red_log2": 156.09271237954945,
+     "guess_log2": 150.4478195470646,
+     "beta": 477.0,
+     "p": 20.0,
+     "zeta": 10.0,
+     "t": 20.0,
+     "beta_": 477.0,
+     "N": 5.656317964202346e+29,
+     "m": 640.0
+    }
+   },
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "red_cost_model",
+   "value": "LaaMosPol14",
+   "call": "LWE.estimate",
+   "kwargs": {
+    "red_cost_model": "LaaMosPol14"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "f76cb6918185",
+   "timestamp": "2026-12-24T19:08:16.568952+00:00",
+   "elapsed_s": 220.45,
+   "error": null,
+   "attacks": {
+    "usvp": {
+     "rop_log2": 306.0679122381324,
+     "red_log2": 306.0679122381324,
+     "delta": 1.0034734574827184,
+     "beta": 486.0,
+     "d": 1285.0,
+     "tag": "usvp"
+    },
+    "bdd": {
+     "rop_log2": 333.6063951944401,
+     "red_log2": 306.8293334446472,
+     "svp_log2": 333.6063951818949,
+     "beta": 487.0,
+     "eta": 482.0,
+     "d": 1296.0,
+     "tag": "bdd"
+    },
+    "bdd_hybrid": {
+     "rop_log2": 333.6063951944401,
+     "red_log2": 306.8293334446472,
+     "svp_log2": 333.6063951818949,
+     "beta": 487.0,
+     "eta": 482.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1296.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "hybrid"
+    },
+    "bdd_mitm_hybrid": {
+     "rop_log2": 489.71236634938344,
+     "red_log2": 489.71236634938344,
+     "svp_log2": 203.5627329105055,
+     "beta": 487.0,
+     "eta": 2.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1296.0,
+     "prob": 4.073494010094609e-55,
+     "repetitions": 1.1305209175650987e+55,
+     "tag": "hybrid"
+    },
+    "dual": {
+     "rop_log2": 323.6503668000236,
+     "mem_log2": 291.5528773550909,
+     "m": 656.0,
+     "beta": 509.0,
+     "d": 1296.0,
+     "repetitions": 1.0,
+     "tag": "dual"
+    },
+    "dual_hybrid": {
+     "rop_log2": 239.7506538778006,
+     "red_log2": 239.73575249646623,
+     "guess_log2": 233.14603310992223,
+     "beta": 395.0,
+     "p": 8.0,
+     "zeta": 0.0,
+     "t": 70.0,
+     "beta_": 2.0,
+     "N": 1.3962622768804915e+62,
+     "m": 640.0
+    }
+   },
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "red_cost_model",
+   "value": "ABFKSW20",
+   "call": "LWE.estimate",
+   "kwargs": {
+    "red_cost_model": "ABFKSW20"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "3af335ac08d3",
+   "timestamp": "2026-12-24T19:07:54.070957+00:00",
+   "elapsed_s": 194.95,
+   "error": null,
+   "attacks": {
+    "usvp": {
+     "rop_log2": 269.5059122381324,
+     "red_log2": 269.5059122381324,
+     "delta": 1.0034734574827184,
+     "beta": 486.0,
+     "d": 1285.0,
+     "tag": "usvp"
+    },
+    "bdd": {
+     "rop_log2": 306.8703951819077,
+     "red_log2": 270.1603334446472,
+     "svp_log2": 306.8703951818949,
+     "beta": 487.0,
+     "eta": 482.0,
+     "d": 1296.0,
+     "tag": "bdd"
+    },
+    "bdd_hybrid": {
+     "rop_log2": 306.8703951819077,
+     "red_log2": 270.1603334446472,
+     "svp_log2": 306.8703951818949,
+     "beta": 487.0,
+     "eta": 482.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1296.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "hybrid"
+    },
+    "bdd_mitm_hybrid": {
+     "rop_log2": 453.04336634938346,
+     "red_log2": 453.04336634938346,
+     "svp_log2": 203.5627329105055,
+     "beta": 487.0,
+     "eta": 2.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1296.0,
+     "prob": 4.073494010094609e-55,
+     "repetitions": 1.1305209175650987e+55,
+     "tag": "hybrid"
+    },
+    "dual": {
+     "rop_log2": 291.1350455862829,
+     "mem_log2": 258.9679148543698,
+     "m": 656.0,
+     "beta": 519.0,
+     "d": 1296.0,
+     "repetitions": 1.0,
+     "tag": "dual"
+    },
+    "dual_hybrid": {
+     "rop_log2": 220.66464792941073,
+     "red_log2": 220.655931623677,
+     "guess_log2": 213.28945811456347,
+     "beta": 407.0,
+     "p": 9.0,
+     "zeta": 0.0,
+     "t": 60.0,
+     "beta_": 2.0,
+     "N": 5.693646139059758e+56,
+     "m": 640.0
+    }
+   },
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "red_cost_model",
+   "value": "ABLR21",
+   "call": "LWE.estimate",
+   "kwargs": {
+    "red_cost_model": "ABLR21"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "a30075f14777",
+   "timestamp": "2026-12-24T19:08:26.342755+00:00",
+   "elapsed_s": 167.11,
+   "error": null,
+   "attacks": {
+    "usvp": {
+     "rop_log2": 141.91199999999998,
+     "red_log2": 141.91199999999998,
+     "delta": 1.0034734574827184,
+     "beta": 486.0,
+     "d": 1285.0,
+     "tag": "usvp"
+    },
+    "bdd": {
+     "rop_log2": 142.73510729845475,
+     "red_log2": 142.20399999999998,
+     "svp_log2": 141.036,
+     "beta": 487.0,
+     "eta": 482.0,
+     "d": 1296.0,
+     "tag": "bdd"
+    },
+    "bdd_hybrid": {
+     "rop_log2": 142.73510729845475,
+     "red_log2": 142.20399999999998,
+     "svp_log2": 141.036,
+     "beta": 487.0,
+     "eta": 482.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1296.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "hybrid"
+    },
+    "bdd_mitm_hybrid": {
+     "rop_log2": 325.08703290473625,
+     "red_log2": 325.08703290473625,
+     "svp_log2": 203.5627329105055,
+     "beta": 487.0,
+     "eta": 2.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1296.0,
+     "prob": 4.073494010094609e-55,
+     "repetitions": 1.1305209175650987e+55,
+     "tag": "hybrid"
+    },
+    "dual": {
+     "rop_log2": 147.46000000000006,
+     "mem_log2": 113.76871830033174,
+     "m": 656.0,
+     "beta": 505.0,
+     "d": 1296.0,
+     "repetitions": 1.0,
+     "tag": "dual"
+    },
+    "dual_hybrid": {
+     "rop_log2": 140.30819233279752,
+     "red_log2": 140.16,
+     "guess_log2": 136.9515067075706,
+     "beta": 480.0,
+     "p": 14.0,
+     "zeta": 0.0,
+     "t": 30.0,
+     "beta_": 480.0,
+     "N": 6.208357799458207e+29,
+     "m": 640.0
+    }
+   },
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "red_cost_model",
+   "value": "ADPS16-classical",
+   "call": "LWE.estimate",
+   "kwargs": {
+    "red_cost_model": "ADPS16-classical"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "24becc6b0532",
+   "timestamp": "2026-12-24T19:10:44.568960+00:00",
+   "elapsed_s": 147.94,
+   "error": null,
+   "attacks": {
+    "usvp": {
+     "rop_log2": 128.79000000000002,
+     "red_log2": 128.79000000000002,
+     "delta": 1.0034734574827184,
+     "beta": 486.0,
+     "d": 1285.0,
+     "tag": "usvp"
+    },
+    "bdd": {
+     "rop_log2": 129.6202384652496,
+     "red_log2": 129.055,
+     "svp_log2": 127.995,
+     "beta": 487.0,
+     "eta": 482.0,
+     "d": 1296.0,
+     "tag": "bdd"
+    },
+    "bdd_hybrid": {
+     "rop_log2": 129.6202384652496,
+     "red_log2": 129.055,
+     "svp_log2": 127.995,
+     "beta": 487.0,
+     "eta": 482.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1296.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "hybrid"
+    },
+    "bdd_mitm_hybrid": {
+     "rop_log2": 311.93803290473625,
+     "red_log2": 311.93803290473625,
+     "svp_log2": 203.5627329105055,
+     "beta": 487.0,
+     "eta": 2.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1296.0,
+     "prob": 4.073494010094609e-55,
+     "repetitions": 1.1305209175650987e+55,
+     "tag": "hybrid"
+    },
+    "dual": {
+     "rop_log2": 133.82500000098904,
+     "mem_log2": 113.76871830033174,
+     "m": 656.0,
+     "beta": 505.0,
+     "d": 1296.0,
+     "repetitions": 1.0,
+     "tag": "dual"
+    },
+    "dual_hybrid": {
+     "rop_log2": 128.27754063192268,
+     "red_log2": 128.26000000000002,
+     "guess_log2": 121.90685736276664,
+     "beta": 484.0,
+     "p": 10.0,
+     "zeta": 0.0,
+     "t": 30.0,
+     "beta_": 484.0,
+     "N": 1.193367843684353e+30,
+     "m": 640.0
+    }
+   },
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "red_cost_model",
+   "value": "ADPS16-quantum",
+   "call": "LWE.estimate",
+   "kwargs": {
+    "red_cost_model": "ADPS16-quantum"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "8f281eeb627d",
+   "timestamp": "2026-12-24T19:09:30.359804+00:00",
+   "elapsed_s": 57.22,
+   "error": null,
+   "attacks": {
+    "usvp": {
+     "rop_log2": 173.2310421129701,
+     "red_log2": 173.2310421129701,
+     "delta": 1.0034734574827184,
+     "beta": 486.0,
+     "d": 1285.0,
+     "tag": "usvp"
+    },
+    "bdd": {
+     "rop_log2": 169.65650320454316,
+     "red_log2": 169.06600393290748,
+     "svp_log2": 168.0825509035138,
+     "beta": 471.0,
+     "eta": 501.0,
+     "d": 1296.0,
+     "tag": "bdd"
+    },
+    "bdd_hybrid": {
+     "rop_log2": 169.65650320454316,
+     "red_log2": 169.06600393290748,
+     "svp_log2": 168.0825509035138,
+     "beta": 471.0,
+     "eta": 501.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1296.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "hybrid"
+    },
+    "bdd_mitm_hybrid": {
+     "rop_log2": 356.41281973197397,
+     "red_log2": 356.41281973197397,
+     "svp_log2": 203.5627329105055,
+     "beta": 487.0,
+     "eta": 2.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1296.0,
+     "prob": 4.073494010094609e-55,
+     "repetitions": 1.1305209175650987e+55,
+     "tag": "hybrid"
+    },
+    "dual": {
+     "rop_log2": 180.2274197139785,
+     "mem_log2": 105.98176081997353,
+     "m": 656.0,
+     "beta": 511.0,
+     "d": 1296.0,
+     "repetitions": 1.0,
+     "tag": "dual"
+    }
+   },
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "red_cost_model",
+   "value": "Kyber",
+   "call": "LWE.estimate",
+   "kwargs": {
+    "red_cost_model": "Kyber"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "5bb36bc39690",
+   "timestamp": "2026-12-24T19:12:51.229410+00:00",
+   "elapsed_s": 254.68,
+   "error": null,
+   "attacks": {
+    "usvp": {
+     "rop_log2": 173.2310421129701,
+     "red_log2": 173.2310421129701,
+     "delta": 1.0034734574827184,
+     "beta": 486.0,
+     "d": 1285.0,
+     "tag": "usvp"
+    },
+    "bdd": {
+     "rop_log2": 169.65650320454316,
+     "red_log2": 169.06600393290748,
+     "svp_log2": 168.0825509035138,
+     "beta": 471.0,
+     "eta": 501.0,
+     "d": 1296.0,
+     "tag": "bdd"
+    },
+    "bdd_hybrid": {
+     "rop_log2": 169.65650320454316,
+     "red_log2": 169.06600393290748,
+     "svp_log2": 168.0825509035138,
+     "beta": 471.0,
+     "eta": 501.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1296.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "hybrid"
+    },
+    "bdd_mitm_hybrid": {
+     "rop_log2": 356.41281973197397,
+     "red_log2": 356.41281973197397,
+     "svp_log2": 203.5627329105055,
+     "beta": 487.0,
+     "eta": 2.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1296.0,
+     "prob": 4.073494010094609e-55,
+     "repetitions": 1.1305209175650987e+55,
+     "tag": "hybrid"
+    },
+    "dual": {
+     "rop_log2": 179.9321909225544,
+     "mem_log2": 113.5591514943993,
+     "m": 656.0,
+     "beta": 506.0,
+     "d": 1296.0,
+     "repetitions": 1.0,
+     "tag": "dual"
+    },
+    "dual_hybrid": {
+     "rop_log2": 170.64413286381793,
+     "red_log2": 170.35807209807885,
+     "guess_log2": 168.16909224478343,
+     "beta": 472.0,
+     "p": 12.0,
+     "zeta": 10.0,
+     "t": 30.0,
+     "beta_": 472.0,
+     "N": 1.6446164219217388e+29,
+     "m": 640.0
+    }
+   },
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "red_cost_model",
+   "value": "GJ21",
+   "call": "LWE.estimate",
+   "kwargs": {
+    "red_cost_model": "GJ21"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "6b0baad67b6b",
+   "timestamp": "2026-12-24T19:14:38.536471+00:00",
+   "elapsed_s": 282.96,
+   "error": null,
+   "attacks": {
+    "usvp": {
+     "rop_log2": 166.4460370752026,
+     "red_log2": 166.4460370752026,
+     "delta": 1.0034734574827184,
+     "beta": 486.0,
+     "d": 1285.0,
+     "tag": "usvp"
+    },
+    "bdd": {
+     "rop_log2": 162.88345583425993,
+     "red_log2": 162.31859541133994,
+     "svp_log2": 161.25742885792044,
+     "beta": 471.0,
+     "eta": 501.0,
+     "d": 1296.0,
+     "tag": "bdd"
+    },
+    "bdd_hybrid": {
+     "rop_log2": 162.88345583425993,
+     "red_log2": 162.31859541133994,
+     "svp_log2": 161.25742885792044,
+     "beta": 471.0,
+     "eta": 501.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1296.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "hybrid"
+    },
+    "bdd_mitm_hybrid": {
+     "rop_log2": 349.6253078009556,
+     "red_log2": 349.6253078009556,
+     "svp_log2": 203.5627329105055,
+     "beta": 487.0,
+     "eta": 2.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1296.0,
+     "prob": 4.073494010094609e-55,
+     "repetitions": 1.1305209175650987e+55,
+     "tag": "hybrid"
+    },
+    "dual": {
+     "rop_log2": 173.03378670787336,
+     "mem_log2": 113.5591514943993,
+     "m": 656.0,
+     "beta": 506.0,
+     "d": 1296.0,
+     "repetitions": 1.0,
+     "tag": "dual"
+    },
+    "dual_hybrid": {
+     "rop_log2": 164.33017605707738,
+     "red_log2": 164.25578845789184,
+     "guess_log2": 160.0155816417265,
+     "beta": 475.0,
+     "p": 10.0,
+     "zeta": 10.0,
+     "t": 30.0,
+     "beta_": 474.0,
+     "N": 1.855921262829933e+29,
+     "m": 640.0
+    }
+   },
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "red_cost_model",
+   "value": "MATZOV",
+   "call": "LWE.estimate",
+   "kwargs": {
+    "red_cost_model": "MATZOV"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "3463c2e9a80a",
+   "timestamp": "2026-12-24T19:14:35.936481+00:00",
+   "elapsed_s": 203.19,
+   "error": null,
+   "attacks": {
+    "usvp": {
+     "rop_log2": 124.902,
+     "red_log2": 124.902,
+     "delta": 1.0034734574827184,
+     "beta": 486.0,
+     "d": 1285.0,
+     "tag": "usvp"
+    },
+    "bdd": {
+     "rop_log2": 125.73468941737251,
+     "red_log2": 125.159,
+     "svp_log2": 124.131,
+     "beta": 487.0,
+     "eta": 482.0,
+     "d": 1296.0,
+     "tag": "bdd"
+    },
+    "bdd_hybrid": {
+     "rop_log2": 125.73468941737251,
+     "red_log2": 125.159,
+     "svp_log2": 124.131,
+     "beta": 487.0,
+     "eta": 482.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1296.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "hybrid"
+    },
+    "bdd_mitm_hybrid": {
+     "rop_log2": 308.0420329047363,
+     "red_log2": 308.0420329047363,
+     "svp_log2": 203.5627329105055,
+     "beta": 487.0,
+     "eta": 2.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1296.0,
+     "prob": 4.073494010094609e-55,
+     "repetitions": 1.1305209175650987e+55,
+     "tag": "hybrid"
+    },
+    "dual": {
+     "rop_log2": 129.7850000162692,
+     "mem_log2": 113.76871830033174,
+     "m": 656.0,
+     "beta": 505.0,
+     "d": 1296.0,
+     "repetitions": 1.0,
+     "tag": "dual"
+    },
+    "dual_hybrid": {
+     "rop_log2": 124.62568913532613,
+     "red_log2": 124.388,
+     "guess_log2": 121.90685736276664,
+     "beta": 484.0,
+     "p": 10.0,
+     "zeta": 0.0,
+     "t": 30.0,
+     "beta_": 484.0,
+     "N": 1.193367843684353e+30,
+     "m": 640.0
+    }
+   },
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "red_cost_model",
+   "value": "ChaLoy21",
+   "call": "LWE.estimate",
+   "kwargs": {
+    "red_cost_model": "ChaLoy21"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "ae12baab750d",
+   "timestamp": "2026-12-24T19:17:30.016271+00:00",
+   "elapsed_s": 243.75,
+   "error": null,
+   "attacks": {
+    "usvp": {
+     "rop_log2": 166.4460370752026,
+     "red_log2": 166.4460370752026,
+     "delta": 1.0034734574827184,
+     "beta": 486.0,
+     "d": 1285.0,
+     "tag": "usvp"
+    },
+    "bdd": {
+     "rop_log2": 162.88345583425993,
+     "red_log2": 162.31859541133994,
+     "svp_log2": 161.25742885792044,
+     "beta": 471.0,
+     "eta": 501.0,
+     "d": 1296.0,
+     "tag": "bdd"
+    },
+    "bdd_hybrid": {
+     "rop_log2": 162.88345583425993,
+     "red_log2": 162.31859541133994,
+     "svp_log2": 161.25742885792044,
+     "beta": 471.0,
+     "eta": 501.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1296.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "hybrid"
+    },
+    "bdd_mitm_hybrid": {
+     "rop_log2": 349.6253078009556,
+     "red_log2": 349.6253078009556,
+     "svp_log2": 203.5627329105055,
+     "beta": 487.0,
+     "eta": 2.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1296.0,
+     "prob": 4.073494010094609e-55,
+     "repetitions": 1.1305209175650987e+55,
+     "tag": "hybrid"
+    },
+    "dual": {
+     "rop_log2": 173.03378670787336,
+     "mem_log2": 113.5591514943993,
+     "m": 656.0,
+     "beta": 506.0,
+     "d": 1296.0,
+     "repetitions": 1.0,
+     "tag": "dual"
+    },
+    "dual_hybrid": {
+     "rop_log2": 164.33017605707738,
+     "red_log2": 164.25578845789184,
+     "guess_log2": 160.0155816417265,
+     "beta": 475.0,
+     "p": 10.0,
+     "zeta": 10.0,
+     "t": 30.0,
+     "beta_": 474.0,
+     "N": 1.855921262829933e+29,
+     "m": 640.0
+    }
+   },
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "red_shape_model",
+   "value": "GSA",
+   "call": "LWE.estimate",
+   "kwargs": {
+    "red_shape_model": "GSA"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "54d78e557add",
+   "timestamp": "2026-12-24T19:26:32.618287+00:00",
+   "elapsed_s": 693.01,
+   "error": null,
+   "attacks": {
+    "usvp": {
+     "rop_log2": 170.04616968020127,
+     "red_log2": 170.04616968020127,
+     "delta": 1.0034088826014305,
+     "beta": 499.0,
+     "d": 1288.0,
+     "tag": "usvp"
+    },
+    "bdd": {
+     "rop_log2": 164.91993216950576,
+     "red_log2": 164.25382137210738,
+     "svp_log2": 163.48473644452986,
+     "beta": 478.0,
+     "eta": 509.0,
+     "d": 1296.0,
+     "tag": "bdd"
+    },
+    "bdd_hybrid": {
+     "rop_log2": 164.91993216950576,
+     "red_log2": 164.25382137210738,
+     "svp_log2": 163.48473644452986,
+     "beta": 478.0,
+     "eta": 509.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1296.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "hybrid"
+    },
+    "bdd_mitm_hybrid": {
+     "rop_log2": 353.24739392398413,
+     "red_log2": 353.24739392398413,
+     "svp_log2": 203.86636982557508,
+     "beta": 499.0,
+     "eta": 2.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1296.0,
+     "prob": 3.3003748030878435e-55,
+     "repetitions": 1.3953476379953802e+55,
+     "tag": "hybrid"
+    },
+    "dual": {
+     "rop_log2": 173.03378670787336,
+     "mem_log2": 113.5591514943993,
+     "m": 656.0,
+     "beta": 506.0,
+     "d": 1296.0,
+     "repetitions": 1.0,
+     "tag": "dual"
+    },
+    "dual_hybrid": {
+     "rop_log2": 164.33017605707738,
+     "red_log2": 164.25578845789184,
+     "guess_log2": 160.0155816417265,
+     "beta": 475.0,
+     "p": 10.0,
+     "zeta": 10.0,
+     "t": 30.0,
+     "beta_": 474.0,
+     "N": 1.855921262829933e+29,
+     "m": 640.0
+    }
+   },
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "red_shape_model",
+   "value": "CN11",
+   "call": "LWE.estimate",
+   "kwargs": {
+    "red_shape_model": "CN11"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "3d3bf55f95bb",
+   "timestamp": "2026-12-24T19:21:00.590239+00:00",
+   "elapsed_s": 360.58,
+   "error": null,
+   "attacks": {
+    "usvp": {
+     "rop_log2": 165.35374203169377,
+     "red_log2": 165.35374203169377,
+     "delta": 1.0034683925026675,
+     "beta": 487.0,
+     "d": 796.0,
+     "tag": "usvp"
+    },
+    "bdd": {
+     "rop_log2": 163.1414792016678,
+     "red_log2": 162.56675416303216,
+     "svp_log2": 161.5358212277824,
+     "beta": 472.0,
+     "eta": 502.0,
+     "d": 1280.0,
+     "tag": "bdd"
+    },
+    "bdd_hybrid": {
+     "rop_log2": 163.16053391886683,
+     "red_log2": 162.5950432074636,
+     "svp_log2": 161.5358212277824,
+     "beta": 472.0,
+     "eta": 502.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1296.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "hybrid"
+    },
+    "bdd_mitm_hybrid": {
+     "rop_log2": 351.82591633987596,
+     "red_log2": 351.82591633987596,
+     "svp_log2": 205.76334144942587,
+     "beta": 487.0,
+     "eta": 2.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1296.0,
+     "prob": 8.861717539406498e-56,
+     "repetitions": 5.196701616260854e+55,
+     "tag": "hybrid"
+    },
+    "dual": {
+     "rop_log2": 173.03378670787336,
+     "mem_log2": 113.5591514943993,
+     "m": 656.0,
+     "beta": 506.0,
+     "d": 1296.0,
+     "repetitions": 1.0,
+     "tag": "dual"
+    },
+    "dual_hybrid": {
+     "rop_log2": 164.33017605707738,
+     "red_log2": 164.25578845789184,
+     "guess_log2": 160.0155816417265,
+     "beta": 475.0,
+     "p": 10.0,
+     "zeta": 10.0,
+     "t": 30.0,
+     "beta_": 474.0,
+     "N": 1.855921262829933e+29,
+     "m": 640.0
+    }
+   },
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "red_shape_model",
+   "value": "ZGSA",
+   "call": "LWE.estimate",
+   "kwargs": {
+    "red_shape_model": "ZGSA"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "996257145ebf",
+   "timestamp": "2026-12-24T19:23:49.549121+00:00",
+   "elapsed_s": 349.87,
+   "error": null,
+   "attacks": {
+    "usvp": {
+     "rop_log2": 166.44964381468333,
+     "red_log2": 166.44964381468333,
+     "delta": 1.0034734574827184,
+     "beta": 486.0,
+     "d": 1287.0,
+     "tag": "usvp"
+    },
+    "bdd": {
+     "rop_log2": 162.88345583425993,
+     "red_log2": 162.31859541133994,
+     "svp_log2": 161.25742885792044,
+     "beta": 471.0,
+     "eta": 501.0,
+     "d": 1296.0,
+     "tag": "bdd"
+    },
+    "bdd_hybrid": {
+     "rop_log2": 162.88345583425993,
+     "red_log2": 162.31859541133994,
+     "svp_log2": 161.25742885792044,
+     "beta": 471.0,
+     "eta": 501.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1296.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "hybrid"
+    },
+    "bdd_mitm_hybrid": {
+     "rop_log2": 349.62530780095534,
+     "red_log2": 349.62530780095534,
+     "svp_log2": 203.56273291050522,
+     "beta": 487.0,
+     "eta": 2.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1296.0,
+     "prob": 4.0734940100954136e-55,
+     "repetitions": 1.1305209175648752e+55,
+     "tag": "hybrid"
+    },
+    "dual": {
+     "rop_log2": 173.03378670787336,
+     "mem_log2": 113.5591514943993,
+     "m": 656.0,
+     "beta": 506.0,
+     "d": 1296.0,
+     "repetitions": 1.0,
+     "tag": "dual"
+    },
+    "dual_hybrid": {
+     "rop_log2": 164.33017605707738,
+     "red_log2": 164.25578845789184,
+     "guess_log2": 160.0155816417265,
+     "beta": 475.0,
+     "p": 10.0,
+     "zeta": 10.0,
+     "t": 30.0,
+     "beta_": 474.0,
+     "N": 1.855921262829933e+29,
+     "m": 640.0
+    }
+   },
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "red_shape_model",
+   "value": "LGSA",
+   "call": "LWE.estimate",
+   "kwargs": {
+    "red_shape_model": "LGSA"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "77de07ce6d6f",
+   "timestamp": "2026-12-24T19:21:32.473973+00:00",
+   "elapsed_s": 0.03,
+   "error": "TypeError: Kyber.short_vectors() got an unexpected keyword argument 'sieve_dim'",
+   "attacks": {},
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "nn_search_cost",
+   "value": "Kyber(nn='list_decoding-classical')",
+   "call": "LWE.dual_matzov",
+   "kwargs": {
+    "red_cost_model": "Kyber(nn='list_decoding-classical')"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "3ef562363f06",
+   "timestamp": "2026-12-24T19:21:55.655310+00:00",
+   "elapsed_s": 0.03,
+   "error": "TypeError: Kyber.short_vectors() got an unexpected keyword argument 'sieve_dim'",
+   "attacks": {},
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "nn_search_cost",
+   "value": "Kyber(nn='list_decoding-dw')",
+   "call": "LWE.dual_matzov",
+   "kwargs": {
+    "red_cost_model": "Kyber(nn='list_decoding-dw')"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "e8616e83bbb7",
+   "timestamp": "2026-12-24T19:22:27.304891+00:00",
+   "elapsed_s": 0.08,
+   "error": "TypeError: Kyber.short_vectors() got an unexpected keyword argument 'sieve_dim'",
+   "attacks": {},
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "nn_search_cost",
+   "value": "Kyber(nn='list_decoding-ge19')",
+   "call": "LWE.dual_matzov",
+   "kwargs": {
+    "red_cost_model": "Kyber(nn='list_decoding-ge19')"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "810b387c971b",
+   "timestamp": "2026-12-24T19:23:07.619682+00:00",
+   "elapsed_s": 0.08,
+   "error": "TypeError: Kyber.short_vectors() got an unexpected keyword argument 'sieve_dim'",
+   "attacks": {},
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "nn_search_cost",
+   "value": "Kyber(nn='list_decoding-t_count')",
+   "call": "LWE.dual_matzov",
+   "kwargs": {
+    "red_cost_model": "Kyber(nn='list_decoding-t_count')"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "825523fc0017",
+   "timestamp": "2026-12-24T19:23:28.482347+00:00",
+   "elapsed_s": 0.03,
+   "error": "TypeError: Kyber.short_vectors() got an unexpected keyword argument 'sieve_dim'",
+   "attacks": {},
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "nn_search_cost",
+   "value": "Kyber(nn='list_decoding-naive_classical')",
+   "call": "LWE.dual_matzov",
+   "kwargs": {
+    "red_cost_model": "Kyber(nn='list_decoding-naive_classical')"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "2250bf7f56aa",
+   "timestamp": "2026-12-24T19:23:55.334511+00:00",
+   "elapsed_s": 0.06,
+   "error": "TypeError: Kyber.short_vectors() got an unexpected keyword argument 'sieve_dim'",
+   "attacks": {},
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "nn_search_cost",
+   "value": "Kyber(nn='all_pairs-classical')",
+   "call": "LWE.dual_matzov",
+   "kwargs": {
+    "red_cost_model": "Kyber(nn='all_pairs-classical')"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "19e7ffedcd07",
+   "timestamp": "2026-12-24T19:24:12.814892+00:00",
+   "elapsed_s": 0.01,
+   "error": "TypeError: Kyber.short_vectors() got an unexpected keyword argument 'sieve_dim'",
+   "attacks": {},
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "nn_search_cost",
+   "value": "Kyber(nn='random_buckets-classical')",
+   "call": "LWE.dual_matzov",
+   "kwargs": {
+    "red_cost_model": "Kyber(nn='random_buckets-classical')"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "8671e14cf5bc",
+   "timestamp": "2026-12-24T19:27:53.582359+00:00",
+   "elapsed_s": 220.13,
+   "error": null,
+   "attacks": {
+    "dual_hybrid_matzov": {
+     "rop_log2": 170.64413286381793,
+     "red_log2": 170.35807209807885,
+     "guess_log2": 168.16909224478343,
+     "beta": 472.0,
+     "p": 12.0,
+     "zeta": 10.0,
+     "t": 30.0,
+     "beta_": 472.0,
+     "N": 1.6446164219217388e+29,
+     "m": 640.0
+    }
+   },
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "nn_search_cost",
+   "value": "GJ21(nn='list_decoding-classical')",
+   "call": "LWE.dual_matzov",
+   "kwargs": {
+    "red_cost_model": "GJ21(nn='list_decoding-classical')"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "fa386055b513",
+   "timestamp": "2026-12-24T19:28:34.527823+00:00",
+   "elapsed_s": 244.17,
+   "error": null,
+   "attacks": {
+    "dual_hybrid_matzov": {
+     "rop_log2": 161.81222054579786,
+     "red_log2": 161.3222477410984,
+     "guess_log2": 160.0161682899905,
+     "beta": 474.0,
+     "p": 10.0,
+     "zeta": 10.0,
+     "t": 30.0,
+     "beta_": 478.0,
+     "N": 3.808916732075064e+29,
+     "m": 640.0
+    }
+   },
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "nn_search_cost",
+   "value": "GJ21(nn='list_decoding-dw')",
+   "call": "LWE.dual_matzov",
+   "kwargs": {
+    "red_cost_model": "GJ21(nn='list_decoding-dw')"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "9877cceb0ab8",
+   "timestamp": "2026-12-24T19:30:57.681454+00:00",
+   "elapsed_s": 213.18,
+   "error": null,
+   "attacks": {
+    "dual_hybrid_matzov": {
+     "rop_log2": 167.62219686599644,
+     "red_log2": 167.4726794314517,
+     "guess_log2": 164.27770299451575,
+     "beta": 472.0,
+     "p": 11.0,
+     "zeta": 10.0,
+     "t": 30.0,
+     "beta_": 477.0,
+     "N": 4.459402834489761e+29,
+     "m": 640.0
+    }
+   },
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "nn_search_cost",
+   "value": "GJ21(nn='list_decoding-ge19')",
+   "call": "LWE.dual_matzov",
+   "kwargs": {
+    "red_cost_model": "GJ21(nn='list_decoding-ge19')"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "766473b40d3f",
+   "timestamp": "2026-12-24T19:31:23.907816+00:00",
+   "elapsed_s": 168.67,
+   "error": null,
+   "attacks": {
+    "dual_hybrid_matzov": {
+     "rop_log2": 158.8255578026933,
+     "red_log2": 158.7979695138365,
+     "guess_log2": 153.10321905467794,
+     "beta": 476.0,
+     "p": 24.0,
+     "zeta": 10.0,
+     "t": 20.0,
+     "beta_": 480.0,
+     "N": 8.990465668650128e+29,
+     "m": 640.0
+    }
+   },
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "nn_search_cost",
+   "value": "GJ21(nn='list_decoding-t_count')",
+   "call": "LWE.dual_matzov",
+   "kwargs": {
+    "red_cost_model": "GJ21(nn='list_decoding-t_count')"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "20fa5861c1b5",
+   "timestamp": "2026-12-24T19:32:15.783711+00:00",
+   "elapsed_s": 188.69,
+   "error": null,
+   "attacks": {
+    "dual_hybrid_matzov": {
+     "rop_log2": 165.56715318087151,
+     "red_log2": 165.53606062136527,
+     "guess_log2": 160.0155816417265,
+     "beta": 475.0,
+     "p": 10.0,
+     "zeta": 10.0,
+     "t": 30.0,
+     "beta_": 474.0,
+     "N": 1.855921262829933e+29,
+     "m": 640.0
+    }
+   },
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "nn_search_cost",
+   "value": "GJ21(nn='list_decoding-naive_classical')",
+   "call": "LWE.dual_matzov",
+   "kwargs": {
+    "red_cost_model": "GJ21(nn='list_decoding-naive_classical')"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "1b2465048b8c",
+   "timestamp": "2026-12-24T19:35:42.129154+00:00",
+   "elapsed_s": 257.27,
+   "error": null,
+   "attacks": {
+    "dual_hybrid_matzov": {
+     "rop_log2": 213.01284179945736,
+     "red_log2": 212.8406868748687,
+     "guess_log2": 209.86063317769805,
+     "beta": 463.0,
+     "p": 13.0,
+     "zeta": 20.0,
+     "t": 30.0,
+     "beta_": 450.0,
+     "N": 1.0970526673098116e+28,
+     "m": 640.0
+    }
+   },
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "nn_search_cost",
+   "value": "GJ21(nn='all_pairs-classical')",
+   "call": "LWE.dual_matzov",
+   "kwargs": {
+    "red_cost_model": "GJ21(nn='all_pairs-classical')"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "29c208cf1534",
+   "timestamp": "2026-12-24T19:35:17.645863+00:00",
+   "elapsed_s": 192.83,
+   "error": null,
+   "attacks": {
+    "dual_hybrid_matzov": {
+     "rop_log2": 190.58471082586692,
+     "red_log2": 190.23407960152127,
+     "guess_log2": 188.37220418771903,
+     "beta": 468.0,
+     "p": 22.0,
+     "zeta": 20.0,
+     "t": 20.0,
+     "beta_": 461.0,
+     "N": 5.905598217511114e+28,
+     "m": 640.0
+    }
+   },
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "nn_search_cost",
+   "value": "GJ21(nn='random_buckets-classical')",
+   "call": "LWE.dual_matzov",
+   "kwargs": {
+    "red_cost_model": "GJ21(nn='random_buckets-classical')"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "ca3265cf9d26",
+   "timestamp": "2026-12-24T19:35:32.868198+00:00",
+   "elapsed_s": 171.88,
+   "error": null,
+   "attacks": {
+    "dual_hybrid_matzov": {
+     "rop_log2": 164.33017605707738,
+     "red_log2": 164.25578845789184,
+     "guess_log2": 160.0155816417265,
+     "beta": 475.0,
+     "p": 10.0,
+     "zeta": 10.0,
+     "t": 30.0,
+     "beta_": 474.0,
+     "N": 1.855921262829933e+29,
+     "m": 640.0
+    }
+   },
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "nn_search_cost",
+   "value": "MATZOV(nn='list_decoding-classical')",
+   "call": "LWE.dual_matzov",
+   "kwargs": {
+    "red_cost_model": "MATZOV(nn='list_decoding-classical')"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "7097d427c747",
+   "timestamp": "2026-12-24T19:38:15.381704+00:00",
+   "elapsed_s": 153.57,
+   "error": null,
+   "attacks": {
+    "dual_hybrid_matzov": {
+     "rop_log2": 156.90232906503104,
+     "red_log2": 156.79477768115848,
+     "guess_log2": 153.10321905467794,
+     "beta": 476.0,
+     "p": 24.0,
+     "zeta": 10.0,
+     "t": 20.0,
+     "beta_": 480.0,
+     "N": 8.990465668650128e+29,
+     "m": 640.0
+    }
+   },
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "nn_search_cost",
+   "value": "MATZOV(nn='list_decoding-dw')",
+   "call": "LWE.dual_matzov",
+   "kwargs": {
+    "red_cost_model": "MATZOV(nn='list_decoding-dw')"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "4b8174e12a56",
+   "timestamp": "2026-12-24T19:38:04.013118+00:00",
+   "elapsed_s": 130.37,
+   "error": null,
+   "attacks": {
+    "dual_hybrid_matzov": {
+     "rop_log2": 162.77196616640134,
+     "red_log2": 162.5407988876263,
+     "guess_log2": 160.0161682899905,
+     "beta": 474.0,
+     "p": 10.0,
+     "zeta": 10.0,
+     "t": 30.0,
+     "beta_": 478.0,
+     "N": 3.808916732075064e+29,
+     "m": 640.0
+    }
+   },
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "nn_search_cost",
+   "value": "MATZOV(nn='list_decoding-ge19')",
+   "call": "LWE.dual_matzov",
+   "kwargs": {
+    "red_cost_model": "MATZOV(nn='list_decoding-ge19')"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "5ebaac192e30",
+   "timestamp": "2026-12-24T19:37:53.266993+00:00",
+   "elapsed_s": 113.85,
+   "error": null,
+   "attacks": {
+    "dual_hybrid_matzov": {
+     "rop_log2": 154.1464808605573,
+     "red_log2": 154.0308553437476,
+     "guess_log2": 150.4478195470646,
+     "beta": 477.0,
+     "p": 20.0,
+     "zeta": 10.0,
+     "t": 20.0,
+     "beta_": 481.0,
+     "N": 5.656317964202346e+29,
+     "m": 640.0
+    }
+   },
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "nn_search_cost",
+   "value": "MATZOV(nn='list_decoding-t_count')",
+   "call": "LWE.dual_matzov",
+   "kwargs": {
+    "red_cost_model": "MATZOV(nn='list_decoding-t_count')"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "da3a4017e6fb",
+   "timestamp": "2026-12-24T19:41:00.695877+00:00",
+   "elapsed_s": 166.07,
+   "error": null,
+   "attacks": {
+    "dual_hybrid_matzov": {
+     "rop_log2": 159.29980477137656,
+     "red_log2": 159.29507079430587,
+     "guess_log2": 151.04594049078176,
+     "beta": 477.0,
+     "p": 22.0,
+     "zeta": 10.0,
+     "t": 20.0,
+     "beta_": 476.0,
+     "N": 4.611848127633278e+29,
+     "m": 640.0
+    }
+   },
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "nn_search_cost",
+   "value": "MATZOV(nn='list_decoding-naive_classical')",
+   "call": "LWE.dual_matzov",
+   "kwargs": {
+    "red_cost_model": "MATZOV(nn='list_decoding-naive_classical')"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "63b124aac456",
+   "timestamp": "2026-12-24T19:42:40.118376+00:00",
+   "elapsed_s": 249.4,
+   "error": null,
+   "attacks": {
+    "dual_hybrid_matzov": {
+     "rop_log2": 213.01284179585545,
+     "red_log2": 212.84068687081032,
+     "guess_log2": 209.86063317769805,
+     "beta": 463.0,
+     "p": 13.0,
+     "zeta": 20.0,
+     "t": 30.0,
+     "beta_": 450.0,
+     "N": 1.0970526673098116e+28,
+     "m": 640.0
+    }
+   },
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "nn_search_cost",
+   "value": "MATZOV(nn='all_pairs-classical')",
+   "call": "LWE.dual_matzov",
+   "kwargs": {
+    "red_cost_model": "MATZOV(nn='all_pairs-classical')"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "cb2582b8fc17",
+   "timestamp": "2026-12-24T19:42:01.331205+00:00",
+   "elapsed_s": 198.11,
+   "error": null,
+   "attacks": {
+    "dual_hybrid_matzov": {
+     "rop_log2": 190.58471082586698,
+     "red_log2": 190.23407960152136,
+     "guess_log2": 188.37220418771903,
+     "beta": 468.0,
+     "p": 22.0,
+     "zeta": 20.0,
+     "t": 20.0,
+     "beta_": 461.0,
+     "N": 5.905598217511114e+28,
+     "m": 640.0
+    }
+   },
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "nn_search_cost",
+   "value": "MATZOV(nn='random_buckets-classical')",
+   "call": "LWE.dual_matzov",
+   "kwargs": {
+    "red_cost_model": "MATZOV(nn='random_buckets-classical')"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "d4eef3a37b68",
+   "timestamp": "2026-12-24T19:41:30.452338+00:00",
+   "elapsed_s": 5.39,
+   "error": null,
+   "attacks": {
+    "dual_hybrid_ejk20": {
+     "rop_log2": 171.1834796284133,
+     "mem_log2": 166.96939102002221,
+     "m": 656.0,
+     "beta": 499.0,
+     "d": 1285.0,
+     "repetitions": 1.0,
+     "zeta": 11.0,
+     "tag": "dual_hybrid"
+    }
+   },
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "opt_step",
+   "value": "1",
+   "call": "LWE.dual_hybrid_ejk20",
+   "kwargs": {
+    "opt_step": 1
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "506a45bde8e7",
+   "timestamp": "2026-12-24T19:41:56.546762+00:00",
+   "elapsed_s": 6.92,
+   "error": null,
+   "attacks": {
+    "dual_hybrid_ejk20": {
+     "rop_log2": 171.1834796284133,
+     "mem_log2": 166.96939102002221,
+     "m": 656.0,
+     "beta": 499.0,
+     "d": 1285.0,
+     "repetitions": 1.0,
+     "zeta": 11.0,
+     "tag": "dual_hybrid"
+    }
+   },
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "opt_step",
+   "value": "2",
+   "call": "LWE.dual_hybrid_ejk20",
+   "kwargs": {
+    "opt_step": 2
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "3ca287b6a1f3",
+   "timestamp": "2026-12-24T19:42:31.301586+00:00",
+   "elapsed_s": 5.1,
+   "error": null,
+   "attacks": {
+    "dual_hybrid_ejk20": {
+     "rop_log2": 171.1834796284133,
+     "mem_log2": 166.96939102002221,
+     "m": 656.0,
+     "beta": 499.0,
+     "d": 1285.0,
+     "repetitions": 1.0,
+     "zeta": 11.0,
+     "tag": "dual_hybrid"
+    }
+   },
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "opt_step",
+   "value": "4",
+   "call": "LWE.dual_hybrid_ejk20",
+   "kwargs": {
+    "opt_step": 4
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "eccd25bcd199",
+   "timestamp": "2026-12-24T19:42:41.212275+00:00",
+   "elapsed_s": 6.41,
+   "error": null,
+   "attacks": {
+    "dual_hybrid_ejk20": {
+     "rop_log2": 171.1834796284133,
+     "mem_log2": 166.96939102002221,
+     "m": 656.0,
+     "beta": 499.0,
+     "d": 1285.0,
+     "repetitions": 1.0,
+     "zeta": 11.0,
+     "tag": "dual_hybrid"
+    }
+   },
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "opt_step",
+   "value": "8",
+   "call": "LWE.dual_hybrid_ejk20",
+   "kwargs": {
+    "opt_step": 8
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "b8d286e81b5e",
+   "timestamp": "2026-12-24T19:43:04.854595+00:00",
+   "elapsed_s": 11.9,
+   "error": null,
+   "attacks": {
+    "dual_hybrid_ejk20": {
+     "rop_log2": 171.1834796284133,
+     "mem_log2": 166.96939102002221,
+     "m": 656.0,
+     "beta": 499.0,
+     "d": 1285.0,
+     "repetitions": 1.0,
+     "zeta": 11.0,
+     "tag": "dual_hybrid"
+    }
+   },
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "opt_step",
+   "value": "16",
+   "call": "LWE.dual_hybrid_ejk20",
+   "kwargs": {
+    "opt_step": 16
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "e485354978f4",
+   "timestamp": "2026-12-24T19:42:59.590621+00:00",
+   "elapsed_s": 6.64,
+   "error": null,
+   "attacks": {
+    "dual_hybrid_ejk20": {
+     "rop_log2": 171.1703920789067,
+     "mem_log2": 166.8431229124878,
+     "m": 656.0,
+     "beta": 499.0,
+     "d": 1285.0,
+     "repetitions": 1.0,
+     "zeta": 11.0,
+     "tag": "dual_hybrid"
+    }
+   },
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "success_probability",
+   "value": "0.51",
+   "call": "LWE.dual_hybrid_ejk20",
+   "kwargs": {
+    "success_probability": 0.51
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "f11e2db27379",
+   "timestamp": "2026-12-24T19:42:53.272882+00:00",
+   "elapsed_s": 0.32,
+   "error": null,
+   "attacks": {
+    "dual": {
+     "rop_log2": 171.60159314295385,
+     "mem_log2": 112.50796030481612,
+     "m": 656.0,
+     "beta": 501.0,
+     "d": 1296.0,
+     "repetitions": 1.0,
+     "tag": "dual"
+    }
+   },
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "success_probability",
+   "value": "0.51",
+   "call": "LWE.dual",
+   "kwargs": {
+    "success_probability": 0.51
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "ede2b75ad9db",
+   "timestamp": "2026-12-24T19:43:26.860077+00:00",
+   "elapsed_s": 8.74,
+   "error": null,
+   "attacks": {
+    "dual_hybrid_ejk20": {
+     "rop_log2": 171.17618025224596,
+     "mem_log2": 166.90019223861785,
+     "m": 656.0,
+     "beta": 499.0,
+     "d": 1285.0,
+     "repetitions": 1.0,
+     "zeta": 11.0,
+     "tag": "dual_hybrid"
+    }
+   },
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "success_probability",
+   "value": "0.90",
+   "call": "LWE.dual_hybrid_ejk20",
+   "kwargs": {
+    "success_probability": 0.9
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "26721c4ff74e",
+   "timestamp": "2026-12-24T19:43:25.174962+00:00",
+   "elapsed_s": 0.25,
+   "error": null,
+   "attacks": {
+    "dual": {
+     "rop_log2": 172.74721179687435,
+     "mem_log2": 113.34928977948886,
+     "m": 656.0,
+     "beta": 505.0,
+     "d": 1296.0,
+     "repetitions": 1.0,
+     "tag": "dual"
+    }
+   },
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "success_probability",
+   "value": "0.90",
+   "call": "LWE.dual",
+   "kwargs": {
+    "success_probability": 0.9
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "b39447360832",
+   "timestamp": "2026-12-24T19:43:28.874586+00:00",
+   "elapsed_s": 3.89,
+   "error": null,
+   "attacks": {
+    "dual_hybrid_ejk20": {
+     "rop_log2": 171.1834796284133,
+     "mem_log2": 166.96939102002221,
+     "m": 656.0,
+     "beta": 499.0,
+     "d": 1285.0,
+     "repetitions": 1.0,
+     "zeta": 11.0,
+     "tag": "dual_hybrid"
+    }
+   },
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "success_probability",
+   "value": "0.99",
+   "call": "LWE.dual_hybrid_ejk20",
+   "kwargs": {
+    "success_probability": 0.99
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "3889e2033b3a",
+   "timestamp": "2026-12-24T19:43:36.862012+00:00",
+   "elapsed_s": 0.17,
+   "error": null,
+   "attacks": {
+    "dual": {
+     "rop_log2": 173.03378670787336,
+     "mem_log2": 113.5591514943993,
+     "m": 656.0,
+     "beta": 506.0,
+     "d": 1296.0,
+     "repetitions": 1.0,
+     "tag": "dual"
+    }
+   },
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "success_probability",
+   "value": "0.99",
+   "call": "LWE.dual",
+   "kwargs": {
+    "success_probability": 0.99
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "3c28b1e5c1bb",
+   "timestamp": "2026-12-24T19:43:43.492243+00:00",
+   "elapsed_s": 6.48,
+   "error": null,
+   "attacks": {
+    "dual_hybrid_ejk20": {
+     "rop_log2": 171.19061068257997,
+     "mem_log2": 167.03424936498138,
+     "m": 656.0,
+     "beta": 499.0,
+     "d": 1285.0,
+     "repetitions": 1.0,
+     "zeta": 11.0,
+     "tag": "dual_hybrid"
+    }
+   },
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "success_probability",
+   "value": "0.999",
+   "call": "LWE.dual_hybrid_ejk20",
+   "kwargs": {
+    "success_probability": 0.999
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "0451ec732c1f",
+   "timestamp": "2026-12-24T19:43:39.171760+00:00",
+   "elapsed_s": 0.17,
+   "error": null,
+   "attacks": {
+    "dual": {
+     "rop_log2": 173.17520024760827,
+     "mem_log2": 113.55926195586329,
+     "m": 656.0,
+     "beta": 507.0,
+     "d": 1296.0,
+     "repetitions": 1.0,
+     "tag": "dual"
+    }
+   },
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "success_probability",
+   "value": "0.999",
+   "call": "LWE.dual",
+   "kwargs": {
+    "success_probability": 0.999
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "95fc83a3af43",
+   "timestamp": "2026-12-24T19:43:57.459317+00:00",
+   "elapsed_s": 9.8,
+   "error": null,
+   "attacks": {
+    "dual_hybrid_ejk20": {
+     "rop_log2": 171.1834796284133,
+     "mem_log2": 166.96939102002221,
+     "m": 656.0,
+     "beta": 499.0,
+     "d": 1285.0,
+     "repetitions": 1.0,
+     "zeta": 11.0,
+     "tag": "dual_hybrid"
+    }
+   },
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "mitm_optimization",
+   "value": "False",
+   "call": "LWE.dual_hybrid_ejk20",
+   "kwargs": {
+    "mitm_optimization": false
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "c76244cbce5f",
+   "timestamp": "2026-12-24T19:43:58.113521+00:00",
+   "elapsed_s": 7.45,
+   "error": null,
+   "attacks": {
+    "dual_hybrid_ejk20": {
+     "rop_log2": 1878.0,
+     "mem_log2": 1876.8214946002429,
+     "m": 93.0,
+     "k": 317.0,
+     "repetitions": 2.0,
+     "beta": 47.0,
+     "d": 106.0,
+     "zeta": 627.0,
+     "tag": "dual_mitm_hybrid"
+    }
+   },
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "mitm_optimization",
+   "value": "analytical",
+   "call": "LWE.dual_hybrid_ejk20",
+   "kwargs": {
+    "mitm_optimization": "analytical"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "1b6d9118c259",
+   "timestamp": "2026-12-24T19:44:30.323912+00:00",
+   "elapsed_s": 32.66,
+   "error": null,
+   "attacks": {
+    "dual_hybrid_ejk20": {
+     "rop_log2": 1875.1901387400235,
+     "m": 104.0,
+     "k": 316.0,
+     "mem_log2": 1871.1590447210367,
+     "repetitions": 2.0,
+     "beta": 47.0,
+     "d": 121.0,
+     "zeta": 623.0,
+     "tag": "dual_mitm_hybrid"
+    }
+   },
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "mitm_optimization",
+   "value": "numerical",
+   "call": "LWE.dual_hybrid_ejk20",
+   "kwargs": {
+    "mitm_optimization": "numerical"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "19e622813fac",
+   "timestamp": "2026-12-24T19:44:22.134172+00:00",
+   "elapsed_s": 4.91,
+   "error": null,
+   "attacks": {
+    "dual_hybrid_ejk20": {
+     "rop_log2": 171.1834796284133,
+     "mem_log2": 166.96939102002221,
+     "m": 656.0,
+     "beta": 499.0,
+     "d": 1285.0,
+     "repetitions": 1.0,
+     "zeta": 11.0,
+     "tag": "dual_hybrid"
+    }
+   },
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "fft",
+   "value": "False",
+   "call": "LWE.dual_hybrid_ejk20",
+   "kwargs": {
+    "fft": false
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "b70f03c13d1a",
+   "timestamp": "2026-12-24T19:45:51.887175+00:00",
+   "elapsed_s": 94.66,
+   "error": null,
+   "attacks": {
+    "dual_hybrid_ejk20": {
+     "rop_log2": 169.31627778259002,
+     "mem_log2": 110.82208544008613,
+     "m": 656.0,
+     "t": 93.0,
+     "beta": 493.0,
+     "d": 1286.0,
+     "repetitions": 1.0,
+     "zeta": 10.0,
+     "tag": "dual_hybrid"
+    }
+   },
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "fft",
+   "value": "True",
+   "call": "LWE.dual_hybrid_ejk20",
+   "kwargs": {
+    "fft": true
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "9896f76ab14b",
+   "timestamp": "2026-12-24T19:44:39.309436+00:00",
+   "elapsed_s": 0.43,
+   "error": null,
+   "attacks": {
+    "primal_usvp": {
+     "rop_log2": 166.4460370752026,
+     "red_log2": 166.4460370752026,
+     "delta": 1.0034734574827184,
+     "beta": 486.0,
+     "d": 1285.0,
+     "tag": "usvp"
+    }
+   },
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "optimize_d",
+   "value": "True",
+   "call": "LWE.primal_usvp",
+   "kwargs": {
+    "optimize_d": true
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "c2fd055e838d",
+   "timestamp": "2026-12-24T19:44:41.595113+00:00",
+   "elapsed_s": 0.24,
+   "error": null,
+   "attacks": {
+    "primal_usvp": {
+     "rop_log2": 166.4460370752026,
+     "red_log2": 166.4460370752026,
+     "delta": 1.0034734574827184,
+     "beta": 486.0,
+     "d": 1285.0,
+     "tag": "usvp"
+    }
+   },
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "optimize_d",
+   "value": "False",
+   "call": "LWE.primal_usvp",
+   "kwargs": {
+    "optimize_d": false
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "e78e71713220",
+   "timestamp": "2026-12-24T19:47:18.505929+00:00",
+   "elapsed_s": 145.74,
+   "error": null,
+   "attacks": {
+    "usvp": {
+     "rop_log2": 166.4460370752026,
+     "red_log2": 166.4460370752026,
+     "delta": 1.0034734574827184,
+     "beta": 486.0,
+     "d": 1285.0,
+     "tag": "usvp"
+    },
+    "bdd": {
+     "rop_log2": 162.88345583425993,
+     "red_log2": 162.31859541133994,
+     "svp_log2": 161.25742885792044,
+     "beta": 471.0,
+     "eta": 501.0,
+     "d": 1296.0,
+     "tag": "bdd"
+    },
+    "bdd_hybrid": {
+     "rop_log2": 162.88345583425993,
+     "red_log2": 162.31859541133994,
+     "svp_log2": 161.25742885792044,
+     "beta": 471.0,
+     "eta": 501.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1296.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "hybrid"
+    },
+    "bdd_mitm_hybrid": {
+     "rop_log2": 349.6253078009556,
+     "red_log2": 349.6253078009556,
+     "svp_log2": 203.5627329105055,
+     "beta": 487.0,
+     "eta": 2.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1296.0,
+     "prob": 4.073494010094609e-55,
+     "repetitions": 1.1305209175650987e+55,
+     "tag": "hybrid"
+    },
+    "dual": {
+     "rop_log2": 173.03378670787336,
+     "mem_log2": 113.5591514943993,
+     "m": 656.0,
+     "beta": 506.0,
+     "d": 1296.0,
+     "repetitions": 1.0,
+     "tag": "dual"
+    },
+    "dual_hybrid": {
+     "rop_log2": 164.33017605707738,
+     "red_log2": 164.25578845789184,
+     "guess_log2": 160.0155816417265,
+     "beta": 475.0,
+     "p": 10.0,
+     "zeta": 10.0,
+     "t": 30.0,
+     "beta_": 474.0,
+     "N": 1.855921262829933e+29,
+     "m": 640.0
+    }
+   },
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "conf.max_beta",
+   "value": "1024",
+   "call": "LWE.estimate",
+   "kwargs": {
+    "conf_max_beta": 1024
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "10e88c4560ba",
+   "timestamp": "2026-12-24T19:47:24.636467+00:00",
+   "elapsed_s": 150.37,
+   "error": null,
+   "attacks": {
+    "usvp": {
+     "rop_log2": 166.4460370752026,
+     "red_log2": 166.4460370752026,
+     "delta": 1.0034734574827184,
+     "beta": 486.0,
+     "d": 1285.0,
+     "tag": "usvp"
+    },
+    "bdd": {
+     "rop_log2": 162.88345583425993,
+     "red_log2": 162.31859541133994,
+     "svp_log2": 161.25742885792044,
+     "beta": 471.0,
+     "eta": 501.0,
+     "d": 1296.0,
+     "tag": "bdd"
+    },
+    "bdd_hybrid": {
+     "rop_log2": 162.88345583425993,
+     "red_log2": 162.31859541133994,
+     "svp_log2": 161.25742885792044,
+     "beta": 471.0,
+     "eta": 501.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1296.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "hybrid"
+    },
+    "bdd_mitm_hybrid": {
+     "rop_log2": 349.6253078009556,
+     "red_log2": 349.6253078009556,
+     "svp_log2": 203.5627329105055,
+     "beta": 487.0,
+     "eta": 2.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1296.0,
+     "prob": 4.073494010094609e-55,
+     "repetitions": 1.1305209175650987e+55,
+     "tag": "hybrid"
+    },
+    "dual": {
+     "rop_log2": 173.03378670787336,
+     "mem_log2": 113.5591514943993,
+     "m": 656.0,
+     "beta": 506.0,
+     "d": 1296.0,
+     "repetitions": 1.0,
+     "tag": "dual"
+    },
+    "dual_hybrid": {
+     "rop_log2": 164.33017605707738,
+     "red_log2": 164.25578845789184,
+     "guess_log2": 160.0155816417265,
+     "beta": 475.0,
+     "p": 10.0,
+     "zeta": 10.0,
+     "t": 30.0,
+     "beta_": 474.0,
+     "N": 1.855921262829933e+29,
+     "m": 640.0
+    }
+   },
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "conf.max_beta",
+   "value": "1754",
+   "call": "LWE.estimate",
+   "kwargs": {
+    "conf_max_beta": 1754
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "a82fed1a767e",
+   "timestamp": "2026-12-24T19:48:22.964901+00:00",
+   "elapsed_s": 137.06,
+   "error": null,
+   "attacks": {
+    "usvp": {
+     "rop_log2": 166.4460370752026,
+     "red_log2": 166.4460370752026,
+     "delta": 1.0034734574827184,
+     "beta": 486.0,
+     "d": 1285.0,
+     "tag": "usvp"
+    },
+    "bdd": {
+     "rop_log2": 162.88345583425993,
+     "red_log2": 162.31859541133994,
+     "svp_log2": 161.25742885792044,
+     "beta": 471.0,
+     "eta": 501.0,
+     "d": 1296.0,
+     "tag": "bdd"
+    },
+    "bdd_hybrid": {
+     "rop_log2": 162.88345583425993,
+     "red_log2": 162.31859541133994,
+     "svp_log2": 161.25742885792044,
+     "beta": 471.0,
+     "eta": 501.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1296.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "hybrid"
+    },
+    "bdd_mitm_hybrid": {
+     "rop_log2": 349.6253078009556,
+     "red_log2": 349.6253078009556,
+     "svp_log2": 203.5627329105055,
+     "beta": 487.0,
+     "eta": 2.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1296.0,
+     "prob": 4.073494010094609e-55,
+     "repetitions": 1.1305209175650987e+55,
+     "tag": "hybrid"
+    },
+    "dual": {
+     "rop_log2": 173.03378670787336,
+     "mem_log2": 113.5591514943993,
+     "m": 656.0,
+     "beta": 506.0,
+     "d": 1296.0,
+     "repetitions": 1.0,
+     "tag": "dual"
+    },
+    "dual_hybrid": {
+     "rop_log2": 164.33017605707738,
+     "red_log2": 164.25578845789184,
+     "guess_log2": 160.0155816417265,
+     "beta": 475.0,
+     "p": 10.0,
+     "zeta": 10.0,
+     "t": 30.0,
+     "beta_": 474.0,
+     "N": 1.855921262829933e+29,
+     "m": 640.0
+    }
+   },
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "determinism",
+   "value": "repeat#1",
+   "call": "LWE.estimate",
+   "kwargs": {},
+   "profile": "fast"
+  },
+  {
+   "run_id": "e1e675b6d0a1",
+   "timestamp": "2026-12-24T19:49:47.941772+00:00",
+   "elapsed_s": 133.74,
+   "error": null,
+   "attacks": {
+    "usvp": {
+     "rop_log2": 166.4460370752026,
+     "red_log2": 166.4460370752026,
+     "delta": 1.0034734574827184,
+     "beta": 486.0,
+     "d": 1285.0,
+     "tag": "usvp"
+    },
+    "bdd": {
+     "rop_log2": 162.88345583425993,
+     "red_log2": 162.31859541133994,
+     "svp_log2": 161.25742885792044,
+     "beta": 471.0,
+     "eta": 501.0,
+     "d": 1296.0,
+     "tag": "bdd"
+    },
+    "bdd_hybrid": {
+     "rop_log2": 162.88345583425993,
+     "red_log2": 162.31859541133994,
+     "svp_log2": 161.25742885792044,
+     "beta": 471.0,
+     "eta": 501.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1296.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "hybrid"
+    },
+    "bdd_mitm_hybrid": {
+     "rop_log2": 349.6253078009556,
+     "red_log2": 349.6253078009556,
+     "svp_log2": 203.5627329105055,
+     "beta": 487.0,
+     "eta": 2.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1296.0,
+     "prob": 4.073494010094609e-55,
+     "repetitions": 1.1305209175650987e+55,
+     "tag": "hybrid"
+    },
+    "dual": {
+     "rop_log2": 173.03378670787336,
+     "mem_log2": 113.5591514943993,
+     "m": 656.0,
+     "beta": 506.0,
+     "d": 1296.0,
+     "repetitions": 1.0,
+     "tag": "dual"
+    },
+    "dual_hybrid": {
+     "rop_log2": 164.33017605707738,
+     "red_log2": 164.25578845789184,
+     "guess_log2": 160.0155816417265,
+     "beta": 475.0,
+     "p": 10.0,
+     "zeta": 10.0,
+     "t": 30.0,
+     "beta_": 474.0,
+     "N": 1.855921262829933e+29,
+     "m": 640.0
+    }
+   },
+   "scheme": "Frodo640",
+   "family": "LWE",
+   "knob": "determinism",
+   "value": "repeat#2",
+   "call": "LWE.estimate",
+   "kwargs": {},
+   "profile": "fast"
+  }
+ ]
+}

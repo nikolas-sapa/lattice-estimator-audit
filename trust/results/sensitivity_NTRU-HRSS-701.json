@@ -1,0 +1,1312 @@
+{
+ "meta": {
+  "scheme": "NTRU-HRSS-701",
+  "family": "NTRU",
+  "provenance": "estimator/schemes.py NTRUHRSS701Enc (NTRU-HRSS round-3 submission)",
+  "profile": "fast",
+  "harness_version": "0.1.0",
+  "n_runs": 19,
+  "n_errors": 0,
+  "wall_time_s": 1770.9,
+  "timestamp": "2026-12-24T18:54:47.378273+00:00",
+  "environment": {
+   "machine": "Sapa-Laptop.local",
+   "platform": "macOS-27.0.1-arm64-arm-64bit",
+   "python": "3.11.18",
+   "sage": "10.7",
+   "estimator_head": "6876cd014402e136663b93143283fae37c455ff7",
+   "estimator_path": "/Users/nikolassapalidis/crypto-deep-research/estimator"
+  },
+  "nist_category": null
+ },
+ "runs": [
+  {
+   "run_id": "67aad8307d4d",
+   "timestamp": "2026-12-24T18:32:58.405885+00:00",
+   "elapsed_s": 445.01,
+   "error": null,
+   "attacks": {
+    "usvp": {
+     "rop_log2": 338.8224529724503,
+     "red_log2": 338.8224529724503,
+     "delta": 1.0035514821433373,
+     "beta": 471.0,
+     "d": 930.0,
+     "tag": "usvp"
+    },
+    "dsd": {
+     "rop_log2": 433.6207161056261,
+     "red_log2": 433.6207161056261,
+     "delta": 1.0030948081773658,
+     "beta": 571.1325148520244,
+     "d": 1400.0,
+     "tag": "dsd"
+    },
+    "bdd": {
+     "rop_log2": 330.03218027155253,
+     "red_log2": 329.29816592844765,
+     "svp_log2": 328.70581394929735,
+     "beta": 460.0,
+     "eta": 474.0,
+     "d": 1310.0,
+     "tag": "bdd"
+    },
+    "bdd_hybrid": {
+     "rop_log2": 329.9443066323068,
+     "red_log2": 328.96647457735264,
+     "svp_log2": 328.92179273978695,
+     "beta": 458.0,
+     "eta": 281.0,
+     "zeta": 103.0,
+     "|S|": 1.0954487082065936e+49,
+     "d": 1220.0,
+     "prob": 0.8035311377788242,
+     "repetitions": 3.0,
+     "tag": "hybrid"
+    },
+    "bdd_mitm_hybrid": {
+     "rop_log2": 296.1635113685053,
+     "red_log2": 294.69178789407175,
+     "svp_log2": 295.518411853403,
+     "beta": 367.0,
+     "eta": 2.0,
+     "zeta": 288.0,
+     "|S|": 2.5284916912493505e+137,
+     "d": 939.0,
+     "prob": 2.2392438776022935e-14,
+     "repetitions": 205657375333281.0,
+     "tag": "hybrid"
+    }
+   },
+   "scheme": "NTRU-HRSS-701",
+   "family": "NTRU",
+   "knob": "red_cost_model",
+   "value": "CheNgu12",
+   "call": "NTRU.estimate",
+   "kwargs": {
+    "red_cost_model": "CheNgu12"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "75c81c53a0e9",
+   "timestamp": "2026-12-24T18:30:38.455789+00:00",
+   "elapsed_s": 305.07,
+   "error": null,
+   "attacks": {
+    "usvp": {
+     "rop_log2": 166.79308690599538,
+     "red_log2": 166.79308690599538,
+     "delta": 1.0035514821433373,
+     "beta": 471.0,
+     "d": 930.0,
+     "tag": "usvp"
+    },
+    "dsd": {
+     "rop_log2": 196.62190544862344,
+     "red_log2": 196.62190544862344,
+     "delta": 1.0030948081773658,
+     "beta": 571.1325148520244,
+     "d": 1400.0,
+     "tag": "dsd"
+    },
+    "bdd": {
+     "rop_log2": 160.72396397319517,
+     "red_log2": 159.67427328530718,
+     "svp_log2": 159.772,
+     "beta": 445.0,
+     "eta": 491.0,
+     "d": 1291.0,
+     "tag": "bdd"
+    },
+    "bdd_hybrid": {
+     "rop_log2": 160.73311207902557,
+     "red_log2": 159.69314682549808,
+     "svp_log2": 159.772,
+     "beta": 445.0,
+     "eta": 491.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1308.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "hybrid"
+    },
+    "bdd_mitm_hybrid": {
+     "rop_log2": 238.67796605551123,
+     "red_log2": 236.18835125690768,
+     "svp_log2": 238.39508191161292,
+     "beta": 471.0,
+     "eta": 2.0,
+     "zeta": 188.0,
+     "|S|": 4.971546537249654e+89,
+     "d": 1141.0,
+     "prob": 7.277668233823734e-21,
+     "repetitions": 6.327810004563102e+20,
+     "tag": "hybrid"
+    }
+   },
+   "scheme": "NTRU-HRSS-701",
+   "family": "NTRU",
+   "knob": "red_cost_model",
+   "value": "BDGL16",
+   "call": "NTRU.estimate",
+   "kwargs": {
+    "red_cost_model": "BDGL16"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "08d62d26630a",
+   "timestamp": "2026-12-24T18:30:38.081938+00:00",
+   "elapsed_s": 304.63,
+   "error": null,
+   "attacks": {
+    "usvp": {
+     "rop_log2": 154.0760869059954,
+     "red_log2": 154.0760869059954,
+     "delta": 1.0035514821433373,
+     "beta": 471.0,
+     "d": 930.0,
+     "tag": "usvp"
+    },
+    "dsd": {
+     "rop_log2": 181.2013275476188,
+     "red_log2": 181.2013275476188,
+     "delta": 1.0030948081773658,
+     "beta": 571.1325148520244,
+     "d": 1400.0,
+     "tag": "dsd"
+    },
+    "bdd": {
+     "rop_log2": 148.0883268465832,
+     "red_log2": 147.13039035469393,
+     "svp_log2": 147.04500000000002,
+     "beta": 443.0,
+     "eta": 493.0,
+     "d": 1292.0,
+     "tag": "bdd"
+    },
+    "bdd_hybrid": {
+     "rop_log2": 148.09635219594978,
+     "red_log2": 147.14593918154645,
+     "svp_log2": 147.04500000000002,
+     "beta": 443.0,
+     "eta": 493.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1306.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "hybrid"
+    },
+    "bdd_mitm_hybrid": {
+     "rop_log2": 237.82309124128608,
+     "red_log2": 228.4402411580956,
+     "svp_log2": 237.82092861894324,
+     "beta": 471.0,
+     "eta": 2.0,
+     "zeta": 181.0,
+     "|S|": 2.2551643800805314e+86,
+     "d": 1149.0,
+     "prob": 2.340139420044276e-22,
+     "repetitions": 1.967904196879415e+22,
+     "tag": "hybrid"
+    }
+   },
+   "scheme": "NTRU-HRSS-701",
+   "family": "NTRU",
+   "knob": "red_cost_model",
+   "value": "LaaMosPol14",
+   "call": "NTRU.estimate",
+   "kwargs": {
+    "red_cost_model": "LaaMosPol14"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "5e1b58f7e1aa",
+   "timestamp": "2026-12-24T18:35:34.050645+00:00",
+   "elapsed_s": 267.97,
+   "error": null,
+   "attacks": {
+    "usvp": {
+     "rop_log2": 294.40955072694805,
+     "red_log2": 294.40955072694805,
+     "delta": 1.0035514821433373,
+     "beta": 471.0,
+     "d": 930.0,
+     "tag": "usvp"
+    },
+    "dsd": {
+     "rop_log2": 371.2229486463106,
+     "red_log2": 371.2229486463106,
+     "delta": 1.0030948081773658,
+     "beta": 571.1325148520244,
+     "d": 1400.0,
+     "tag": "dsd"
+    },
+    "bdd": {
+     "rop_log2": 313.72267394890747,
+     "red_log2": 294.9256743513412,
+     "svp_log2": 313.72267078142437,
+     "beta": 471.0,
+     "eta": 461.0,
+     "d": 1330.0,
+     "tag": "bdd"
+    },
+    "bdd_hybrid": {
+     "rop_log2": 312.89917146243016,
+     "red_log2": 296.4234451686064,
+     "svp_log2": 312.8991556321315,
+     "beta": 471.0,
+     "eta": 301.0,
+     "zeta": 84.0,
+     "|S|": 9.454736198897169e+39,
+     "d": 1252.0,
+     "prob": 0.8026073996473528,
+     "repetitions": 3.0,
+     "tag": "hybrid"
+    },
+    "bdd_mitm_hybrid": {
+     "rop_log2": 285.11298461222844,
+     "red_log2": 283.73739186437166,
+     "svp_log2": 284.4107175935204,
+     "beta": 391.0,
+     "eta": 2.0,
+     "zeta": 274.0,
+     "|S|": 5.308110429048078e+130,
+     "d": 976.0,
+     "prob": 2.4460098994207273e-14,
+     "repetitions": 188272753396405.0,
+     "tag": "hybrid"
+    }
+   },
+   "scheme": "NTRU-HRSS-701",
+   "family": "NTRU",
+   "knob": "red_cost_model",
+   "value": "ABFKSW20",
+   "call": "NTRU.estimate",
+   "kwargs": {
+    "red_cost_model": "ABFKSW20"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "c22d12cece10",
+   "timestamp": "2026-12-24T18:34:21.638658+00:00",
+   "elapsed_s": 195.57,
+   "error": null,
+   "attacks": {
+    "usvp": {
+     "rop_log2": 259.452550726948,
+     "red_log2": 259.452550726948,
+     "delta": 1.0035514821433373,
+     "beta": 471.0,
+     "d": 930.0,
+     "tag": "usvp"
+    },
+    "dsd": {
+     "rop_log2": 325.551769557144,
+     "red_log2": 325.551769557144,
+     "delta": 1.0030948081773658,
+     "beta": 571.1325148520244,
+     "d": 1400.0,
+     "tag": "dsd"
+    },
+    "bdd": {
+     "rop_log2": 288.7906707844645,
+     "red_log2": 259.9686743513411,
+     "svp_log2": 288.7906707814244,
+     "beta": 471.0,
+     "eta": 461.0,
+     "d": 1330.0,
+     "tag": "bdd"
+    },
+    "bdd_hybrid": {
+     "rop_log2": 288.79067078447366,
+     "red_log2": 259.9730067721372,
+     "svp_log2": 288.7906707814244,
+     "beta": 471.0,
+     "eta": 461.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1334.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "hybrid"
+    },
+    "bdd_mitm_hybrid": {
+     "rop_log2": 273.86673034408284,
+     "red_log2": 272.50967036894195,
+     "svp_log2": 273.15271954228666,
+     "beta": 415.0,
+     "eta": 2.0,
+     "zeta": 259.0,
+     "|S|": 3.7076025691764716e+123,
+     "d": 1013.0,
+     "prob": 1.705490021908747e-14,
+     "repetitions": 270020353495474.0,
+     "tag": "hybrid"
+    }
+   },
+   "scheme": "NTRU-HRSS-701",
+   "family": "NTRU",
+   "knob": "red_cost_model",
+   "value": "ABLR21",
+   "call": "NTRU.estimate",
+   "kwargs": {
+    "red_cost_model": "ABLR21"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "78fc4900875c",
+   "timestamp": "2026-12-24T18:35:30.144995+00:00",
+   "elapsed_s": 137.83,
+   "error": null,
+   "attacks": {
+    "usvp": {
+     "rop_log2": 137.53199999999998,
+     "red_log2": 137.53199999999998,
+     "delta": 1.0035514821433373,
+     "beta": 471.0,
+     "d": 930.0,
+     "tag": "usvp"
+    },
+    "dsd": {
+     "rop_log2": 166.7706943367911,
+     "red_log2": 166.7706943367911,
+     "delta": 1.0030948081773658,
+     "beta": 571.1325148520244,
+     "d": 1400.0,
+     "tag": "dsd"
+    },
+    "bdd": {
+     "rop_log2": 137.2253749872288,
+     "red_log2": 136.364,
+     "svp_log2": 136.072,
+     "beta": 467.0,
+     "eta": 466.0,
+     "d": 1317.0,
+     "tag": "bdd"
+    },
+    "bdd_hybrid": {
+     "rop_log2": 137.2253749872288,
+     "red_log2": 136.364,
+     "svp_log2": 136.072,
+     "beta": 467.0,
+     "eta": 466.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1330.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "hybrid"
+    },
+    "bdd_mitm_hybrid": {
+     "rop_log2": 237.68398448506898,
+     "red_log2": 215.39951581153696,
+     "svp_log2": 237.68398420265834,
+     "beta": 471.0,
+     "eta": 2.0,
+     "zeta": 176.0,
+     "|S|": 9.306226891932673e+83,
+     "d": 1155.0,
+     "prob": 1.6702740632541055e-23,
+     "repetitions": 2.7571344651165115e+23,
+     "tag": "hybrid"
+    }
+   },
+   "scheme": "NTRU-HRSS-701",
+   "family": "NTRU",
+   "knob": "red_cost_model",
+   "value": "ADPS16-classical",
+   "call": "NTRU.estimate",
+   "kwargs": {
+    "red_cost_model": "ADPS16-classical"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "5e7b4a37029e",
+   "timestamp": "2026-12-24T18:37:31.449256+00:00",
+   "elapsed_s": 169.33,
+   "error": null,
+   "attacks": {
+    "usvp": {
+     "rop_log2": 124.81500000000001,
+     "red_log2": 124.81500000000001,
+     "delta": 1.0035514821433373,
+     "beta": 471.0,
+     "d": 930.0,
+     "tag": "usvp"
+    },
+    "dsd": {
+     "rop_log2": 151.35011643578648,
+     "red_log2": 151.35011643578648,
+     "delta": 1.0030948081773658,
+     "beta": 571.1325148520244,
+     "d": 1400.0,
+     "tag": "dsd"
+    },
+    "bdd": {
+     "rop_log2": 124.62857599799415,
+     "red_log2": 123.75500000000001,
+     "svp_log2": 123.49000000000001,
+     "beta": 467.0,
+     "eta": 466.0,
+     "d": 1317.0,
+     "tag": "bdd"
+    },
+    "bdd_hybrid": {
+     "rop_log2": 124.62857599799415,
+     "red_log2": 123.75500000000001,
+     "svp_log2": 123.49000000000001,
+     "beta": 467.0,
+     "eta": 466.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1330.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "hybrid"
+    },
+    "bdd_mitm_hybrid": {
+     "rop_log2": 237.6839842027003,
+     "red_log2": 202.682515811537,
+     "svp_log2": 237.68398420265834,
+     "beta": 471.0,
+     "eta": 2.0,
+     "zeta": 176.0,
+     "|S|": 9.306226891932673e+83,
+     "d": 1155.0,
+     "prob": 1.6702740632541055e-23,
+     "repetitions": 2.7571344651165115e+23,
+     "tag": "hybrid"
+    }
+   },
+   "scheme": "NTRU-HRSS-701",
+   "family": "NTRU",
+   "knob": "red_cost_model",
+   "value": "ADPS16-quantum",
+   "call": "NTRU.estimate",
+   "kwargs": {
+    "red_cost_model": "ADPS16-quantum"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "45fb48f2af33",
+   "timestamp": "2026-12-24T18:38:57.257989+00:00",
+   "elapsed_s": 195.44,
+   "error": null,
+   "attacks": {
+    "usvp": {
+     "rop_log2": 168.2201039671881,
+     "red_log2": 168.2201039671881,
+     "delta": 1.0035514821433373,
+     "beta": 471.0,
+     "d": 930.0,
+     "tag": "usvp"
+    },
+    "dsd": {
+     "rop_log2": 197.21056115559912,
+     "red_log2": 197.21056115559912,
+     "delta": 1.0030948081773658,
+     "beta": 571.1325148520244,
+     "d": 1400.0,
+     "tag": "dsd"
+    },
+    "bdd": {
+     "rop_log2": 164.265221106028,
+     "red_log2": 163.22092639786405,
+     "svp_log2": 163.3081962581848,
+     "beta": 450.0,
+     "eta": 485.0,
+     "d": 1303.0,
+     "tag": "bdd"
+    },
+    "bdd_hybrid": {
+     "rop_log2": 164.2733987845109,
+     "red_log2": 163.2377412157247,
+     "svp_log2": 163.3081962581848,
+     "beta": 450.0,
+     "eta": 485.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1313.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "hybrid"
+    },
+    "bdd_mitm_hybrid": {
+     "rop_log2": 238.93764341119018,
+     "red_log2": 236.5250796755904,
+     "svp_log2": 238.63751165791206,
+     "beta": 471.0,
+     "eta": 2.0,
+     "zeta": 190.0,
+     "|S|": 4.4692821628174305e+90,
+     "d": 1139.0,
+     "prob": 1.8380736956036542e-20,
+     "repetitions": 2.50543283275466e+20,
+     "tag": "hybrid"
+    }
+   },
+   "scheme": "NTRU-HRSS-701",
+   "family": "NTRU",
+   "knob": "red_cost_model",
+   "value": "Kyber",
+   "call": "NTRU.estimate",
+   "kwargs": {
+    "red_cost_model": "Kyber"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "168269ade4d8",
+   "timestamp": "2026-12-24T18:38:57.851304+00:00",
+   "elapsed_s": 196.02,
+   "error": null,
+   "attacks": {
+    "usvp": {
+     "rop_log2": 168.2201039671881,
+     "red_log2": 168.2201039671881,
+     "delta": 1.0035514821433373,
+     "beta": 471.0,
+     "d": 930.0,
+     "tag": "usvp"
+    },
+    "dsd": {
+     "rop_log2": 197.21056115559912,
+     "red_log2": 197.21056115559912,
+     "delta": 1.0030948081773658,
+     "beta": 571.1325148520244,
+     "d": 1400.0,
+     "tag": "dsd"
+    },
+    "bdd": {
+     "rop_log2": 164.265221106028,
+     "red_log2": 163.22092639786405,
+     "svp_log2": 163.3081962581848,
+     "beta": 450.0,
+     "eta": 485.0,
+     "d": 1303.0,
+     "tag": "bdd"
+    },
+    "bdd_hybrid": {
+     "rop_log2": 164.2733987845109,
+     "red_log2": 163.2377412157247,
+     "svp_log2": 163.3081962581848,
+     "beta": 450.0,
+     "eta": 485.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1313.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "hybrid"
+    },
+    "bdd_mitm_hybrid": {
+     "rop_log2": 238.93764341119018,
+     "red_log2": 236.5250796755904,
+     "svp_log2": 238.63751165791206,
+     "beta": 471.0,
+     "eta": 2.0,
+     "zeta": 190.0,
+     "|S|": 4.4692821628174305e+90,
+     "d": 1139.0,
+     "prob": 1.8380736956036542e-20,
+     "repetitions": 2.50543283275466e+20,
+     "tag": "hybrid"
+    }
+   },
+   "scheme": "NTRU-HRSS-701",
+   "family": "NTRU",
+   "knob": "red_cost_model",
+   "value": "GJ21",
+   "call": "NTRU.estimate",
+   "kwargs": {
+    "red_cost_model": "GJ21"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "b9b0fb6d8ecc",
+   "timestamp": "2026-12-24T18:41:48.948829+00:00",
+   "elapsed_s": 240.79,
+   "error": null,
+   "attacks": {
+    "usvp": {
+     "rop_log2": 161.4726954456206,
+     "red_log2": 161.4726954456206,
+     "delta": 1.0035514821433373,
+     "beta": 471.0,
+     "d": 930.0,
+     "tag": "usvp"
+    },
+    "dsd": {
+     "rop_log2": 190.21194766127192,
+     "red_log2": 190.21194766127192,
+     "delta": 1.0030948081773658,
+     "beta": 571.1325148520244,
+     "d": 1400.0,
+     "tag": "dsd"
+    },
+    "bdd": {
+     "rop_log2": 157.52591437407244,
+     "red_log2": 156.5261306587637,
+     "svp_log2": 156.5256980569515,
+     "beta": 450.0,
+     "eta": 485.0,
+     "d": 1303.0,
+     "tag": "bdd"
+    },
+    "bdd_hybrid": {
+     "rop_log2": 157.53434754074792,
+     "red_log2": 156.54294547662437,
+     "svp_log2": 156.5256980569515,
+     "beta": 450.0,
+     "eta": 485.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1313.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "hybrid"
+    },
+    "bdd_mitm_hybrid": {
+     "rop_log2": 238.07960287098464,
+     "red_log2": 234.62854278760258,
+     "svp_log2": 237.9412595157296,
+     "beta": 471.0,
+     "eta": 2.0,
+     "zeta": 183.0,
+     "|S|": 2.03572060985237e+87,
+     "d": 1147.0,
+     "prob": 6.445777150790237e-22,
+     "repetitions": 7.144476264469534e+21,
+     "tag": "hybrid"
+    }
+   },
+   "scheme": "NTRU-HRSS-701",
+   "family": "NTRU",
+   "knob": "red_cost_model",
+   "value": "MATZOV",
+   "call": "NTRU.estimate",
+   "kwargs": {
+    "red_cost_model": "MATZOV"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "133c2468f9e7",
+   "timestamp": "2026-12-24T18:42:33.460375+00:00",
+   "elapsed_s": 198.81,
+   "error": null,
+   "attacks": {
+    "usvp": {
+     "rop_log2": 121.047,
+     "red_log2": 121.047,
+     "delta": 1.0035514821433373,
+     "beta": 471.0,
+     "d": 930.0,
+     "tag": "usvp"
+    },
+    "dsd": {
+     "rop_log2": 146.78105631697028,
+     "red_log2": 146.78105631697028,
+     "delta": 1.0030948081773658,
+     "beta": 571.1325148520244,
+     "d": 1400.0,
+     "tag": "dsd"
+    },
+    "bdd": {
+     "rop_log2": 120.8962151590158,
+     "red_log2": 120.019,
+     "svp_log2": 119.762,
+     "beta": 467.0,
+     "eta": 466.0,
+     "d": 1317.0,
+     "tag": "bdd"
+    },
+    "bdd_hybrid": {
+     "rop_log2": 120.8962151590158,
+     "red_log2": 120.019,
+     "svp_log2": 119.762,
+     "beta": 467.0,
+     "eta": 466.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1330.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "hybrid"
+    },
+    "bdd_mitm_hybrid": {
+     "rop_log2": 237.6839842026614,
+     "red_log2": 198.91451581153697,
+     "svp_log2": 237.68398420265834,
+     "beta": 471.0,
+     "eta": 2.0,
+     "zeta": 176.0,
+     "|S|": 9.306226891932673e+83,
+     "d": 1155.0,
+     "prob": 1.6702740632541055e-23,
+     "repetitions": 2.7571344651165115e+23,
+     "tag": "hybrid"
+    }
+   },
+   "scheme": "NTRU-HRSS-701",
+   "family": "NTRU",
+   "knob": "red_cost_model",
+   "value": "ChaLoy21",
+   "call": "NTRU.estimate",
+   "kwargs": {
+    "red_cost_model": "ChaLoy21"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "17983828e092",
+   "timestamp": "2026-12-24T18:41:48.378647+00:00",
+   "elapsed_s": 153.74,
+   "error": null,
+   "attacks": {
+    "usvp": {
+     "rop_log2": 162.07837221074993,
+     "red_log2": 162.07837221074993,
+     "delta": 1.0035568245544686,
+     "beta": 470.0,
+     "d": 1317.0,
+     "tag": "usvp"
+    },
+    "dsd": {
+     "rop_log2": 190.21191835919336,
+     "red_log2": 190.21191835919336,
+     "delta": 1.0030948081773658,
+     "beta": 571.1324090825459,
+     "d": 1400.0,
+     "tag": "dsd"
+    },
+    "bdd": {
+     "rop_log2": 158.63779681997318,
+     "red_log2": 157.63670774267916,
+     "svp_log2": 157.63888507575277,
+     "beta": 454.0,
+     "eta": 489.0,
+     "d": 1306.0,
+     "tag": "bdd"
+    },
+    "bdd_hybrid": {
+     "rop_log2": 158.6470730780911,
+     "red_log2": 157.6552148716323,
+     "svp_log2": 157.63888507575277,
+     "beta": 454.0,
+     "eta": 489.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1317.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "hybrid"
+    },
+    "bdd_mitm_hybrid": {
+     "rop_log2": 233.84361325349755,
+     "red_log2": 229.6564393741552,
+     "svp_log2": 233.76215933936535,
+     "beta": 471.0,
+     "eta": 2.0,
+     "zeta": 184.0,
+     "|S|": 6.114811172360978e+87,
+     "d": 1146.0,
+     "prob": 2.0201547197503e-20,
+     "repetitions": 2.279612616283821e+20,
+     "tag": "hybrid"
+    }
+   },
+   "scheme": "NTRU-HRSS-701",
+   "family": "NTRU",
+   "knob": "red_shape_model",
+   "value": "GSA",
+   "call": "NTRU.estimate",
+   "kwargs": {
+    "red_shape_model": "GSA"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "7240defec694",
+   "timestamp": "2026-12-24T18:52:29.062474+00:00",
+   "elapsed_s": 617.97,
+   "error": null,
+   "attacks": {
+    "usvp": {
+     "rop_log2": 165.36859364990593,
+     "red_log2": 165.36859364990593,
+     "delta": 1.003493884984586,
+     "beta": 482.0,
+     "d": 1301.0,
+     "tag": "usvp"
+    },
+    "dsd": {
+     "rop_log2": 196.00862411573087,
+     "red_log2": 196.00862411573087,
+     "delta": 1.0030149811049491,
+     "beta": 592.0539670683386,
+     "d": 1400.0,
+     "tag": "dsd"
+    },
+    "bdd": {
+     "rop_log2": 159.3325257635037,
+     "red_log2": 158.17585015027197,
+     "svp_log2": 158.4738410339063,
+     "beta": 456.0,
+     "eta": 492.0,
+     "d": 1298.0,
+     "tag": "bdd"
+    },
+    "bdd_hybrid": {
+     "rop_log2": 159.34857556671,
+     "red_log2": 158.21139047638454,
+     "svp_log2": 158.4738410339063,
+     "beta": 456.0,
+     "eta": 492.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1319.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "hybrid"
+    },
+    "bdd_mitm_hybrid": {
+     "rop_log2": 235.1991994533183,
+     "red_log2": 231.8751338249786,
+     "svp_log2": 235.04743366821285,
+     "beta": 483.0,
+     "eta": 2.0,
+     "zeta": 187.0,
+     "|S|": 1.650166194778772e+89,
+     "d": 1153.0,
+     "prob": 4.35853164933753e-20,
+     "repetitions": 1.0565875291253301e+20,
+     "tag": "hybrid"
+    }
+   },
+   "scheme": "NTRU-HRSS-701",
+   "family": "NTRU",
+   "knob": "red_shape_model",
+   "value": "CN11",
+   "call": "NTRU.estimate",
+   "kwargs": {
+    "red_shape_model": "CN11"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "42b95e41445f",
+   "timestamp": "2026-12-24T18:45:49.734344+00:00",
+   "elapsed_s": 218.62,
+   "error": null,
+   "attacks": {
+    "usvp": {
+     "rop_log2": 161.4726954456206,
+     "red_log2": 161.4726954456206,
+     "delta": 1.0035514821433373,
+     "beta": 471.0,
+     "d": 930.0,
+     "tag": "usvp"
+    },
+    "dsd": {
+     "rop_log2": 190.21194766127192,
+     "red_log2": 190.21194766127192,
+     "delta": 1.0030948081773658,
+     "beta": 571.1325148520244,
+     "d": 1400.0,
+     "tag": "dsd"
+    },
+    "bdd": {
+     "rop_log2": 157.52591437407244,
+     "red_log2": 156.5261306587637,
+     "svp_log2": 156.5256980569515,
+     "beta": 450.0,
+     "eta": 485.0,
+     "d": 1303.0,
+     "tag": "bdd"
+    },
+    "bdd_hybrid": {
+     "rop_log2": 157.53434754074792,
+     "red_log2": 156.54294547662437,
+     "svp_log2": 156.5256980569515,
+     "beta": 450.0,
+     "eta": 485.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1313.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "hybrid"
+    },
+    "bdd_mitm_hybrid": {
+     "rop_log2": 238.07960287098464,
+     "red_log2": 234.62854278760258,
+     "svp_log2": 237.9412595157296,
+     "beta": 471.0,
+     "eta": 2.0,
+     "zeta": 183.0,
+     "|S|": 2.03572060985237e+87,
+     "d": 1147.0,
+     "prob": 6.445777150790237e-22,
+     "repetitions": 7.144476264469534e+21,
+     "tag": "hybrid"
+    }
+   },
+   "scheme": "NTRU-HRSS-701",
+   "family": "NTRU",
+   "knob": "red_shape_model",
+   "value": "ZGSA",
+   "call": "NTRU.estimate",
+   "kwargs": {
+    "red_shape_model": "ZGSA"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "61c6575b16aa",
+   "timestamp": "2026-12-24T18:45:08.131048+00:00",
+   "elapsed_s": 129.68,
+   "error": null,
+   "attacks": {
+    "usvp": {
+     "rop_log2": 162.31859541133994,
+     "red_log2": 162.31859541133994,
+     "delta": 1.0035514821433373,
+     "beta": 471.0,
+     "d": 1296.0,
+     "tag": "usvp"
+    },
+    "dsd": {
+     "rop_log2": 190.21191835919518,
+     "red_log2": 190.21191835919518,
+     "delta": 1.0030948081773658,
+     "beta": 571.1324090825526,
+     "d": 1400.0,
+     "tag": "dsd"
+    },
+    "bdd": {
+     "rop_log2": 157.51828214514953,
+     "red_log2": 156.5108279161526,
+     "svp_log2": 156.5256980569515,
+     "beta": 450.0,
+     "eta": 485.0,
+     "d": 1294.0,
+     "tag": "bdd"
+    },
+    "bdd_hybrid": {
+     "rop_log2": 157.53434754074792,
+     "red_log2": 156.54294547662437,
+     "svp_log2": 156.5256980569515,
+     "beta": 450.0,
+     "eta": 485.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1313.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "hybrid"
+    },
+    "bdd_mitm_hybrid": {
+     "rop_log2": 233.8436132535,
+     "red_log2": 229.65643937415766,
+     "svp_log2": 233.7621593393678,
+     "beta": 471.0,
+     "eta": 2.0,
+     "zeta": 184.0,
+     "|S|": 6.114811172360978e+87,
+     "d": 1146.0,
+     "prob": 2.0201547197468847e-20,
+     "repetitions": 2.279612616287675e+20,
+     "tag": "hybrid"
+    }
+   },
+   "scheme": "NTRU-HRSS-701",
+   "family": "NTRU",
+   "knob": "red_shape_model",
+   "value": "LGSA",
+   "call": "NTRU.estimate",
+   "kwargs": {
+    "red_shape_model": "LGSA"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "8d50af35ddc8",
+   "timestamp": "2026-12-24T18:49:12.109918+00:00",
+   "elapsed_s": 227.47,
+   "error": null,
+   "attacks": {
+    "usvp": {
+     "rop_log2": 161.4726954456206,
+     "red_log2": 161.4726954456206,
+     "delta": 1.0035514821433373,
+     "beta": 471.0,
+     "d": 930.0,
+     "tag": "usvp"
+    },
+    "dsd": {
+     "rop_log2": 190.21194766127192,
+     "red_log2": 190.21194766127192,
+     "delta": 1.0030948081773658,
+     "beta": 571.1325148520244,
+     "d": 1400.0,
+     "tag": "dsd"
+    },
+    "bdd": {
+     "rop_log2": 157.52591437407244,
+     "red_log2": 156.5261306587637,
+     "svp_log2": 156.5256980569515,
+     "beta": 450.0,
+     "eta": 485.0,
+     "d": 1303.0,
+     "tag": "bdd"
+    },
+    "bdd_hybrid": {
+     "rop_log2": 157.53434754074792,
+     "red_log2": 156.54294547662437,
+     "svp_log2": 156.5256980569515,
+     "beta": 450.0,
+     "eta": 485.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1313.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "hybrid"
+    },
+    "bdd_mitm_hybrid": {
+     "rop_log2": 238.07960287098464,
+     "red_log2": 234.62854278760258,
+     "svp_log2": 237.9412595157296,
+     "beta": 471.0,
+     "eta": 2.0,
+     "zeta": 183.0,
+     "|S|": 2.03572060985237e+87,
+     "d": 1147.0,
+     "prob": 6.445777150790237e-22,
+     "repetitions": 7.144476264469534e+21,
+     "tag": "hybrid"
+    }
+   },
+   "scheme": "NTRU-HRSS-701",
+   "family": "NTRU",
+   "knob": "conf.max_beta",
+   "value": "1024",
+   "call": "NTRU.estimate",
+   "kwargs": {
+    "conf_max_beta": 1024
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "b48a2839e888",
+   "timestamp": "2026-12-24T18:49:55.629299+00:00",
+   "elapsed_s": 231.13,
+   "error": null,
+   "attacks": {
+    "usvp": {
+     "rop_log2": 161.4726954456206,
+     "red_log2": 161.4726954456206,
+     "delta": 1.0035514821433373,
+     "beta": 471.0,
+     "d": 930.0,
+     "tag": "usvp"
+    },
+    "dsd": {
+     "rop_log2": 190.21194766127192,
+     "red_log2": 190.21194766127192,
+     "delta": 1.0030948081773658,
+     "beta": 571.1325148520244,
+     "d": 1400.0,
+     "tag": "dsd"
+    },
+    "bdd": {
+     "rop_log2": 157.52591437407244,
+     "red_log2": 156.5261306587637,
+     "svp_log2": 156.5256980569515,
+     "beta": 450.0,
+     "eta": 485.0,
+     "d": 1303.0,
+     "tag": "bdd"
+    },
+    "bdd_hybrid": {
+     "rop_log2": 157.53434754074792,
+     "red_log2": 156.54294547662437,
+     "svp_log2": 156.5256980569515,
+     "beta": 450.0,
+     "eta": 485.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1313.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "hybrid"
+    },
+    "bdd_mitm_hybrid": {
+     "rop_log2": 238.07960287098464,
+     "red_log2": 234.62854278760258,
+     "svp_log2": 237.9412595157296,
+     "beta": 471.0,
+     "eta": 2.0,
+     "zeta": 183.0,
+     "|S|": 2.03572060985237e+87,
+     "d": 1147.0,
+     "prob": 6.445777150790237e-22,
+     "repetitions": 7.144476264469534e+21,
+     "tag": "hybrid"
+    }
+   },
+   "scheme": "NTRU-HRSS-701",
+   "family": "NTRU",
+   "knob": "conf.max_beta",
+   "value": "1754",
+   "call": "NTRU.estimate",
+   "kwargs": {
+    "conf_max_beta": 1754
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "9a995336b218",
+   "timestamp": "2026-12-24T18:54:25.485314+00:00",
+   "elapsed_s": 293.35,
+   "error": null,
+   "attacks": {
+    "usvp": {
+     "rop_log2": 161.4726954456206,
+     "red_log2": 161.4726954456206,
+     "delta": 1.0035514821433373,
+     "beta": 471.0,
+     "d": 930.0,
+     "tag": "usvp"
+    },
+    "dsd": {
+     "rop_log2": 190.21194766127192,
+     "red_log2": 190.21194766127192,
+     "delta": 1.0030948081773658,
+     "beta": 571.1325148520244,
+     "d": 1400.0,
+     "tag": "dsd"
+    },
+    "bdd": {
+     "rop_log2": 157.52591437407244,
+     "red_log2": 156.5261306587637,
+     "svp_log2": 156.5256980569515,
+     "beta": 450.0,
+     "eta": 485.0,
+     "d": 1303.0,
+     "tag": "bdd"
+    },
+    "bdd_hybrid": {
+     "rop_log2": 157.53434754074792,
+     "red_log2": 156.54294547662437,
+     "svp_log2": 156.5256980569515,
+     "beta": 450.0,
+     "eta": 485.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1313.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "hybrid"
+    },
+    "bdd_mitm_hybrid": {
+     "rop_log2": 238.07960287098464,
+     "red_log2": 234.62854278760258,
+     "svp_log2": 237.9412595157296,
+     "beta": 471.0,
+     "eta": 2.0,
+     "zeta": 183.0,
+     "|S|": 2.03572060985237e+87,
+     "d": 1147.0,
+     "prob": 6.445777150790237e-22,
+     "repetitions": 7.144476264469534e+21,
+     "tag": "hybrid"
+    }
+   },
+   "scheme": "NTRU-HRSS-701",
+   "family": "NTRU",
+   "knob": "determinism",
+   "value": "repeat#1",
+   "call": "NTRU.estimate",
+   "kwargs": {},
+   "profile": "fast"
+  },
+  {
+   "run_id": "d57dce962cd6",
+   "timestamp": "2026-12-24T18:54:47.215360+00:00",
+   "elapsed_s": 268.4,
+   "error": null,
+   "attacks": {
+    "usvp": {
+     "rop_log2": 161.4726954456206,
+     "red_log2": 161.4726954456206,
+     "delta": 1.0035514821433373,
+     "beta": 471.0,
+     "d": 930.0,
+     "tag": "usvp"
+    },
+    "dsd": {
+     "rop_log2": 190.21194766127192,
+     "red_log2": 190.21194766127192,
+     "delta": 1.0030948081773658,
+     "beta": 571.1325148520244,
+     "d": 1400.0,
+     "tag": "dsd"
+    },
+    "bdd": {
+     "rop_log2": 157.52591437407244,
+     "red_log2": 156.5261306587637,
+     "svp_log2": 156.5256980569515,
+     "beta": 450.0,
+     "eta": 485.0,
+     "d": 1303.0,
+     "tag": "bdd"
+    },
+    "bdd_hybrid": {
+     "rop_log2": 157.53434754074792,
+     "red_log2": 156.54294547662437,
+     "svp_log2": 156.5256980569515,
+     "beta": 450.0,
+     "eta": 485.0,
+     "zeta": 0.0,
+     "|S|": 1.0,
+     "d": 1313.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "hybrid"
+    },
+    "bdd_mitm_hybrid": {
+     "rop_log2": 238.07960287098464,
+     "red_log2": 234.62854278760258,
+     "svp_log2": 237.9412595157296,
+     "beta": 471.0,
+     "eta": 2.0,
+     "zeta": 183.0,
+     "|S|": 2.03572060985237e+87,
+     "d": 1147.0,
+     "prob": 6.445777150790237e-22,
+     "repetitions": 7.144476264469534e+21,
+     "tag": "hybrid"
+    }
+   },
+   "scheme": "NTRU-HRSS-701",
+   "family": "NTRU",
+   "knob": "determinism",
+   "value": "repeat#2",
+   "call": "NTRU.estimate",
+   "kwargs": {},
+   "profile": "fast"
+  }
+ ]
+}

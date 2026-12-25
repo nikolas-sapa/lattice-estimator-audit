@@ -1,0 +1,1167 @@
+{
+ "meta": {
+  "scheme": "ML-DSA-44",
+  "family": "SIS",
+  "provenance": "estimator/schemes.py Dilithium2_MSIS_StrUnf (Dilithium round-3 spec, Table 2 p.15, Eq. (8); ML-DSA = FIPS 204)",
+  "profile": "fast",
+  "harness_version": "0.1.0",
+  "n_runs": 40,
+  "n_errors": 0,
+  "wall_time_s": 334.8,
+  "timestamp": "2026-12-24T15:10:06.012255+00:00",
+  "environment": {
+   "machine": "Sapa-Laptop.local",
+   "platform": "macOS-27.0.1-arm64-arm-64bit",
+   "python": "3.11.18",
+   "sage": "10.7",
+   "estimator_head": "6876cd014402e136663b93143283fae37c455ff7",
+   "estimator_path": "/Users/nikolassapalidis/crypto-deep-research/estimator"
+  },
+  "nist_category": null
+ },
+ "runs": [
+  {
+   "run_id": "9d7085220d1d",
+   "timestamp": "2026-12-24T15:05:22.479185+00:00",
+   "elapsed_s": 13.41,
+   "error": null,
+   "attacks": {
+    "lattice": {
+     "rop_log2": 311.91058245259916,
+     "red_log2": 311.91058245259916,
+     "sieve": 1e-100,
+     "beta": 440.0,
+     "eta": 2.0,
+     "zeta": 0.0,
+     "d": 2048.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "infinity"
+    }
+   },
+   "scheme": "ML-DSA-44",
+   "family": "SIS",
+   "knob": "red_cost_model",
+   "value": "CheNgu12",
+   "call": "SIS.estimate",
+   "kwargs": {
+    "red_cost_model": "CheNgu12"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "94ada75d228c",
+   "timestamp": "2026-12-24T15:05:23.410373+00:00",
+   "elapsed_s": 14.26,
+   "error": null,
+   "attacks": {
+    "lattice": {
+     "rop_log2": 152.164,
+     "red_log2": 152.164,
+     "sieve": 1e-100,
+     "beta": 417.0,
+     "eta": 417.0,
+     "zeta": 0.0,
+     "d": 2048.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "infinity"
+    }
+   },
+   "scheme": "ML-DSA-44",
+   "family": "SIS",
+   "knob": "red_cost_model",
+   "value": "BDGL16",
+   "call": "SIS.estimate",
+   "kwargs": {
+    "red_cost_model": "BDGL16"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "bee0eb01c9a0",
+   "timestamp": "2026-12-24T15:05:24.160328+00:00",
+   "elapsed_s": 14.95,
+   "error": null,
+   "attacks": {
+    "lattice": {
+     "rop_log2": 140.905,
+     "red_log2": 140.905,
+     "sieve": 1e-100,
+     "beta": 417.0,
+     "eta": 417.0,
+     "zeta": 0.0,
+     "d": 2048.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "infinity"
+    }
+   },
+   "scheme": "ML-DSA-44",
+   "family": "SIS",
+   "knob": "red_cost_model",
+   "value": "LaaMosPol14",
+   "call": "SIS.estimate",
+   "kwargs": {
+    "red_cost_model": "LaaMosPol14"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "7c466a6373d3",
+   "timestamp": "2026-12-24T15:05:52.488562+00:00",
+   "elapsed_s": 12.31,
+   "error": null,
+   "attacks": {
+    "lattice": {
+     "rop_log2": 272.69478424385625,
+     "red_log2": 272.69478424385625,
+     "sieve": 1e-100,
+     "beta": 440.0,
+     "eta": 2.0,
+     "zeta": 0.0,
+     "d": 2048.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "infinity"
+    }
+   },
+   "scheme": "ML-DSA-44",
+   "family": "SIS",
+   "knob": "red_cost_model",
+   "value": "ABFKSW20",
+   "call": "SIS.estimate",
+   "kwargs": {
+    "red_cost_model": "ABFKSW20"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "1b85cacb704e",
+   "timestamp": "2026-12-24T15:05:53.059209+00:00",
+   "elapsed_s": 12.8,
+   "error": null,
+   "attacks": {
+    "lattice": {
+     "rop_log2": 241.0547842438562,
+     "red_log2": 241.0547842438562,
+     "sieve": 1e-100,
+     "beta": 440.0,
+     "eta": 2.0,
+     "zeta": 0.0,
+     "d": 2048.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "infinity"
+    }
+   },
+   "scheme": "ML-DSA-44",
+   "family": "SIS",
+   "knob": "red_cost_model",
+   "value": "ABLR21",
+   "call": "SIS.estimate",
+   "kwargs": {
+    "red_cost_model": "ABLR21"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "1a6cd9351ac7",
+   "timestamp": "2026-12-24T15:05:54.500437+00:00",
+   "elapsed_s": 14.04,
+   "error": null,
+   "attacks": {
+    "lattice": {
+     "rop_log2": 121.764,
+     "red_log2": 121.764,
+     "sieve": 1e-100,
+     "beta": 417.0,
+     "eta": 417.0,
+     "zeta": 1.0,
+     "d": 2047.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "infinity"
+    }
+   },
+   "scheme": "ML-DSA-44",
+   "family": "SIS",
+   "knob": "red_cost_model",
+   "value": "ADPS16-classical",
+   "call": "SIS.estimate",
+   "kwargs": {
+    "red_cost_model": "ADPS16-classical"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "57c076c0b6e7",
+   "timestamp": "2026-12-24T15:06:18.121310+00:00",
+   "elapsed_s": 13.03,
+   "error": null,
+   "attacks": {
+    "lattice": {
+     "rop_log2": 110.50500000000001,
+     "red_log2": 110.50500000000001,
+     "sieve": 1e-100,
+     "beta": 417.0,
+     "eta": 417.0,
+     "zeta": 1.0,
+     "d": 2047.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "infinity"
+    }
+   },
+   "scheme": "ML-DSA-44",
+   "family": "SIS",
+   "knob": "red_cost_model",
+   "value": "ADPS16-quantum",
+   "call": "SIS.estimate",
+   "kwargs": {
+    "red_cost_model": "ADPS16-quantum"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "4ce97e895b00",
+   "timestamp": "2026-12-24T15:06:16.414255+00:00",
+   "elapsed_s": 10.2,
+   "error": null,
+   "attacks": {
+    "lattice": {
+     "rop_log2": 155.18096276244322,
+     "red_log2": 155.18096276244322,
+     "sieve": 1e-100,
+     "beta": 418.0,
+     "eta": 381.0,
+     "zeta": 0.0,
+     "d": 2048.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "infinity"
+    }
+   },
+   "scheme": "ML-DSA-44",
+   "family": "SIS",
+   "knob": "red_cost_model",
+   "value": "Kyber",
+   "call": "SIS.estimate",
+   "kwargs": {
+    "red_cost_model": "Kyber"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "4f9bda9db5f9",
+   "timestamp": "2026-12-24T15:06:22.403295+00:00",
+   "elapsed_s": 12.81,
+   "error": null,
+   "attacks": {
+    "lattice": {
+     "rop_log2": 155.86277291434075,
+     "red_log2": 154.90152428106046,
+     "sieve": 4.0397317796537107e+46,
+     "beta": 417.0,
+     "eta": 423.0,
+     "zeta": 0.0,
+     "d": 2048.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "infinity"
+    }
+   },
+   "scheme": "ML-DSA-44",
+   "family": "SIS",
+   "knob": "red_cost_model",
+   "value": "GJ21",
+   "call": "SIS.estimate",
+   "kwargs": {
+    "red_cost_model": "GJ21"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "f183a8ac29ed",
+   "timestamp": "2026-12-24T15:06:54.446753+00:00",
+   "elapsed_s": 15.92,
+   "error": null,
+   "attacks": {
+    "lattice": {
+     "rop_log2": 149.3349240233598,
+     "red_log2": 148.28934999664062,
+     "sieve": 4.6404547453960226e+44,
+     "beta": 417.0,
+     "eta": 424.0,
+     "zeta": 0.0,
+     "d": 2048.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "infinity"
+    }
+   },
+   "scheme": "ML-DSA-44",
+   "family": "SIS",
+   "knob": "red_cost_model",
+   "value": "MATZOV",
+   "call": "SIS.estimate",
+   "kwargs": {
+    "red_cost_model": "MATZOV"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "b6be0fd2464e",
+   "timestamp": "2026-12-24T15:06:56.651257+00:00",
+   "elapsed_s": 13.87,
+   "error": null,
+   "attacks": {
+    "lattice": {
+     "rop_log2": 107.169,
+     "red_log2": 107.169,
+     "sieve": 1e-100,
+     "beta": 417.0,
+     "eta": 417.0,
+     "zeta": 1.0,
+     "d": 2047.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "infinity"
+    }
+   },
+   "scheme": "ML-DSA-44",
+   "family": "SIS",
+   "knob": "red_cost_model",
+   "value": "ChaLoy21",
+   "call": "SIS.estimate",
+   "kwargs": {
+    "red_cost_model": "ChaLoy21"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "e42672ea2585",
+   "timestamp": "2026-12-24T15:06:57.653988+00:00",
+   "elapsed_s": 12.08,
+   "error": null,
+   "attacks": {
+    "lattice": {
+     "rop_log2": 149.3349240233598,
+     "red_log2": 148.28934999664062,
+     "sieve": 4.6404547453960226e+44,
+     "beta": 417.0,
+     "eta": 424.0,
+     "zeta": 0.0,
+     "d": 2048.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "infinity"
+    }
+   },
+   "scheme": "ML-DSA-44",
+   "family": "SIS",
+   "knob": "red_shape_model",
+   "value": "GSA",
+   "call": "SIS.estimate",
+   "kwargs": {
+    "red_shape_model": "GSA"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "9eb17fa6fab2",
+   "timestamp": "2026-12-24T15:07:11.390330+00:00",
+   "elapsed_s": 1.31,
+   "error": null,
+   "attacks": {},
+   "scheme": "ML-DSA-44",
+   "family": "SIS",
+   "knob": "red_shape_model",
+   "value": "CN11",
+   "call": "SIS.estimate",
+   "kwargs": {
+    "red_shape_model": "CN11"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "a72613827030",
+   "timestamp": "2026-12-24T15:08:13.286768+00:00",
+   "elapsed_s": 61.9,
+   "error": null,
+   "attacks": {
+    "lattice": {
+     "rop_log2": 149.3349240233598,
+     "red_log2": 148.28934999664062,
+     "sieve": 4.6404547453960226e+44,
+     "beta": 417.0,
+     "eta": 424.0,
+     "zeta": 0.0,
+     "d": 2048.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "infinity"
+    }
+   },
+   "scheme": "ML-DSA-44",
+   "family": "SIS",
+   "knob": "red_shape_model",
+   "value": "ZGSA",
+   "call": "SIS.estimate",
+   "kwargs": {
+    "red_shape_model": "ZGSA"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "2c84e76a5b22",
+   "timestamp": "2026-12-24T15:07:25.377534+00:00",
+   "elapsed_s": 12.04,
+   "error": null,
+   "attacks": {
+    "lattice": {
+     "rop_log2": 149.3349240233598,
+     "red_log2": 148.28934999664062,
+     "sieve": 4.6404547453960226e+44,
+     "beta": 417.0,
+     "eta": 424.0,
+     "zeta": 0.0,
+     "d": 2048.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "infinity"
+    }
+   },
+   "scheme": "ML-DSA-44",
+   "family": "SIS",
+   "knob": "red_shape_model",
+   "value": "LGSA",
+   "call": "SIS.estimate",
+   "kwargs": {
+    "red_shape_model": "LGSA"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "6f835380dd13",
+   "timestamp": "2026-12-24T15:07:56.118263+00:00",
+   "elapsed_s": 23.37,
+   "error": null,
+   "attacks": {
+    "infinity": {
+     "rop_log2": 155.18096276244322,
+     "red_log2": 155.18096276244322,
+     "sieve": 1e-100,
+     "beta": 418.0,
+     "eta": 381.0,
+     "zeta": 0.0,
+     "d": 2048.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "infinity"
+    }
+   },
+   "scheme": "ML-DSA-44",
+   "family": "SIS",
+   "knob": "nn_search_cost",
+   "value": "Kyber(nn='list_decoding-classical')",
+   "call": "SIS.lattice",
+   "kwargs": {
+    "red_cost_model": "Kyber(nn='list_decoding-classical')"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "c9fe7e353517",
+   "timestamp": "2026-12-24T15:08:03.095394+00:00",
+   "elapsed_s": 10.2,
+   "error": null,
+   "attacks": {
+    "infinity": {
+     "rop_log2": 147.24588132158138,
+     "red_log2": 147.24588132158138,
+     "sieve": 1e-100,
+     "beta": 418.0,
+     "eta": 381.0,
+     "zeta": 0.0,
+     "d": 2048.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "infinity"
+    }
+   },
+   "scheme": "ML-DSA-44",
+   "family": "SIS",
+   "knob": "nn_search_cost",
+   "value": "Kyber(nn='list_decoding-dw')",
+   "call": "SIS.lattice",
+   "kwargs": {
+    "red_cost_model": "Kyber(nn='list_decoding-dw')"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "59c39f4b0389",
+   "timestamp": "2026-12-24T15:08:18.759994+00:00",
+   "elapsed_s": 5.37,
+   "error": null,
+   "attacks": {
+    "infinity": {
+     "rop_log2": 153.7719153326456,
+     "red_log2": 153.7719153326456,
+     "sieve": 1e-100,
+     "beta": 418.0,
+     "eta": 381.0,
+     "zeta": 0.0,
+     "d": 2048.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "infinity"
+    }
+   },
+   "scheme": "ML-DSA-44",
+   "family": "SIS",
+   "knob": "nn_search_cost",
+   "value": "Kyber(nn='list_decoding-ge19')",
+   "call": "SIS.lattice",
+   "kwargs": {
+    "red_cost_model": "Kyber(nn='list_decoding-ge19')"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "647f9d012921",
+   "timestamp": "2026-12-24T15:08:19.525538+00:00",
+   "elapsed_s": 5.02,
+   "error": null,
+   "attacks": {
+    "infinity": {
+     "rop_log2": 144.19073999590915,
+     "red_log2": 144.19073999590915,
+     "sieve": 1e-100,
+     "beta": 418.0,
+     "eta": 381.0,
+     "zeta": 0.0,
+     "d": 2048.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "infinity"
+    }
+   },
+   "scheme": "ML-DSA-44",
+   "family": "SIS",
+   "knob": "nn_search_cost",
+   "value": "Kyber(nn='list_decoding-t_count')",
+   "call": "SIS.lattice",
+   "kwargs": {
+    "red_cost_model": "Kyber(nn='list_decoding-t_count')"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "172106293fa1",
+   "timestamp": "2026-12-24T15:08:27.896499+00:00",
+   "elapsed_s": 6.29,
+   "error": null,
+   "attacks": {
+    "infinity": {
+     "rop_log2": 149.75832358451143,
+     "red_log2": 149.75832358451143,
+     "sieve": 1e-100,
+     "beta": 418.0,
+     "eta": 381.0,
+     "zeta": 0.0,
+     "d": 2048.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "infinity"
+    }
+   },
+   "scheme": "ML-DSA-44",
+   "family": "SIS",
+   "knob": "nn_search_cost",
+   "value": "Kyber(nn='list_decoding-naive_classical')",
+   "call": "SIS.lattice",
+   "kwargs": {
+    "red_cost_model": "Kyber(nn='list_decoding-naive_classical')"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "015245baf0dc",
+   "timestamp": "2026-12-24T15:08:32.662923+00:00",
+   "elapsed_s": 5.41,
+   "error": null,
+   "attacks": {
+    "infinity": {
+     "rop_log2": 195.13759707765098,
+     "red_log2": 195.13759707765098,
+     "sieve": 1e-100,
+     "beta": 418.0,
+     "eta": 381.0,
+     "zeta": 0.0,
+     "d": 2048.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "infinity"
+    }
+   },
+   "scheme": "ML-DSA-44",
+   "family": "SIS",
+   "knob": "nn_search_cost",
+   "value": "Kyber(nn='all_pairs-classical')",
+   "call": "SIS.lattice",
+   "kwargs": {
+    "red_cost_model": "Kyber(nn='all_pairs-classical')"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "31b05109b3f4",
+   "timestamp": "2026-12-24T15:08:33.264114+00:00",
+   "elapsed_s": 5.34,
+   "error": null,
+   "attacks": {
+    "infinity": {
+     "rop_log2": 173.50782734358685,
+     "red_log2": 173.50782734358685,
+     "sieve": 1e-100,
+     "beta": 418.0,
+     "eta": 381.0,
+     "zeta": 0.0,
+     "d": 2048.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "infinity"
+    }
+   },
+   "scheme": "ML-DSA-44",
+   "family": "SIS",
+   "knob": "nn_search_cost",
+   "value": "Kyber(nn='random_buckets-classical')",
+   "call": "SIS.lattice",
+   "kwargs": {
+    "red_cost_model": "Kyber(nn='random_buckets-classical')"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "9e028e2c1e1c",
+   "timestamp": "2026-12-24T15:08:44.463318+00:00",
+   "elapsed_s": 8.4,
+   "error": null,
+   "attacks": {
+    "infinity": {
+     "rop_log2": 155.86277291434075,
+     "red_log2": 154.90152428106046,
+     "sieve": 4.0397317796537107e+46,
+     "beta": 417.0,
+     "eta": 423.0,
+     "zeta": 0.0,
+     "d": 2048.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "infinity"
+    }
+   },
+   "scheme": "ML-DSA-44",
+   "family": "SIS",
+   "knob": "nn_search_cost",
+   "value": "GJ21(nn='list_decoding-classical')",
+   "call": "SIS.lattice",
+   "kwargs": {
+    "red_cost_model": "GJ21(nn='list_decoding-classical')"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "817fcc623914",
+   "timestamp": "2026-12-24T15:08:47.662117+00:00",
+   "elapsed_s": 5.86,
+   "error": null,
+   "attacks": {
+    "infinity": {
+     "rop_log2": 148.0577746392745,
+     "red_log2": 146.99398206423692,
+     "sieve": 1.9372757546855046e+44,
+     "beta": 417.0,
+     "eta": 429.0,
+     "zeta": 0.0,
+     "d": 2048.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "infinity"
+    }
+   },
+   "scheme": "ML-DSA-44",
+   "family": "SIS",
+   "knob": "nn_search_cost",
+   "value": "GJ21(nn='list_decoding-dw')",
+   "call": "SIS.lattice",
+   "kwargs": {
+    "red_cost_model": "GJ21(nn='list_decoding-dw')"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "6e0c10f63167",
+   "timestamp": "2026-12-24T15:08:48.456805+00:00",
+   "elapsed_s": 5.26,
+   "error": null,
+   "attacks": {
+    "infinity": {
+     "rop_log2": 154.5858156361949,
+     "red_log2": 153.51994751851677,
+     "sieve": 1.790192767055807e+46,
+     "beta": 417.0,
+     "eta": 429.0,
+     "zeta": 0.0,
+     "d": 2048.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "infinity"
+    }
+   },
+   "scheme": "ML-DSA-44",
+   "family": "SIS",
+   "knob": "nn_search_cost",
+   "value": "GJ21(nn='list_decoding-ge19')",
+   "call": "SIS.lattice",
+   "kwargs": {
+    "red_cost_model": "GJ21(nn='list_decoding-ge19')"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "dfa078d4e343",
+   "timestamp": "2026-12-24T15:09:00.112109+00:00",
+   "elapsed_s": 2.16,
+   "error": null,
+   "attacks": {
+    "infinity": {
+     "rop_log2": 145.00289141813417,
+     "red_log2": 143.93883191682104,
+     "sieve": 2.331597801613934e+43,
+     "beta": 417.0,
+     "eta": 429.0,
+     "zeta": 0.0,
+     "d": 2048.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "infinity"
+    }
+   },
+   "scheme": "ML-DSA-44",
+   "family": "SIS",
+   "knob": "nn_search_cost",
+   "value": "GJ21(nn='list_decoding-t_count')",
+   "call": "SIS.lattice",
+   "kwargs": {
+    "red_cost_model": "GJ21(nn='list_decoding-t_count')"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "8c94c24840ee",
+   "timestamp": "2026-12-24T15:09:05.460814+00:00",
+   "elapsed_s": 6.3,
+   "error": null,
+   "attacks": {
+    "infinity": {
+     "rop_log2": 150.55585719123675,
+     "red_log2": 149.4802825542804,
+     "sieve": 1.1025964918833773e+45,
+     "beta": 417.0,
+     "eta": 424.0,
+     "zeta": 0.0,
+     "d": 2048.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "infinity"
+    }
+   },
+   "scheme": "ML-DSA-44",
+   "family": "SIS",
+   "knob": "nn_search_cost",
+   "value": "GJ21(nn='list_decoding-naive_classical')",
+   "call": "SIS.lattice",
+   "kwargs": {
+    "red_cost_model": "GJ21(nn='list_decoding-naive_classical')"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "e3d87f503d51",
+   "timestamp": "2026-12-24T15:09:02.457807+00:00",
+   "elapsed_s": 2.82,
+   "error": null,
+   "attacks": {
+    "infinity": {
+     "rop_log2": 195.85859491768522,
+     "red_log2": 194.7430428714153,
+     "sieve": 4.9032718618822e+58,
+     "beta": 417.0,
+     "eta": 410.0,
+     "zeta": 0.0,
+     "d": 2048.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "infinity"
+    }
+   },
+   "scheme": "ML-DSA-44",
+   "family": "SIS",
+   "knob": "nn_search_cost",
+   "value": "GJ21(nn='all_pairs-classical')",
+   "call": "SIS.lattice",
+   "kwargs": {
+    "red_cost_model": "GJ21(nn='all_pairs-classical')"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "a5428ed008aa",
+   "timestamp": "2026-12-24T15:09:11.236460+00:00",
+   "elapsed_s": 2.08,
+   "error": null,
+   "attacks": {
+    "infinity": {
+     "rop_log2": 174.24639018129483,
+     "red_log2": 173.17485881072525,
+     "sieve": 1.488935109181701e+52,
+     "beta": 417.0,
+     "eta": 416.0,
+     "zeta": 0.0,
+     "d": 2048.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "infinity"
+    }
+   },
+   "scheme": "ML-DSA-44",
+   "family": "SIS",
+   "knob": "nn_search_cost",
+   "value": "GJ21(nn='random_buckets-classical')",
+   "call": "SIS.lattice",
+   "kwargs": {
+    "red_cost_model": "GJ21(nn='random_buckets-classical')"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "ddc7ee14508c",
+   "timestamp": "2026-12-24T15:09:16.814597+00:00",
+   "elapsed_s": 5.39,
+   "error": null,
+   "attacks": {
+    "infinity": {
+     "rop_log2": 149.3349240233598,
+     "red_log2": 148.28934999664062,
+     "sieve": 4.6404547453960226e+44,
+     "beta": 417.0,
+     "eta": 424.0,
+     "zeta": 0.0,
+     "d": 2048.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "infinity"
+    }
+   },
+   "scheme": "ML-DSA-44",
+   "family": "SIS",
+   "knob": "nn_search_cost",
+   "value": "MATZOV(nn='list_decoding-classical')",
+   "call": "SIS.lattice",
+   "kwargs": {
+    "red_cost_model": "MATZOV(nn='list_decoding-classical')"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "681645daed49",
+   "timestamp": "2026-12-24T15:09:16.524637+00:00",
+   "elapsed_s": 1.95,
+   "error": null,
+   "attacks": {
+    "infinity": {
+     "rop_log2": 143.16124718083282,
+     "red_log2": 142.18250084717982,
+     "sieve": 6.141945600556774e+42,
+     "beta": 417.0,
+     "eta": 429.0,
+     "zeta": 0.0,
+     "d": 2048.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "infinity"
+    }
+   },
+   "scheme": "ML-DSA-44",
+   "family": "SIS",
+   "knob": "nn_search_cost",
+   "value": "MATZOV(nn='list_decoding-dw')",
+   "call": "SIS.lattice",
+   "kwargs": {
+    "red_cost_model": "MATZOV(nn='list_decoding-dw')"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "8eacb5fbacf3",
+   "timestamp": "2026-12-24T15:09:21.968383+00:00",
+   "elapsed_s": 3.01,
+   "error": null,
+   "attacks": {
+    "infinity": {
+     "rop_log2": 149.3489685946599,
+     "red_log2": 148.3257791050922,
+     "sieve": 4.616997837056814e+44,
+     "beta": 417.0,
+     "eta": 429.0,
+     "zeta": 0.0,
+     "d": 2048.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "infinity"
+    }
+   },
+   "scheme": "ML-DSA-44",
+   "family": "SIS",
+   "knob": "nn_search_cost",
+   "value": "MATZOV(nn='list_decoding-ge19')",
+   "call": "SIS.lattice",
+   "kwargs": {
+    "red_cost_model": "MATZOV(nn='list_decoding-ge19')"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "7db4757661ba",
+   "timestamp": "2026-12-24T15:09:27.809089+00:00",
+   "elapsed_s": 2.28,
+   "error": null,
+   "attacks": {
+    "infinity": {
+     "rop_log2": 140.1586148605649,
+     "red_log2": 139.1889963167011,
+     "sieve": 7.613331661101232e+41,
+     "beta": 417.0,
+     "eta": 429.0,
+     "zeta": 0.0,
+     "d": 2048.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "infinity"
+    }
+   },
+   "scheme": "ML-DSA-44",
+   "family": "SIS",
+   "knob": "nn_search_cost",
+   "value": "MATZOV(nn='list_decoding-t_count')",
+   "call": "SIS.lattice",
+   "kwargs": {
+    "red_cost_model": "MATZOV(nn='list_decoding-t_count')"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "ff567fd59254",
+   "timestamp": "2026-12-24T15:09:31.430668+00:00",
+   "elapsed_s": 5.48,
+   "error": null,
+   "attacks": {
+    "infinity": {
+     "rop_log2": 143.92017642142028,
+     "red_log2": 142.93450859641945,
+     "sieve": 1.0444854216418603e+43,
+     "beta": 417.0,
+     "eta": 424.0,
+     "zeta": 0.0,
+     "d": 2048.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "infinity"
+    }
+   },
+   "scheme": "ML-DSA-44",
+   "family": "SIS",
+   "knob": "nn_search_cost",
+   "value": "MATZOV(nn='list_decoding-naive_classical')",
+   "call": "SIS.lattice",
+   "kwargs": {
+    "red_cost_model": "MATZOV(nn='list_decoding-naive_classical')"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "05d57bd629ed",
+   "timestamp": "2026-12-24T15:09:31.581100+00:00",
+   "elapsed_s": 1.81,
+   "error": null,
+   "attacks": {
+    "infinity": {
+     "rop_log2": 195.858594913149,
+     "red_log2": 194.74304286666444,
+     "sieve": 4.903271847090164e+58,
+     "beta": 417.0,
+     "eta": 410.0,
+     "zeta": 0.0,
+     "d": 2048.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "infinity"
+    }
+   },
+   "scheme": "ML-DSA-44",
+   "family": "SIS",
+   "knob": "nn_search_cost",
+   "value": "MATZOV(nn='all_pairs-classical')",
+   "call": "SIS.lattice",
+   "kwargs": {
+    "red_cost_model": "MATZOV(nn='all_pairs-classical')"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "bd233c08c42a",
+   "timestamp": "2026-12-24T15:09:35.891796+00:00",
+   "elapsed_s": 1.62,
+   "error": null,
+   "attacks": {
+    "infinity": {
+     "rop_log2": 174.2463901812949,
+     "red_log2": 173.17485881072534,
+     "sieve": 1.4889351091817887e+52,
+     "beta": 417.0,
+     "eta": 416.0,
+     "zeta": 0.0,
+     "d": 2048.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "infinity"
+    }
+   },
+   "scheme": "ML-DSA-44",
+   "family": "SIS",
+   "knob": "nn_search_cost",
+   "value": "MATZOV(nn='random_buckets-classical')",
+   "call": "SIS.lattice",
+   "kwargs": {
+    "red_cost_model": "MATZOV(nn='random_buckets-classical')"
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "0838a01c2a37",
+   "timestamp": "2026-12-24T15:09:45.320003+00:00",
+   "elapsed_s": 5.7,
+   "error": null,
+   "attacks": {
+    "lattice": {
+     "rop_log2": 149.3349240233598,
+     "red_log2": 148.28934999664062,
+     "sieve": 4.6404547453960226e+44,
+     "beta": 417.0,
+     "eta": 424.0,
+     "zeta": 0.0,
+     "d": 2048.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "infinity"
+    }
+   },
+   "scheme": "ML-DSA-44",
+   "family": "SIS",
+   "knob": "conf.max_beta",
+   "value": "1024",
+   "call": "SIS.estimate",
+   "kwargs": {
+    "conf_max_beta": 1024
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "456f76f670c4",
+   "timestamp": "2026-12-24T15:09:45.489861+00:00",
+   "elapsed_s": 5.57,
+   "error": null,
+   "attacks": {
+    "lattice": {
+     "rop_log2": 149.3349240233598,
+     "red_log2": 148.28934999664062,
+     "sieve": 4.6404547453960226e+44,
+     "beta": 417.0,
+     "eta": 424.0,
+     "zeta": 0.0,
+     "d": 2048.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "infinity"
+    }
+   },
+   "scheme": "ML-DSA-44",
+   "family": "SIS",
+   "knob": "conf.max_beta",
+   "value": "1754",
+   "call": "SIS.estimate",
+   "kwargs": {
+    "conf_max_beta": 1754
+   },
+   "profile": "fast"
+  },
+  {
+   "run_id": "0ebdfd54305b",
+   "timestamp": "2026-12-24T15:09:51.103955+00:00",
+   "elapsed_s": 6.86,
+   "error": null,
+   "attacks": {
+    "lattice": {
+     "rop_log2": 149.3349240233598,
+     "red_log2": 148.28934999664062,
+     "sieve": 4.6404547453960226e+44,
+     "beta": 417.0,
+     "eta": 424.0,
+     "zeta": 0.0,
+     "d": 2048.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "infinity"
+    }
+   },
+   "scheme": "ML-DSA-44",
+   "family": "SIS",
+   "knob": "determinism",
+   "value": "repeat#1",
+   "call": "SIS.estimate",
+   "kwargs": {},
+   "profile": "fast"
+  },
+  {
+   "run_id": "13af44907133",
+   "timestamp": "2026-12-24T15:10:05.903943+00:00",
+   "elapsed_s": 11.45,
+   "error": null,
+   "attacks": {
+    "lattice": {
+     "rop_log2": 149.3349240233598,
+     "red_log2": 148.28934999664062,
+     "sieve": 4.6404547453960226e+44,
+     "beta": 417.0,
+     "eta": 424.0,
+     "zeta": 0.0,
+     "d": 2048.0,
+     "prob": 1.0,
+     "repetitions": 1.0,
+     "tag": "infinity"
+    }
+   },
+   "scheme": "ML-DSA-44",
+   "family": "SIS",
+   "knob": "determinism",
+   "value": "repeat#2",
+   "call": "SIS.estimate",
+   "kwargs": {},
+   "profile": "fast"
+  }
+ ]
+}

@@ -1,0 +1,554 @@
+{
+ "defensible_set": {
+  "red_cost_model": [
+   "MATZOV",
+   "BDGL16",
+   "GJ21",
+   "Kyber"
+  ],
+  "boundary_cases": [
+   "ADPS16-classical",
+   "ADPS16-quantum"
+  ],
+  "excluded": [
+   "CheNgu12",
+   "LaaMosPol14",
+   "ABFKSW20",
+   "ABLR21",
+   "ChaLoy21",
+   "ADPS16-classical",
+   "ADPS16-quantum"
+  ],
+  "excluded_paths": [
+   "mitm_optimization analytical/numerical (dual_hybrid_ejk20 crashes)"
+  ]
+ },
+ "schemes": {
+  "Frodo1344": {
+   "defensible_best_attack_full_estimate": {
+    "MATZOV": 281.7386135293402
+   },
+   "defensible_nn_cells": {
+    "MATZOV|list_decoding-classical": 281.7386135293402,
+    "MATZOV|list_decoding-dw": 263.1720996645365,
+    "MATZOV|all_pairs-classical": 287.8964100755388
+   },
+   "defensible_interval_log2": [
+    263.1720996645365,
+    287.8964100755388
+   ],
+   "defensible_spread": 24.724310411002307,
+   "boundary_best_attack": {},
+   "all_models_best_attack": {
+    "MATZOV": 281.7386135293402
+   },
+   "all_models_spread": 0.0
+  },
+  "Frodo640": {
+   "defensible_best_attack_full_estimate": {
+    "BDGL16": 166.41921115638365,
+    "Kyber": 169.65650320454316,
+    "GJ21": 169.65650320454316,
+    "MATZOV": 162.88345583425993
+   },
+   "defensible_nn_cells": {
+    "GJ21|list_decoding-classical": 169.65650320454316,
+    "GJ21|list_decoding-dw": 161.81222054579786,
+    "GJ21|list_decoding-ge19": 167.62219686599644,
+    "GJ21|list_decoding-t_count": 158.8255578026933,
+    "GJ21|list_decoding-naive_classical": 165.56715318087151,
+    "GJ21|all_pairs-classical": 169.65650320454316,
+    "GJ21|random_buckets-classical": 169.65650320454316,
+    "MATZOV|list_decoding-classical": 162.88345583425993,
+    "MATZOV|list_decoding-dw": 156.90232906503104,
+    "MATZOV|list_decoding-ge19": 162.77196616640134,
+    "MATZOV|list_decoding-t_count": 154.1464808605573,
+    "MATZOV|list_decoding-naive_classical": 159.29980477137656,
+    "MATZOV|all_pairs-classical": 162.88345583425993,
+    "MATZOV|random_buckets-classical": 162.88345583425993
+   },
+   "defensible_interval_log2": [
+    154.1464808605573,
+    169.65650320454316
+   ],
+   "defensible_spread": 15.510022343985867,
+   "boundary_best_attack": {
+    "ADPS16-classical": 140.30819233279752,
+    "ADPS16-quantum": 128.27754063192268
+   },
+   "all_models_best_attack": {
+    "CheNgu12": 261.5334541359823,
+    "BDGL16": 166.41921115638365,
+    "LaaMosPol14": 153.25851197177747,
+    "ABFKSW20": 239.7506538778006,
+    "ABLR21": 220.66464792941073,
+    "ADPS16-classical": 140.30819233279752,
+    "ADPS16-quantum": 128.27754063192268,
+    "Kyber": 169.65650320454316,
+    "GJ21": 169.65650320454316,
+    "MATZOV": 162.88345583425993,
+    "ChaLoy21": 124.62568913532613
+   },
+   "all_models_spread": 136.90776500065618
+  },
+  "Frodo976": {
+   "defensible_best_attack_full_estimate": {
+    "MATZOV": 223.9767193509577
+   },
+   "defensible_nn_cells": {
+    "MATZOV|list_decoding-classical": 223.9767193509577,
+    "MATZOV|list_decoding-dw": 210.99889121599202,
+    "MATZOV|all_pairs-classical": 225.15496384269917
+   },
+   "defensible_interval_log2": [
+    210.99889121599202,
+    225.15496384269917
+   ],
+   "defensible_spread": 14.156072626707157,
+   "boundary_best_attack": {},
+   "all_models_best_attack": {
+    "MATZOV": 223.9767193509577
+   },
+   "all_models_spread": 0.0
+  },
+  "Hawk-1024": {
+   "defensible_best_attack_full_estimate": {
+    "MATZOV": 213.8033477576553
+   },
+   "defensible_nn_cells": {
+    "MATZOV|list_decoding-classical": 213.8033477576553,
+    "MATZOV|list_decoding-dw": 202.0243268814397,
+    "MATZOV|all_pairs-classical": 215.29972152083332
+   },
+   "defensible_interval_log2": [
+    202.0243268814397,
+    215.29972152083332
+   ],
+   "defensible_spread": 13.275394639393625,
+   "boundary_best_attack": {},
+   "all_models_best_attack": {
+    "MATZOV": 213.8033477576553
+   },
+   "all_models_spread": 0.0
+  },
+  "Hawk-512": {
+   "defensible_best_attack_full_estimate": {
+    "BDGL16": 114.58220132768318,
+    "Kyber": 119.90094882445938,
+    "GJ21": 119.90094882445938,
+    "MATZOV": 113.5619018991001
+   },
+   "defensible_nn_cells": {
+    "GJ21|list_decoding-classical": 119.90094882445938,
+    "GJ21|list_decoding-dw": 116.0277014265071,
+    "GJ21|list_decoding-ge19": 119.90094882445938,
+    "GJ21|list_decoding-t_count": 113.01083937843137,
+    "GJ21|list_decoding-naive_classical": 115.56363682271927,
+    "GJ21|all_pairs-classical": 119.90094882445938,
+    "GJ21|random_buckets-classical": 119.90094882445938,
+    "MATZOV|list_decoding-classical": 113.5619018991001,
+    "MATZOV|list_decoding-dw": 111.73230529319954,
+    "MATZOV|list_decoding-ge19": 113.5619018991001,
+    "MATZOV|list_decoding-t_count": 108.99089411272726,
+    "MATZOV|list_decoding-naive_classical": 109.53829390813209,
+    "MATZOV|all_pairs-classical": 113.5619018991001,
+    "MATZOV|random_buckets-classical": 113.5619018991001
+   },
+   "defensible_interval_log2": [
+    108.99089411272726,
+    119.90094882445938
+   ],
+   "defensible_spread": 10.910054711732116,
+   "boundary_best_attack": {
+    "ADPS16-classical": 89.00445768793897,
+    "ADPS16-quantum": 81.09
+   },
+   "all_models_best_attack": {
+    "CheNgu12": 155.21715860144704,
+    "BDGL16": 114.58220132768318,
+    "LaaMosPol14": 106.36030913519747,
+    "ABFKSW20": 146.17060205283184,
+    "ABLR21": 137.47830146052607,
+    "ADPS16-classical": 89.00445768793897,
+    "ADPS16-quantum": 81.09,
+    "Kyber": 119.90094882445938,
+    "GJ21": 119.90094882445938,
+    "MATZOV": 113.5619018991001,
+    "ChaLoy21": 78.642
+   },
+   "all_models_spread": 76.57515860144704
+  },
+  "Kyber1024": {
+   "defensible_best_attack_full_estimate": {
+    "BDGL16": 268.6596943567552,
+    "Kyber": 278.47869678032987,
+    "GJ21": 268.58189156548997,
+    "MATZOV": 261.95426922358916
+   },
+   "defensible_nn_cells": {
+    "MATZOV|list_decoding-classical": 261.95426922358916,
+    "MATZOV|list_decoding-dw": 245.53797761185498,
+    "MATZOV|list_decoding-t_count": 243.0517792039688,
+    "MATZOV|all_pairs-classical": 270.7236234535225
+   },
+   "defensible_interval_log2": [
+    243.0517792039688,
+    278.47869678032987
+   ],
+   "defensible_spread": 35.42691757636106,
+   "boundary_best_attack": {
+    "ADPS16-classical": 241.75563141280614,
+    "ADPS16-quantum": 221.41616167550373
+   },
+   "all_models_best_attack": {
+    "CheNgu12": 458.76969759372196,
+    "BDGL16": 268.6596943567552,
+    "LaaMosPol14": 248.515038537008,
+    "ABFKSW20": 417.3415655167111,
+    "ABLR21": 384.7861004171557,
+    "ADPS16-classical": 241.75563141280614,
+    "ADPS16-quantum": 221.41616167550373,
+    "Kyber": 278.47869678032987,
+    "GJ21": 268.58189156548997,
+    "MATZOV": 261.95426922358916,
+    "ChaLoy21": 215.3727204439743
+   },
+   "all_models_spread": 243.39697714974767
+  },
+  "Kyber512": {
+   "defensible_best_attack_full_estimate": {
+    "BDGL16": 142.16053674825855,
+    "Kyber": 146.78734944884698,
+    "GJ21": 145.21114249374858,
+    "MATZOV": 139.65604148085845
+   },
+   "defensible_nn_cells": {
+    "GJ21|list_decoding-classical": 145.21114249374858,
+    "GJ21|list_decoding-dw": 139.11110640631318,
+    "GJ21|list_decoding-ge19": 144.71462620600647,
+    "GJ21|list_decoding-t_count": 136.18444321935732,
+    "GJ21|list_decoding-naive_classical": 140.55971841849822,
+    "GJ21|all_pairs-classical": 146.78734944884698,
+    "GJ21|random_buckets-classical": 146.78734944884698,
+    "MATZOV|list_decoding-classical": 139.65604148085845,
+    "MATZOV|list_decoding-dw": 134.61017554433062,
+    "MATZOV|list_decoding-ge19": 140.10018533153894,
+    "MATZOV|list_decoding-t_count": 131.81985282180722,
+    "MATZOV|list_decoding-naive_classical": 134.56045194320467,
+    "MATZOV|all_pairs-classical": 140.1994731076207,
+    "MATZOV|random_buckets-classical": 140.1994731076207
+   },
+   "defensible_interval_log2": [
+    131.81985282180722,
+    146.78734944884698
+   ],
+   "defensible_spread": 14.967496627039765,
+   "boundary_best_attack": {
+    "ADPS16-classical": 115.50989392453226,
+    "ADPS16-quantum": 106.00277171591735
+   },
+   "all_models_best_attack": {
+    "CheNgu12": 198.95116278413974,
+    "BDGL16": 142.16053674825855,
+    "LaaMosPol14": 131.5910216092982,
+    "ABFKSW20": 185.19229150676637,
+    "ABLR21": 174.30193935112825,
+    "ADPS16-classical": 115.50989392453226,
+    "ADPS16-quantum": 106.00277171591735,
+    "Kyber": 146.78734944884698,
+    "GJ21": 145.21114249374858,
+    "MATZOV": 139.65604148085845,
+    "ChaLoy21": 102.82527274834997
+   },
+   "all_models_spread": 96.12589003578977
+  },
+  "Kyber768": {
+   "defensible_best_attack_full_estimate": {
+    "BDGL16": 201.53962948000554,
+    "Kyber": 208.09105823398045,
+    "GJ21": 202.76904769318816,
+    "MATZOV": 196.36624335005874
+   },
+   "defensible_nn_cells": {
+    "GJ21|list_decoding-classical": 202.76904769318816,
+    "GJ21|list_decoding-dw": 190.46623928787852,
+    "GJ21|list_decoding-ge19": 196.9495324990774,
+    "GJ21|list_decoding-t_count": 187.77172145360572,
+    "GJ21|list_decoding-naive_classical": 197.62213472341588,
+    "GJ21|all_pairs-classical": 208.09105823398045,
+    "GJ21|random_buckets-classical": 208.09105823398045,
+    "MATZOV|list_decoding-classical": 196.36624335005874,
+    "MATZOV|list_decoding-dw": 185.85212754875772,
+    "MATZOV|list_decoding-ge19": 191.4991441882408,
+    "MATZOV|list_decoding-t_count": 183.37036245459743,
+    "MATZOV|list_decoding-naive_classical": 190.6112019337445,
+    "MATZOV|all_pairs-classical": 200.9587149140538,
+    "MATZOV|random_buckets-classical": 200.9587149140538
+   },
+   "defensible_interval_log2": [
+    183.37036245459743,
+    208.09105823398045
+   ],
+   "defensible_spread": 24.72069577938302,
+   "boundary_best_attack": {
+    "ADPS16-classical": 174.32440729496568,
+    "ADPS16-quantum": 160.03225961385374
+   },
+   "all_models_best_attack": {
+    "CheNgu12": 313.30273587602574,
+    "BDGL16": 201.53962948000554,
+    "LaaMosPol14": 186.34891960297472,
+    "ABFKSW20": 289.92463066285273,
+    "ABLR21": 267.1252139009234,
+    "ADPS16-classical": 174.32440729496568,
+    "ADPS16-quantum": 160.03225961385374,
+    "Kyber": 208.09105823398045,
+    "GJ21": 202.76904769318816,
+    "MATZOV": 196.36624335005874,
+    "ChaLoy21": 155.7420166544767
+   },
+   "all_models_spread": 157.56071922154902
+  },
+  "ML-DSA-44": {
+   "defensible_best_attack_full_estimate": {
+    "BDGL16": 152.164,
+    "Kyber": 155.18096276244322,
+    "GJ21": 155.86277291434075,
+    "MATZOV": 149.3349240233598
+   },
+   "defensible_nn_cells": {
+    "Kyber|list_decoding-classical": 155.18096276244322,
+    "Kyber|list_decoding-dw": 147.24588132158138,
+    "Kyber|list_decoding-ge19": 153.7719153326456,
+    "Kyber|list_decoding-t_count": 144.19073999590915,
+    "Kyber|list_decoding-naive_classical": 149.75832358451143,
+    "Kyber|all_pairs-classical": 155.18096276244322,
+    "Kyber|random_buckets-classical": 155.18096276244322,
+    "GJ21|list_decoding-classical": 155.86277291434075,
+    "GJ21|list_decoding-dw": 148.0577746392745,
+    "GJ21|list_decoding-ge19": 154.5858156361949,
+    "GJ21|list_decoding-t_count": 145.00289141813417,
+    "GJ21|list_decoding-naive_classical": 150.55585719123675,
+    "GJ21|all_pairs-classical": 155.86277291434075,
+    "GJ21|random_buckets-classical": 155.86277291434075,
+    "MATZOV|list_decoding-classical": 149.3349240233598,
+    "MATZOV|list_decoding-dw": 143.16124718083282,
+    "MATZOV|list_decoding-ge19": 149.3349240233598,
+    "MATZOV|list_decoding-t_count": 140.1586148605649,
+    "MATZOV|list_decoding-naive_classical": 143.92017642142028,
+    "MATZOV|all_pairs-classical": 149.3349240233598,
+    "MATZOV|random_buckets-classical": 149.3349240233598
+   },
+   "defensible_interval_log2": [
+    140.1586148605649,
+    155.86277291434075
+   ],
+   "defensible_spread": 15.704158053775842,
+   "boundary_best_attack": {
+    "ADPS16-classical": 121.764,
+    "ADPS16-quantum": 110.50500000000001
+   },
+   "all_models_best_attack": {
+    "CheNgu12": 311.91058245259916,
+    "BDGL16": 152.164,
+    "LaaMosPol14": 140.905,
+    "ABFKSW20": 272.69478424385625,
+    "ABLR21": 241.0547842438562,
+    "ADPS16-classical": 121.764,
+    "ADPS16-quantum": 110.50500000000001,
+    "Kyber": 155.18096276244322,
+    "GJ21": 155.86277291434075,
+    "MATZOV": 149.3349240233598,
+    "ChaLoy21": 107.169
+   },
+   "all_models_spread": 204.74158245259918
+  },
+  "ML-DSA-65": {
+   "defensible_best_attack_full_estimate": {
+    "BDGL16": 206.9354316186373,
+    "Kyber": 208.15554311172303,
+    "GJ21": 208.65366225799553,
+    "MATZOV": 201.50709042877958
+   },
+   "defensible_nn_cells": {
+    "Kyber|list_decoding-classical": 208.15554311172303,
+    "Kyber|list_decoding-dw": 195.05939819203545,
+    "Kyber|list_decoding-ge19": 201.5982802744702,
+    "Kyber|list_decoding-t_count": 192.00591012931798,
+    "Kyber|list_decoding-naive_classical": 202.47101078485622,
+    "Kyber|all_pairs-classical": 208.15554311172303,
+    "Kyber|random_buckets-classical": 208.15554311172303,
+    "GJ21|list_decoding-classical": 208.65366225799553,
+    "GJ21|list_decoding-dw": 195.54741057371183,
+    "GJ21|list_decoding-ge19": 202.08817780747103,
+    "GJ21|list_decoding-t_count": 192.49416493124605,
+    "GJ21|list_decoding-naive_classical": 202.93364366898072,
+    "GJ21|all_pairs-classical": 208.65366225799553,
+    "GJ21|random_buckets-classical": 208.65366225799553,
+    "MATZOV|list_decoding-classical": 201.50709042877958,
+    "MATZOV|list_decoding-dw": 190.2454589633393,
+    "MATZOV|list_decoding-ge19": 196.72222716852204,
+    "MATZOV|list_decoding-t_count": 187.18237203403385,
+    "MATZOV|list_decoding-naive_classical": 195.8170221190464,
+    "MATZOV|all_pairs-classical": 201.50709042877958,
+    "MATZOV|random_buckets-classical": 201.50709042877958
+   },
+   "defensible_interval_log2": [
+    187.18237203403385,
+    208.65366225799553
+   ],
+   "defensible_spread": 21.471290223961688,
+   "boundary_best_attack": {
+    "ADPS16-classical": 176.076,
+    "ADPS16-quantum": 159.79500000000002
+   },
+   "all_models_best_attack": {
+    "CheNgu12": 500.2441908710494,
+    "BDGL16": 206.9354316186373,
+    "LaaMosPol14": 190.65443161863732,
+    "ABFKSW20": 424.93708756638557,
+    "ABLR21": 372.1110875663856,
+    "ADPS16-classical": 176.076,
+    "ADPS16-quantum": 159.79500000000002,
+    "Kyber": 208.15554311172303,
+    "GJ21": 208.65366225799553,
+    "MATZOV": 201.50709042877958,
+    "ChaLoy21": 154.971
+   },
+   "all_models_spread": 345.2731908710494
+  },
+  "ML-DSA-87": {
+   "defensible_best_attack_full_estimate": {
+    "BDGL16": 284.7628905956085,
+    "Kyber": 283.03391828853347,
+    "GJ21": 283.73133963947174,
+    "MATZOV": 276.0666948451673
+   },
+   "defensible_nn_cells": {
+    "MATZOV|list_decoding-classical": 276.0666948451673,
+    "MATZOV|list_decoding-dw": 257.1978096785362,
+    "MATZOV|list_decoding-t_count": 254.1833145652049,
+    "MATZOV|all_pairs-classical": 276.0666948451673
+   },
+   "defensible_interval_log2": [
+    254.1833145652049,
+    284.7628905956085
+   ],
+   "defensible_spread": 30.579576030403587,
+   "boundary_best_attack": {
+    "ADPS16-classical": 253.456,
+    "ADPS16-quantum": 230.02
+   },
+   "all_models_best_attack": {
+    "CheNgu12": 796.5012986172319,
+    "BDGL16": 284.7628905956085,
+    "LaaMosPol14": 261.3268905956085,
+    "ABFKSW20": 660.2982464542115,
+    "ABLR21": 577.2982464542116,
+    "ADPS16-classical": 253.456,
+    "ADPS16-quantum": 230.02,
+    "Kyber": 283.03391828853347,
+    "GJ21": 283.73133963947174,
+    "MATZOV": 276.0666948451673,
+    "ChaLoy21": 223.076
+   },
+   "all_models_spread": 573.4252986172319
+  },
+  "NTRU-HRSS-701": {
+   "defensible_best_attack_full_estimate": {
+    "BDGL16": 160.72396397319517,
+    "Kyber": 164.265221106028,
+    "GJ21": 164.265221106028,
+    "MATZOV": 157.52591437407244
+   },
+   "defensible_nn_cells": {},
+   "defensible_interval_log2": [
+    157.52591437407244,
+    164.265221106028
+   ],
+   "defensible_spread": 6.7393067319555655,
+   "boundary_best_attack": {
+    "ADPS16-classical": 137.2253749872288,
+    "ADPS16-quantum": 124.62857599799415
+   },
+   "all_models_best_attack": {
+    "CheNgu12": 296.1635113685053,
+    "BDGL16": 160.72396397319517,
+    "LaaMosPol14": 148.0883268465832,
+    "ABFKSW20": 285.11298461222844,
+    "ABLR21": 259.452550726948,
+    "ADPS16-classical": 137.2253749872288,
+    "ADPS16-quantum": 124.62857599799415,
+    "Kyber": 164.265221106028,
+    "GJ21": 164.265221106028,
+    "MATZOV": 157.52591437407244,
+    "ChaLoy21": 120.8962151590158
+   },
+   "all_models_spread": 175.26729620948947
+  }
+ },
+ "Kyber512_interaction": {
+  "cells_dual_hybrid_matzov": {
+   "GJ21|all_pairs-classical": 177.37199345386995,
+   "GJ21|list_decoding-classical": 145.21114249374858,
+   "GJ21|list_decoding-dw": 139.11110640631318,
+   "GJ21|list_decoding-ge19": 144.71462620600647,
+   "GJ21|list_decoding-naive_classical": 140.55971841849822,
+   "GJ21|list_decoding-t_count": 136.18444321935732,
+   "GJ21|random_buckets-classical": 160.47625667682715,
+   "MATZOV|all_pairs-classical": 177.37199345010765,
+   "MATZOV|list_decoding-classical": 139.65604148085845,
+   "MATZOV|list_decoding-dw": 134.61017554433062,
+   "MATZOV|list_decoding-ge19": 140.10018533153894,
+   "MATZOV|list_decoding-naive_classical": 134.56045194320467,
+   "MATZOV|list_decoding-t_count": 131.81985282180722,
+   "MATZOV|random_buckets-classical": 160.47625667682723
+  },
+  "best_other_attack_per_base": {
+   "BDGL16": 142.56989924228054,
+   "Kyber": 146.78734944884698,
+   "GJ21": 146.78734944884698,
+   "MATZOV": 140.1994731076207
+  },
+  "failed_cells": [
+   "Kyber(nn='list_decoding-classical')",
+   "Kyber(nn='list_decoding-dw')",
+   "Kyber(nn='list_decoding-ge19')",
+   "Kyber(nn='list_decoding-t_count')",
+   "Kyber(nn='list_decoding-naive_classical')",
+   "Kyber(nn='all_pairs-classical')",
+   "Kyber(nn='random_buckets-classical')"
+  ],
+  "joint_best_attack_surface": {
+   "GJ21|list_decoding-classical": 145.21114249374858,
+   "GJ21|list_decoding-dw": 139.11110640631318,
+   "GJ21|list_decoding-ge19": 144.71462620600647,
+   "GJ21|list_decoding-t_count": 136.18444321935732,
+   "GJ21|list_decoding-naive_classical": 140.55971841849822,
+   "GJ21|all_pairs-classical": 146.78734944884698,
+   "GJ21|random_buckets-classical": 146.78734944884698,
+   "MATZOV|list_decoding-classical": 139.65604148085845,
+   "MATZOV|list_decoding-dw": 134.61017554433062,
+   "MATZOV|list_decoding-ge19": 140.10018533153894,
+   "MATZOV|list_decoding-t_count": 131.81985282180722,
+   "MATZOV|list_decoding-naive_classical": 134.56045194320467,
+   "MATZOV|all_pairs-classical": 140.1994731076207,
+   "MATZOV|random_buckets-classical": 140.1994731076207
+  },
+  "joint_spread": 14.967496627039765,
+  "marginal_spread_base": {
+   "GJ21": 10.602906229489662,
+   "MATZOV": 8.379620285813473
+  },
+  "marginal_spread_nn": {
+   "list_decoding-classical": 5.555101012890134,
+   "list_decoding-dw": 4.500930861982567,
+   "list_decoding-ge19": 4.614440874467533,
+   "list_decoding-t_count": 4.364590397550103,
+   "list_decoding-naive_classical": 5.9992664752935525,
+   "all_pairs-classical": 6.587876341226291,
+   "random_buckets-classical": 6.587876341226291
+  },
+  "sum_of_marginal_spreads": 17.190782570715953
+ }
+}
