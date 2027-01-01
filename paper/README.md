@@ -57,11 +57,9 @@ grep -n "TODO-CHECK\|TODO-AUTHOR" main.tex
 
 ## Known discrepancies between the paper and the repo's prose docs
 
-- `dualattacks/VALIDITY.md` §6 states "2 predicted vs 4 needed"
-  repetitions at the full-db/256-candidate cell; the committed per-db
-  records (`dualattacks/results/repetition_strong.json`,
-  `reps_hat`/`reps_M1` at `m=10080, T_cand=256`) give medians 5 vs 3
-  (per-db 5–6 vs 2–3). The paper reports the JSON-derived medians.
+- Resolved 2027-01-01: `dualattacks/VALIDITY.md` §6 now matches the
+  committed per-db records (`dualattacks/results/repetition_strong.json`):
+  medians 5 measured vs 3 predicted (per-db 5–6 vs 2–3). No results changed.
 - `PHASE-C-SYNTHESIS.md` Claim 1 states defensible/modern-family
   spreads of "15–45 bits"; the machine-readable recomputation
   (`dualattacks/results/defensible_sensitivity.json`) gives

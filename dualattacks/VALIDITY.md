@@ -49,9 +49,12 @@ cross-vector covariance terms carry 89–91% of the variance. **The
 effect, confirmed and quantified — not a new discovery.** Its
 estimator-level consequence is nevertheless sharp: at the estimator's
 own Kyber-512 dual-sieve operating points, the independence-based
-success condition overstates the signal-to-noise ratio by a factor of
-35–250, no defensible dual-sieve configuration survives the corrected
-models, and the certified interval for Kyber-512,
+success condition has a predicted required-z / corrected-z shortfall
+ratio of 36.6–58.6 across the 14 recorded cells in
+`kyber_verdict_numbers.json` (35.9–70.8 is the conservative cross-cell
+envelope obtained from separate extrema, not the paired ratio range).
+Under that model extrapolation no defensible dual-sieve configuration
+survives the corrected models, and the certified interval for Kyber-512,
 [2^140.2, 2^146.8], still straddles the NIST Cat-1 threshold (§7).
 
 ## 2. Experimental design (pre-registered + dated amendments)
@@ -297,9 +300,9 @@ every m.)
 2. **The independence variance — the estimator's actual input —
    overestimates per-shot success** at strong-signal parameters, and the
    distortion grows with the vector budget: parity at m=128, up to
-   0.896 predicted vs 0.609 measured at m=N, T_cand=256 (1.5× in p; a 2×
-   understatement of the repetitions required for 99% success: 2
-   predicted vs 4 needed). The direction is exactly the Ducas–Pulles
+   0.896 predicted vs 0.609 measured at m=N, T_cand=256 (1.5× in p;
+   medians: 3 predicted (M1) vs 5 needed (measured) for 99% success;
+   per-db 2–3 vs 5–6, from `repetition_strong.json`). The direction is exactly the Ducas–Pulles
    critique: the independence heuristic flatters the attack.
 3. **No failure appears in the genuinely small-advantage regime at our
    scale** (m=128: per-shot z ≈ 0.34, all models agree and match). The
@@ -364,14 +367,16 @@ models (`results/kyber_verdict_numbers.json`):
 | Non-sieve (BKZ-basis) dual, n ≤ 80 | correct (ratios 0.85-1.2) | n/a | estimator defaults safe |
 | Sieve, weak signal (α ≥ 0.0075, or n ≥ 45 @ α=0.005) | correct within power (0.95-1.22; M3 predicts the small excesses) | validated with corrected variance (and M1 ≈ M3 there) | estimator defaults safe at our scale |
 | Sieve, strong signal (n=40, α ≤ 0.005) | **10.8× underprediction** (within-db; 18.5 [13.3,19.1] grid-pooled; ~127× at α=0.0025) | validated with corrected variance; M1 overestimates per-shot success up to 1.5× | M1/M2 falsified; M3/M4 confirmed to 0.1-7.5% |
-| Kyber-512 dual-sieve operating points (β_sieve 365-398, T ≤ 2^180) | variance understated by 10^16-10^24 | **fails: z 0.22-0.35 vs required 12.5-15.8; SNR saturates at 1/√K** | no defensible dual-sieve configuration certified; primal-only floor 2^140.2; interval [2^140.2, 2^146.8] straddles Cat-1 |
+| Kyber-512 dual-sieve operating points (β_sieve 365-398, T ≤ 2^180) | variance understated by 2^16–2^24.7 (approximately 6.5e4–2.7e7) | **fails: z 0.22-0.35 vs required 12.5-15.8; SNR saturates at 1/√K** | no defensible dual-sieve configuration certified; primal-only floor 2^140.2; interval [2^140.2, 2^146.8] straddles Cat-1 |
 
 ## 9. Honest negatives, limitations, prior art
 
-1. Scale: all direct experiments at n ≤ 50 (sieve dim 56); Kyber-scale
-   statements are model extrapolations (β_sieve ×7), flagged as such,
-   with the validity conditions of the models satisfied and the
-   direction corroborated independently (§7).
+1. Scale: all direct sieve-regime experiments at n ≤ 70 (sieve dim ≤ 56);
+   Kyber-scale statements are model extrapolations (β_sieve ×7), flagged as
+   such. Li–Zheng's heuristic applicability threshold is 36, whereas
+   their own experiments use dimensions ≥ 80 (Section 3.1, p. 12); the
+   measured regime is not a direct validation at the production scale.
+   The direction is corroborated independently (§7).
 2. The non-sieve regime cannot separate M1 from M2/M3 (variance formulas
    agree to ~0.1% at BKZ-20 vector norms): no adjudication there —
    null result, retained.
@@ -392,3 +397,7 @@ models (`results/kyber_verdict_numbers.json`):
    repetition-regime test, and the estimator-level quantified audit —
    an independent replication and an application, not a new mathematical
    discovery.
+
+## Run-log transparency (2027-01-01)
+
+The Kyber-512 sweep ran twice on 2026-12-24: a failed first pass (15:07–15:15, including 35 TypeErrors) and a clean superseding pass (15:27–15:38), which is the published 60 runs / 9 errors. The combined log contains 120 Kyber-512 rows and 44 errors; the overall 668-row count includes both passes. All other schemes ran once. Both passes remain preserved in the original log. The revised manuscript discloses this accounting in Section 4.2. No results were changed.

@@ -54,7 +54,7 @@ one-at-a-time interval is conservative, not optimistic).
 | quantity | log2 cost |
 |---|---|
 | **Best attack, defensible set — minimum** | **131.8** (dual_hybrid_matzov, MATZOV(nn='list_decoding-t_count')) |
-| Best attack, defensible set — maximum | 146.8 (dual_hybrid under the Kyber cost model) |
+| Best attack, defensible set — maximum | 146.787 (GJ21 all_pairs-classical cell and RC.Kyber full-estimate, both limited by primal BDD) |
 | Best PRIMAL attack (usvp/bdd), defensible set | 140.2 (MATZOV) — 142.6 (BDGL16) — 146.8 (Kyber, GJ21) |
 | NIST Cat-1 threshold | 143.0 |
 
@@ -63,6 +63,9 @@ Kyber-512 even before any model criticism: the defensible interval
 [2^131.8, 2^146.8] straddles 2^143, and the decisive spread is driven by
 the dual-sieve attacks (bottom of the interval) against the cost-model
 choice (top).
+
+**Accounting note.** The equal values in `defensible_sensitivity.json`
+are minima, not two independent dual estimates. In `dualattacks/analyze_defensible.py`, `best_attack` selects the lowest successful reported cost for each full estimate. For an NN cell the aggregation takes the minimum of the recorded cell and `best_other[base]` (the minimum from the full runs excluding both dual-hybrid labels). The GJ21 all-pairs-classical cell is limited by its GJ21 BDD minimum, while the RC.Kyber full-estimate selects BDD directly; the recorded BDD values across those two distinct base models are exactly equal. RC.Kyber could not cost the dual components (Defect 1), so the upper endpoint cannot be attributed to dual_hybrid. This documents the existing aggregation and recorded outputs only.
 
 ## 3. The corrected sieve-model evaluation (the new result)
 
@@ -119,7 +122,7 @@ scores) would only reduce the success probability further.
 > and Li–Zheng — which we validate experimentally to within 2.5% at
 > small scale — **every one of these configurations fails its success
 > condition** (correct-guess z = 0.22–0.35 where ≥ 12.5 is required;
-> corrected variance exceeds the independence value by 10^16–10^24 in
+> corrected variance exceeds the independence value by 2^16–2^24.7 (approximately 6.5e4 to 2.7e7) in
 > the models' units; the shortfall cannot be closed at fixed block
 > size). No re-optimization of the dual-sieve attack under the corrected
 > models exists in the estimator, so no dual-sieve cost below the best
